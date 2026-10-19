@@ -14,12 +14,12 @@ return new class extends Migration
             $table->string('subtitle'); // Contoh: Preschool Class • Early Sensory & Faith Foundation
             $table->string('age_badge'); // Contoh: Ages 2.5 – 4 Years
             $table->string('status_badge')->default('Open Enrollment'); // Open Enrollment / Academic Year 2027/2028
-            $table->string('category_label')->default('Preschool Class'); // Label di pojok kiri bawah gambar
+            $table->string('category_label')->default('Preschool Class'); // Label di atas foto
             $table->text('description');
             $table->string('schedule')->nullable(); // Contoh: Monday – Friday (08:00 – 11:00 WIB)
-            $table->json('highlights')->nullable(); // Poin-poin keunggulan di kartu & modal
+            $table->json('highlights')->nullable(); // Daftar poin keunggulan di kartu & pop-up modal
             $table->string('image')->nullable();
-            $table->boolean('is_featured_dark')->default(false); // True untuk kartu Primary School (tema gelap/emas)
+            $table->boolean('is_featured_dark')->default(false); // Tema kartu gelap/emas seperti Primary School
             $table->integer('sort_order')->default(0);
             $table->timestamps();
         });

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jakarta Cosmopolite Islamic School (JACOS) | World Class Islamic School</title>
     <meta name="description" content="Jakarta Cosmopolite Islamic School (JACOS) - Giving Birth to a Globally Competitive Islamic Generation. Preschool, Kindergarten, and Primary School in East Jakarta.">
-    <link rel="icon" type="image/png" href="Asset/LOGO-JACOS.png">
+    <link rel="icon" type="image/png" href="{{ asset('Asset/LOGO-JACOS.png') }}">
 
     <!-- ==========================================================================
          01. BRAND GUIDELINE TYPOGRAPHY (JACOS 2026)
@@ -337,8 +337,7 @@
             
             <!-- 1.1 Left: Official JACOS Shield Logogram + 3-Line Logotype -->
             <a href="#home" class="logo-safe-zone flex items-center gap-3.5 group focus:outline-none" aria-label="Jakarta Cosmopolite Islamic School Home">
-                <!-- Reconstructed Official Vector Shield per Brand Guideline Pages 3-7 -->
-                <img src="Asset/LOGO-JACOS.png" alt="" class="w-16 h-16 object-contain transition-transform duration-300 group-hover:scale-105">
+                <img src="{{ asset('Asset/LOGO-JACOS.png') }}" alt="Logo JACOS" class="w-16 h-16 object-contain transition-transform duration-300 group-hover:scale-105">
 
                 <!-- 3-Line Logotype (Montserrat ExtraBold) -->
                 <div id="navbar-logo-text" class="flex flex-col justify-center leading-[1.12] tracking-wide font-heading font-extrabold text-white transition-colors duration-300 text-xs sm:text-sm md:text-[15px]">
@@ -353,23 +352,23 @@
                 <a href="#home" class="nav-item nav-link-underlined active-nav text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
                     Home
                 </a>
-                <a href="Programs" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+                <a href="{{ url('/programs') }}" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
                     Programs
                 </a>
-                <a href="News" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+                <a href="{{ url('/news') }}" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
                     News
                 </a>
-                <a href="Career" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+                <a href="{{ url('/career') }}" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
                     Career
                 </a>
-                <a href="Admission" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+                <a href="{{ url('/admission') }}" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
                     Admission
                 </a>
             </nav>
 
             <!-- 1.3 Right: Contact Us Link & Mobile Menu Button -->
             <div class="flex items-center space-x-5">
-                <a href="https://wa.me/6282140000477"" class="nav-item nav-link-underlined hidden sm:inline-block text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+                <a href="https://wa.me/6282140000477" target="_blank" rel="noopener noreferrer" class="nav-item nav-link-underlined hidden sm:inline-block text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
                     Contact Us
                 </a>
 
@@ -384,12 +383,12 @@
         <!-- 1.4 Responsive Mobile Dropdown Menu -->
         <div id="mobile-menu-drawer" class="hidden lg:hidden bg-white border-t border-slate-100 shadow-2xl px-6 py-6 mt-3">
             <div class="flex flex-col space-y-4 font-heading font-bold text-sm text-jacos-indigo">
-                <a href="Homepage" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Home</a>
-                <a href="Programs" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Programs</a>
-                <a href="News" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">News</a>
-                <a href="Career" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Career</a>
-                <a href="Admission" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Admission</a>
-                <a href="Contact" class="mobile-nav-link py-2 text-jacos-blue">Contact Us</a>
+                <a href="{{ url('/') }}" class="mobile-nav-link py-2 border-b border-slate-100 text-jacos-blue">Home</a>
+                <a href="{{ url('/programs') }}" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Programs</a>
+                <a href="{{ url('/news') }}" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">News</a>
+                <a href="{{ url('/career') }}" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Career</a>
+                <a href="{{ url('/admission') }}" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Admission</a>
+                <a href="https://wa.me/6282140000477" target="_blank" rel="noopener noreferrer" class="mobile-nav-link py-2 text-jacos-blue">Contact Us</a>
             </div>
         </div>
     </header>
@@ -402,15 +401,13 @@
          ========================================================================== -->
     <section id="home" class="relative w-full h-screen min-h-[680px] flex flex-col justify-between overflow-hidden bg-slate-900 select-none">
         
-        <!-- 2.1 Background Media Layers (Video Mode vs Photo Gallery Mode) -->
+        <!-- 2.1 Background Media Layers -->
         <div class="absolute inset-0 z-0">
-            <!-- Layer A: Cinematic Video Showcase Loop (Default) -->
             <div id="hero-video-mode" class="relative w-full h-full transition-opacity duration-700 opacity-100">
-                <video autoplay muted loop class="w-full h-full object-cover object-center scale-105">
-                    <source src="Asset/NEW JACOS MARS.mp4" type="video/mp4">
+                <video autoplay muted loop playsinline class="w-full h-full object-cover object-center scale-105">
+                    <source src="{{ asset('Asset/NEW JACOS MARS.mp4') }}" type="video/mp4">
                     Your browser does not support the video tag.
                 </video>
-                <!-- Top and Bottom Dark Gradients matching Reference Image -->
                 <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-jacos-indigo/30 to-black/90"></div>
             </div>
         </div>
@@ -447,7 +444,7 @@
 
         <div class="max-w-[1360px] mx-auto px-6 sm:px-10 lg:px-16 relative z-10">
             
-            <!-- 3.1 Editorial "Welcome to JACOS" Header (Nottingham High School Centered Intro) -->
+            <!-- 3.1 Editorial "Welcome to JACOS" Header -->
             <div class="reveal-on-scroll max-w-4xl mx-auto text-center mb-16 lg:mb-20">
                 <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-jacos-indigo text-jacos-gold font-heading font-extrabold text-xs uppercase tracking-[0.2em] mb-4">
                     <span class="w-2 h-2 rounded-full bg-jacos-gold"></span>
@@ -458,7 +455,6 @@
                     Jakarta Cosmopolite Islamic School
                 </h2>
 
-                <!-- Core Tagline Badge -->
                 <p class="font-heading font-bold text-xs sm:text-sm uppercase tracking-widest text-jacos-indigoLight1 mt-4">
                     Nurturing Faith &bull; Building Character &bull; Inspiring Joyful Learning
                 </p>
@@ -468,26 +464,21 @@
                 </p>
             </div>
 
-            <!-- 3.2 Two Interactive 3D Flip Cards Grid (Left: Preschool & Kindergarten | Right: Primary School) -->
+            <!-- 3.2 Two Interactive 3D Flip Cards Grid -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
 
-                <!-- ==============================================================
-                     LEFT CARD: PRESCHOOL & KINDERGARTEN (3D FLIP ON CLICK)
-                     ============================================================== -->
+                <!-- LEFT CARD: PRESCHOOL & KINDERGARTEN -->
                 <div id="preschool-flip-card" class="reveal-on-scroll reveal-delay-100 flip-card-perspective h-[560px] sm:h-[580px] cursor-pointer group" onclick="toggleFlipCard('preschool-flip-card')">
                     <div class="flip-card-inner shadow-editorial">
                         
-                        <!-- FRONT OF LEFT CARD (Preschool & Kindergarten Cover) -->
+                        <!-- FRONT OF LEFT CARD -->
                         <div class="flip-card-front bg-slate-900 border border-slate-200 flex flex-col justify-between">
-                            <!-- Background Image -->
                             <img src="https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=1000&q=85" 
                                  alt="JACOS Preschool and Kindergarten" 
                                  class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                                  onerror="this.src='https://placehold.co/800x600/0D72B5/FFFFFF?text=Preschool+%26+Kindergarten'">
-                            <!-- Gradient Overlay -->
                             <div class="absolute inset-0 bg-gradient-to-t from-jacos-indigo via-jacos-indigo/45 to-black/25"></div>
 
-                            <!-- Top Bar on Front Card -->
                             <div class="relative z-10 p-7 sm:p-9 flex items-center justify-between">
                                 <span class="px-4 py-1.5 rounded-full bg-jacos-gold text-jacos-indigo font-heading font-extrabold text-xs uppercase tracking-wider shadow">
                                     Ages 2.5 – 6 Years
@@ -498,7 +489,6 @@
                                 </span>
                             </div>
 
-                            <!-- Bottom Content on Front Card -->
                             <div class="relative z-10 p-7 sm:p-9 text-white">
                                 <span class="text-xs font-heading font-bold uppercase tracking-[0.2em] text-jacos-gold">
                                     Early Childhood Education
@@ -517,10 +507,9 @@
                             </div>
                         </div>
 
-                        <!-- BACK OF LEFT CARD (Preschool & Kindergarten Detailed Information) -->
+                        <!-- BACK OF LEFT CARD -->
                         <div class="flip-card-back bg-gradient-to-br from-jacos-blue via-jacos-blue to-jacos-indigo text-white p-7 sm:p-10 flex flex-col justify-between border-4 border-jacos-gold">
                             <div>
-                                <!-- Top Header Back -->
                                 <div class="flex items-center justify-between border-b border-white/20 pb-4">
                                     <div>
                                         <span class="text-xs font-heading font-bold uppercase tracking-widest text-jacos-gold">Program Details</span>
@@ -532,7 +521,6 @@
                                     </button>
                                 </div>
 
-                                <!-- Age Groups Breakdown from JACOS -->
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 my-5">
                                     <div class="bg-white/10 backdrop-blur-sm p-4 rounded-2xl border border-white/15">
                                         <span class="inline-block px-2.5 py-0.5 rounded bg-jacos-gold text-jacos-indigo font-heading font-extrabold text-[11px] uppercase">
@@ -550,7 +538,6 @@
                                     </div>
                                 </div>
 
-                                <!-- Key Highlights List -->
                                 <h4 class="font-heading font-bold text-xs uppercase tracking-widest text-jacos-gold mb-3">What Your Child Will Experience:</h4>
                                 <ul class="space-y-2.5 text-xs sm:text-sm text-white/95">
                                     <li class="flex items-start gap-2.5">
@@ -568,7 +555,6 @@
                                 </ul>
                             </div>
 
-                            <!-- Bottom Action Bar Back -->
                             <div class="pt-4 border-t border-white/20 flex items-center justify-between">
                                 <span class="text-xs text-white/80">Duren Sawit Campus, East Jakarta</span>
                                 <a href="#footer-contact" onclick="event.stopPropagation();" class="px-5 py-2.5 rounded-xl bg-jacos-gold hover:bg-jacos-goldLight1 text-jacos-indigo font-heading font-extrabold text-xs uppercase tracking-wider shadow-lg transition-all flex items-center gap-1.5">
@@ -581,23 +567,18 @@
                     </div>
                 </div>
 
-                <!-- ==============================================================
-                     RIGHT CARD: PRIMARY SCHOOL (3D FLIP ON CLICK)
-                     ============================================================== -->
+                <!-- RIGHT CARD: PRIMARY SCHOOL -->
                 <div id="primary-flip-card" class="reveal-on-scroll reveal-delay-200 flip-card-perspective h-[560px] sm:h-[580px] cursor-pointer group" onclick="toggleFlipCard('primary-flip-card')">
                     <div class="flip-card-inner shadow-editorial">
                         
-                        <!-- FRONT OF RIGHT CARD (Primary School Cover) -->
+                        <!-- FRONT OF RIGHT CARD -->
                         <div class="flip-card-front bg-slate-900 border border-slate-200 flex flex-col justify-between">
-                            <!-- Background Image -->
                             <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1000&q=85" 
                                  alt="JACOS Primary School" 
                                  class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                                  onerror="this.src='https://placehold.co/800x600/2F3181/FFFFFF?text=JACOS+Primary+School'">
-                            <!-- Gradient Overlay -->
                             <div class="absolute inset-0 bg-gradient-to-t from-jacos-indigo via-jacos-blue/45 to-black/25"></div>
 
-                            <!-- Top Bar on Front Card -->
                             <div class="relative z-10 p-7 sm:p-9 flex items-center justify-between">
                                 <span class="px-4 py-1.5 rounded-full bg-jacos-indigo text-jacos-gold border border-jacos-gold/50 font-heading font-extrabold text-xs uppercase tracking-wider shadow">
                                     Ages 6 – 12 Years (Grades 1–6)
@@ -608,7 +589,6 @@
                                 </span>
                             </div>
 
-                            <!-- Bottom Content on Front Card -->
                             <div class="relative z-10 p-7 sm:p-9 text-white">
                                 <span class="text-xs font-heading font-bold uppercase tracking-[0.2em] text-jacos-gold">
                                     World Class Islamic Elementary
@@ -627,10 +607,9 @@
                             </div>
                         </div>
 
-                        <!-- BACK OF RIGHT CARD (Primary School Detailed Information) -->
+                        <!-- BACK OF RIGHT CARD -->
                         <div class="flip-card-back bg-gradient-to-br from-jacos-indigo via-jacos-indigoLight1 to-jacos-blue text-white p-7 sm:p-10 flex flex-col justify-between border-4 border-jacos-gold">
                             <div>
-                                <!-- Top Header Back -->
                                 <div class="flex items-center justify-between border-b border-white/20 pb-4">
                                     <div>
                                         <span class="text-xs font-heading font-bold uppercase tracking-widest text-jacos-gold">Program Details</span>
@@ -642,7 +621,6 @@
                                     </button>
                                 </div>
 
-                                <!-- Core Pillars Grid Back -->
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 my-5">
                                     <div class="bg-white/10 backdrop-blur-sm p-4 rounded-2xl border border-white/15">
                                         <span class="inline-block px-2.5 py-0.5 rounded bg-jacos-gold text-jacos-indigo font-heading font-extrabold text-[11px] uppercase">
@@ -659,7 +637,6 @@
                                     </div>
                                 </div>
 
-                                <!-- Key Highlights List -->
                                 <h4 class="font-heading font-bold text-xs uppercase tracking-widest text-jacos-gold mb-3">Primary School Excellence:</h4>
                                 <ul class="space-y-2.5 text-xs sm:text-sm text-white/95">
                                     <li class="flex items-start gap-2.5">
@@ -677,7 +654,6 @@
                                 </ul>
                             </div>
 
-                            <!-- Bottom Action Bar Back -->
                             <div class="pt-4 border-t border-white/20 flex items-center justify-between">
                                 <span class="text-xs text-white/80">Grades 1 – 6 • Full Day Program</span>
                                 <a href="#footer-contact" onclick="event.stopPropagation();" class="px-5 py-2.5 rounded-xl bg-jacos-gold hover:bg-jacos-goldLight1 text-jacos-indigo font-heading font-extrabold text-xs uppercase tracking-wider shadow-lg transition-all flex items-center gap-1.5">
@@ -697,18 +673,14 @@
 
     <!-- ==========================================================================
          SECTION 4: MEET OUR VISIONARIES + VISION & MISSION (VISI & MISI)
-         - Placed right after Welcome to JACOS per user instruction
-         - Contains the 5 Visionaries with exact biographies & bullet points
-         - Followed by JACOS Official Vision & Mission block
          ========================================================================== -->
     <section id="visionaries" class="py-24 lg:py-32 bg-slate-50 border-t border-slate-200/80 relative overflow-hidden">
-        <!-- Decorative Background Elements -->
         <div class="absolute top-0 right-0 w-[28rem] h-[28rem] bg-jacos-blue/5 rounded-full blur-3xl pointer-events-none"></div>
         <div class="absolute bottom-0 left-0 w-[28rem] h-[28rem] bg-jacos-indigo/5 rounded-full blur-3xl pointer-events-none"></div>
 
         <div class="max-w-[1360px] mx-auto px-6 sm:px-10 lg:px-16 relative z-10">
             
-            <!-- 4.1 Section Header: Meet Our Visionaries -->
+            <!-- 4.1 Section Header -->
             <div class="reveal-on-scroll max-w-3xl mx-auto text-center mb-16 lg:mb-20">
                 <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-jacos-indigo/10 text-jacos-indigo font-heading font-extrabold text-xs uppercase tracking-[0.2em] mb-4">
                     <span class="w-2 h-2 rounded-full bg-jacos-gold"></span>
@@ -722,10 +694,10 @@
                 </p>
             </div>
 
-            <!-- 4.2 Top Row: Founder & Co-Founder (2 Featured Editorial Cards) -->
+            <!-- 4.2 Top Row: Founder & Co-Founder -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 mb-8 lg:mb-10">
                 
-                <!-- 1. Assoc. Prof. Dr. KH. Didi Supandi, Lc., M.A. (Founder) -->
+                <!-- 1. Assoc. Prof. Dr. KH. Didi Supandi, Lc., M.A. -->
                 <article class="reveal-on-scroll reveal-delay-100 bg-white rounded-3xl p-7 sm:p-9 shadow-editorial border border-slate-100 hover:border-jacos-blue/40 transition-all duration-500 flex flex-col justify-between group">
                     <div>
                         <div class="flex flex-col sm:flex-row sm:items-center gap-5 pb-6 border-b border-slate-100">
@@ -763,7 +735,7 @@
                     </div>
                 </article>
 
-                <!-- 2. Hj. Ida Farida,. S.E,. M.M (Co-Founder) -->
+                <!-- 2. Hj. Ida Farida,. S.E,. M.M -->
                 <article class="reveal-on-scroll reveal-delay-200 bg-white rounded-3xl p-7 sm:p-9 shadow-editorial border border-slate-100 hover:border-jacos-blue/40 transition-all duration-500 flex flex-col justify-between group">
                     <div>
                         <div class="flex flex-col sm:flex-row sm:items-center gap-5 pb-6 border-b border-slate-100">
@@ -806,7 +778,7 @@
             <!-- 4.3 Bottom Row: 3 Executive & Academic Advisors -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
 
-                <!-- 3. Dr. Nawar Ariffin (Executive Advisor for Medical Affairs) -->
+                <!-- 3. Dr. Nawar Ariffin -->
                 <article class="reveal-on-scroll reveal-delay-100 bg-white rounded-3xl p-7 shadow-editorial border border-slate-100 hover:border-jacos-blue/40 transition-all duration-500 flex flex-col justify-between group">
                     <div>
                         <div class="flex items-center gap-4 pb-5 border-b border-slate-100">
@@ -844,7 +816,7 @@
                     </div>
                 </article>
 
-                <!-- 4. Prof. Madya Dr. Hj. Betania Kartika, B.A.(Hons) M.A., (Academic Director) -->
+                <!-- 4. Prof. Madya Dr. Hj. Betania Kartika -->
                 <article class="reveal-on-scroll reveal-delay-200 bg-white rounded-3xl p-7 shadow-editorial border border-slate-100 hover:border-jacos-blue/40 transition-all duration-500 flex flex-col justify-between group">
                     <div>
                         <div class="flex items-center gap-4 pb-5 border-b border-slate-100">
@@ -882,7 +854,7 @@
                     </div>
                 </article>
 
-                <!-- 5. Elly Risman Musa (Executive Advisor for Psychology & Parenting) -->
+                <!-- 5. Elly Risman Musa -->
                 <article class="reveal-on-scroll reveal-delay-300 bg-white rounded-3xl p-7 shadow-editorial border border-slate-100 hover:border-jacos-blue/40 transition-all duration-500 flex flex-col justify-between group">
                     <div>
                         <div class="flex items-center gap-4 pb-5 border-b border-slate-100">
@@ -922,17 +894,12 @@
 
             </div>
 
-            <!-- ==============================================================
-                 4.4 VISION & MISSION (VISI & MISI JACOS) SUB-SECTION
-                 - Placed right after the 5 Visionaries per user request
-                 ============================================================== -->
+            <!-- 4.4 VISION & MISSION SUB-SECTION -->
             <div class="reveal-on-scroll mt-16 lg:mt-20 rounded-[2rem] bg-gradient-to-br from-jacos-indigo via-jacos-indigo to-jacos-blue p-8 sm:p-12 lg:p-14 text-white shadow-editorial border-2 border-jacos-gold/60 relative overflow-hidden">
-                <!-- Subtle Decorative Crest Pattern -->
                 <div class="absolute -right-16 -bottom-16 w-80 h-80 rounded-full bg-white/5 blur-2xl pointer-events-none"></div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10">
                     
-                    <!-- Left Column: Our Vision -->
                     <div class="lg:col-span-5 bg-white/10 backdrop-blur-md rounded-3xl p-7 sm:p-9 border border-white/20">
                         <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-jacos-gold text-jacos-indigo font-heading font-extrabold text-xs uppercase tracking-widest mb-4">
                             <i class="ph-fill ph-eye text-sm"></i>
@@ -953,7 +920,6 @@
                         </div>
                     </div>
 
-                    <!-- Right Column: Our Mission -->
                     <div class="lg:col-span-7 space-y-5">
                         <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 text-jacos-gold font-heading font-extrabold text-xs uppercase tracking-widest">
                             <i class="ph-fill ph-compass text-sm"></i>
@@ -964,7 +930,7 @@
                         </h3>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                            <div class="bg-white/10 rounded-2xl p-4.5 p-5 border border-white/15 hover:bg-white/15 transition-colors">
+                            <div class="bg-white/10 rounded-2xl p-5 border border-white/15 hover:bg-white/15 transition-colors">
                                 <div class="w-8 h-8 rounded-lg bg-jacos-gold text-jacos-indigo font-heading font-extrabold text-xs flex items-center justify-center mb-3">01</div>
                                 <h4 class="font-heading font-bold text-sm sm:text-base text-white">Qur'anic &amp; Sunnah Integration</h4>
                                 <p class="text-xs sm:text-sm text-white/80 mt-1.5 leading-relaxed">
@@ -1007,13 +973,10 @@
 
     <!-- ==========================================================================
          SECTION 5: PROGRAMS FOR OUTSTANDING GENERATIONS (5 EXPANDING CARDS)
-         - Updated with exact heading & description text requested by the user
-         - 5 side-by-side cards that expand wide when clicked to show full details
          ========================================================================== -->
     <section id="outstanding-programs" class="py-24 lg:py-32 bg-white border-t border-slate-200/80 relative">
         <div class="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16">
             
-            <!-- 5.1 Section Title & Description (Exact Text Provided by User) -->
             <div class="reveal-on-scroll max-w-4xl mx-auto text-center mb-14 lg:mb-16">
                 <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-jacos-blue/10 text-jacos-blue font-heading font-extrabold text-xs uppercase tracking-[0.2em] mb-4">
                     <span class="w-2 h-2 rounded-full bg-jacos-blue"></span>
@@ -1032,25 +995,21 @@
                 </p>
             </div>
 
-            <!-- 5.2 Five Horizontal Expanding Cards Container (Fixed Collapsed Text State) -->
             <div class="reveal-on-scroll reveal-delay-100 program-expand-container">
 
-                <!-- CARD 01: Islamic Integrated Curriculum (Default Expanded) -->
+                <!-- CARD 01 -->
                 <div class="program-expand-card active shadow-editorial group" onclick="activateProgramCard(this)">
                     <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1000&q=80" 
                          alt="Islamic Integrated Curriculum" 
                          class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105">
                     <div class="absolute inset-0 bg-gradient-to-t from-jacos-indigo via-jacos-indigo/80 to-jacos-blue/45"></div>
 
-                    <!-- Card Inner Content -->
                     <div class="relative z-10 h-full p-6 sm:p-8 flex flex-col justify-between text-white">
-                        <!-- Top Number Badge & Category Pill -->
                         <div class="pillar-top-bar flex items-center justify-between gap-3">
                             <div class="flex items-center gap-3">
                                 <span class="w-11 h-11 rounded-2xl bg-jacos-gold text-jacos-indigo font-heading font-extrabold text-base flex items-center justify-center shadow-md shrink-0">
                                     01
                                 </span>
-                                <!-- Mobile Collapsed Title -->
                                 <span class="collapsed-mobile-title lg:hidden font-heading font-bold text-base text-white">
                                     Islamic &amp; STEAM Curriculum
                                 </span>
@@ -1060,14 +1019,12 @@
                             </span>
                         </div>
 
-                        <!-- Collapsed Vertical Label (Cleanly centered when card is narrow on desktop) -->
                         <div class="collapsed-vertical-wrapper hidden lg:flex flex-1 items-center justify-center py-6">
                             <span class="collapsed-vertical-label font-heading font-extrabold text-sm xl:text-base uppercase text-white/95">
                                 Islamic &amp; STEAM Curriculum
                             </span>
                         </div>
 
-                        <!-- Expanded Full Information Panel (Only visible when card is active) -->
                         <div class="expanded-content-panel">
                             <h3 class="font-heading font-extrabold text-xl sm:text-2xl lg:text-3xl leading-snug text-white">
                                 Islamic Integrated Curriculum Based on Qur'an &amp; Hadist
@@ -1083,7 +1040,7 @@
                     </div>
                 </div>
 
-                <!-- CARD 02: Trilingual Mastery -->
+                <!-- CARD 02 -->
                 <div class="program-expand-card shadow-editorial group" onclick="activateProgramCard(this)">
                     <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=1000&q=80" 
                          alt="Trilingual Mastery at JACOS" 
@@ -1127,7 +1084,7 @@
                     </div>
                 </div>
 
-                <!-- CARD 03: Character Education & Play-Based Learning -->
+                <!-- CARD 03 -->
                 <div class="program-expand-card shadow-editorial group" onclick="activateProgramCard(this)">
                     <img src="https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=1000&q=80" 
                          alt="Character Education and Play-Based Learning" 
@@ -1171,7 +1128,7 @@
                     </div>
                 </div>
 
-                <!-- CARD 04: Social-Emotional Intelligent Development -->
+                <!-- CARD 04 -->
                 <div class="program-expand-card shadow-editorial group" onclick="activateProgramCard(this)">
                     <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=1000&q=80" 
                          alt="Social-Emotional Intelligent Development" 
@@ -1215,7 +1172,7 @@
                     </div>
                 </div>
 
-                <!-- CARD 05: Family Program Enrichment -->
+                <!-- CARD 05 -->
                 <div class="program-expand-card shadow-editorial group" onclick="activateProgramCard(this)">
                     <img src="https://images.unsplash.com/photo-1540479859555-17af45c78602?auto=format&fit=crop&w=1000&q=80" 
                          alt="Family Program Enrichment" 
@@ -1265,18 +1222,14 @@
 
 
     <!-- ==========================================================================
-         SECTION 6: CELEBRATING INDIVIDUALITY (EXACT NOTTINGHAM HIGH SCHOOL DESIGN)
-         - Patterned watermark background, centered crest, alternating Portrait &
-           Square framed cards, vertical top-left tag, faded outer cards,
-           "View all profiles" link & bottom-right navigation arrows
+         SECTION 6: CELEBRATING INDIVIDUALITY (DYNAMICALLY LINKED TO FILAMENT CMS)
          ========================================================================== -->
     <section id="celebrating-individuality" class="py-24 lg:py-28 nhs-watermark-bg relative overflow-hidden select-none border-t border-slate-200/80">
         
-        <!-- 6.1 Top Centered Crest, Title & Subtitle (Matching Screenshot 3) -->
+        <!-- 6.1 Top Centered Crest, Title & Subtitle -->
         <div class="reveal-on-scroll max-w-3xl mx-auto px-6 text-center mb-14 lg:mb-16 relative z-10">
-            <!-- Small Centered JACOS Shield Crest -->
             <div class="inline-flex justify-center mb-4">
-                <img src="Asset/LOGO-JACOS.png" alt="" class="w-16 h-16 object-contain transition-transform duration-300 group-hover:scale-105">
+                <img src="{{ asset('Asset/LOGO-JACOS.png') }}" alt="Logo JACOS" class="w-16 h-16 object-contain transition-transform duration-300 group-hover:scale-105">
             </div>
 
             <h2 class="font-heading font-extrabold text-3xl sm:text-5xl text-jacos-indigo tracking-tight">
@@ -1288,18 +1241,17 @@
             </p>
         </div>
 
-        <!-- 6.2 Alternating Portrait & Square Framed Cards Carousel (Matching Screenshot 3) -->
+        <!-- 6.2 Alternating Portrait & Square Framed Cards Carousel -->
         <div class="reveal-on-scroll reveal-delay-100 relative w-full overflow-hidden py-4">
             <div id="indiv-carousel-Viewport" class="w-full flex justify-center items-center">
                 <div id="indiv-cards-track" class="indiv-carousel-track flex items-center justify-center gap-5 sm:gap-7 px-4">
-                    <!-- Populated dynamically via JS for interactive shifting & modal preview -->
+                    <!-- Populated dynamically via JS -->
                 </div>
             </div>
         </div>
 
         <!-- 6.3 Bottom Bar: Centered "View all profiles" + Right Arrow Controls -->
         <div class="reveal-on-scroll reveal-delay-200 max-w-[1280px] mx-auto px-6 sm:px-12 mt-12 relative flex items-center justify-center">
-            <!-- Centered "View all profiles" with wide bottom underline -->
             <button type="button" onclick="openIndividualityModal(activeCenterProfileIndex)" class="group flex flex-col items-center focus:outline-none">
                 <span class="font-heading font-semibold text-sm sm:text-base text-jacos-indigo group-hover:text-jacos-blue transition-colors pb-3 px-8">
                     View all profiles
@@ -1307,7 +1259,6 @@
                 <span class="w-44 sm:w-52 h-[2px] bg-jacos-blue group-hover:bg-jacos-gold transition-colors"></span>
             </button>
 
-            <!-- Right Navigation Arrows (← →) matching Screenshot 3 -->
             <div class="absolute right-6 sm:right-12 flex items-center gap-5">
                 <button type="button" onclick="shiftIndividualityCarousel(-1)" class="p-2 text-jacos-indigo hover:text-jacos-blue transition-transform hover:-translate-x-1 focus:outline-none" aria-label="Previous Profile">
                     <i class="ph-bold ph-arrow-left text-xl"></i>
@@ -1318,12 +1269,12 @@
             </div>
         </div>
 
-        <!-- 6.4 Student Profile Detail Modal (Opens when clicking a student card or "View all profiles") -->
+        <!-- 6.4 Student / Teacher Profile Detail Modal -->
         <div id="indiv-profile-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-jacos-indigo/75 backdrop-blur-sm p-4">
             <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border-2 border-jacos-gold animate-[fadeIn_0.25s_ease-out]">
                 <div class="grid grid-cols-1 sm:grid-cols-12">
                     <div class="sm:col-span-5 h-64 sm:h-auto relative bg-slate-900">
-                        <img id="modal-student-img" src="" alt="JACOS Student" class="w-full h-full object-cover">
+                        <img id="modal-student-img" src="" alt="JACOS Profile" class="w-full h-full object-cover">
                         <div class="absolute inset-0 bg-gradient-to-t from-jacos-indigo/90 via-transparent to-transparent"></div>
                         <span id="modal-student-tag" class="absolute top-4 left-4 px-3 py-1 rounded bg-jacos-gold text-jacos-indigo font-heading font-extrabold text-[11px] uppercase tracking-wider"></span>
                     </div>
@@ -1362,8 +1313,6 @@
 
     <!-- ==========================================================================
          SECTION 7: OFFICIAL FOOTER (JACOS 2026 BRAND GUIDELINE COMPLIANT)
-         - Uses Reversed White/Gold Logo on Dark Indigo Background (Page 7)
-         - Includes official JACOS East Jakarta address, phone, email, and links
          ========================================================================== -->
     <footer id="footer-contact" class="bg-[#1E205E] text-white pt-20 pb-12 border-t-4 border-jacos-gold">
         <div class="max-w-[1360px] mx-auto px-6 sm:px-10 lg:px-16">
@@ -1398,8 +1347,7 @@
                 <!-- Column 1: Reversed White Logo & Mission (4 cols) -->
                 <div class="lg:col-span-4 space-y-5">
                     <a href="#home" class="logo-safe-zone inline-flex items-center gap-3.5">
-                        <!-- Reversed White/Gold Shield Logo per Page 7 Brand Guideline -->
-                        <img src="Asset/LOGO-JACOS.png" alt="" class="w-16 h-16 object-contain transition-transform duration-300 group-hover:scale-105">
+                        <img src="{{ asset('Asset/LOGO-JACOS.png') }}" alt="Logo JACOS" class="w-16 h-16 object-contain transition-transform duration-300 group-hover:scale-105">
                         <div class="flex flex-col justify-center leading-[1.12] font-heading font-extrabold text-white text-sm tracking-wide">
                             <span>JAKARTA</span>
                             <span>COSMOPOLITE</span>
@@ -1411,7 +1359,6 @@
                         <strong>World Class Islamic School</strong> — Nurturing Faith, Building Character, and Inspiring Joyful Learning. Progressive • Islamic • International • Academic • Clean.
                     </p>
 
-                    <!-- Social Media Icons -->
                     <div class="flex items-center gap-3 pt-1">
                         <a href="https://jacos.sch.id" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-jacos-gold hover:text-jacos-indigo flex items-center justify-center transition-colors" title="Official Website jacos.sch.id">
                             <i class="ph-bold ph-globe text-lg"></i>
@@ -1419,7 +1366,7 @@
                         <a href="https://instagram.com/jacos.school" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-jacos-gold hover:text-jacos-indigo flex items-center justify-center transition-colors" title="Instagram @jacos.school">
                             <i class="ph-bold ph-instagram-logo text-lg"></i>
                         </a>
-                        <a href="https://www.youtube.com/@jacos_id" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-jacos-gold hover:text-jacos-indigo flex items-center justify-center transition-colors" title="YouTube JACOS">
+                        <a href="https://www.youtube.com/@jacos_id" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-jacos-gold hover:text-jacos-indigo flex items-center justify-center transition-colors" title="YouTube JACOS">
                             <i class="ph-bold ph-youtube-logo text-lg"></i>
                         </a>
                         <a href="https://www.tiktok.com/@jacos_id" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-jacos-gold hover:text-jacos-indigo flex items-center justify-center transition-colors" title="TikTok @jacos_id">
@@ -1510,11 +1457,6 @@
 
     <!-- ==========================================================================
          SECTION 8: JAVASCRIPT CONTROLLERS
-         1. Navbar Scroll Transition (Transparent at Top -> White on Scroll Down)
-         2. Hero Media Switcher (Video Mode vs Photo Gallery Mode)
-         3. 2 Interactive 3D Flip Cards (Preschool & Kindergarten | Primary School)
-         4. 5 Horizontal Expanding Accordion Cards (Programs for Outstanding Generation)
-         5. Celebrating Individuality Interactive Spotlight Tabs
          ========================================================================== -->
     <script>
         // ----------------------------------------------------------------------
@@ -1528,25 +1470,20 @@
 
         function updateNavbarOnScroll() {
             if (window.scrollY > 40) {
-                // Scrolled Down: Solid White Background (#FFFFFF), Shadow, Dark Text
                 mainNavbar.classList.add('navbar-scrolled', 'bg-white', 'shadow-nav', 'py-3');
                 mainNavbar.classList.remove('bg-gradient-to-b', 'from-black/80', 'via-black/40', 'to-transparent', 'py-4', 'lg:py-5');
 
-                // Logo Text -> JACOS Core Blue (#0D72B5) per Page 7 Full Color Guideline
                 navbarLogoText.classList.remove('text-white');
                 navbarLogoText.classList.add('text-jacos-blue');
 
-                // Nav Links -> JACOS Core Indigo (#2F3181)
                 navItems.forEach(link => {
                     link.classList.remove('text-white', 'hover:text-jacos-gold');
                     link.classList.add('text-jacos-indigo', 'hover:text-jacos-blue');
                 });
 
-                // Mobile Button -> JACOS Core Indigo
                 mobileMenuBtn.classList.remove('text-white', 'hover:bg-white/15');
                 mobileMenuBtn.classList.add('text-jacos-indigo', 'hover:bg-slate-100');
             } else {
-                // At Very Top: Transparent Background with subtle top gradient, White Text
                 mainNavbar.classList.remove('navbar-scrolled', 'bg-white', 'shadow-nav', 'py-3');
                 mainNavbar.classList.add('bg-gradient-to-b', 'from-black/80', 'via-black/40', 'to-transparent', 'py-4', 'lg:py-5');
 
@@ -1566,7 +1503,6 @@
         window.addEventListener('scroll', updateNavbarOnScroll);
         window.addEventListener('load', updateNavbarOnScroll);
 
-        // Mobile Drawer Toggle
         mobileMenuBtn.addEventListener('click', () => {
             mobileMenuDrawer.classList.toggle('hidden');
         });
@@ -1576,47 +1512,7 @@
 
 
         // ----------------------------------------------------------------------
-        // 2. HERO VIDEO / PHOTO GALLERY SWITCHER (CENTER WIREFRAME ICONS)
-        // ----------------------------------------------------------------------
-        const heroVideoMode = document.getElementById('hero-video-mode');
-        const heroPhotoMode = document.getElementById('hero-photo-mode');
-        const heroSliderImage = document.getElementById('hero-slider-image');
-        const heroBtnVideo = document.getElementById('hero-btn-video');
-        const heroBtnPhoto = document.getElementById('hero-btn-photo');
-
-        const jacosCampusGallery = [
-            'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1920&q=85',
-            'https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=1920&q=85',
-            'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1920&q=85'
-        ];
-        let galleryIdx = 0;
-
-        function setHeroMedia(mode) {
-            if (mode === 'video') {
-                heroVideoMode.classList.remove('opacity-0', 'pointer-events-none');
-                heroVideoMode.classList.add('opacity-100');
-                heroPhotoMode.classList.remove('opacity-100');
-                heroPhotoMode.classList.add('opacity-0', 'pointer-events-none');
-
-                heroBtnVideo.className = 'p-2 rounded-full bg-jacos-gold text-jacos-indigo transition-all duration-300 hover:scale-105';
-                heroBtnPhoto.className = 'p-2 rounded-full text-white hover:bg-white/20 transition-all duration-300 hover:scale-105';
-            } else {
-                galleryIdx = (galleryIdx + 1) % jacosCampusGallery.length;
-                heroSliderImage.src = jacosCampusGallery[galleryIdx];
-
-                heroPhotoMode.classList.remove('opacity-0', 'pointer-events-none');
-                heroPhotoMode.classList.add('opacity-100');
-                heroVideoMode.classList.remove('opacity-100');
-                heroVideoMode.classList.add('opacity-0', 'pointer-events-none');
-
-                heroBtnPhoto.className = 'p-2 rounded-full bg-jacos-gold text-jacos-indigo transition-all duration-300 hover:scale-105';
-                heroBtnVideo.className = 'p-2 rounded-full text-white hover:bg-white/20 transition-all duration-300 hover:scale-105';
-            }
-        }
-
-
-        // ----------------------------------------------------------------------
-        // 3. INTERACTIVE 3D FLIP CARDS (PRESCHOOL LEFT & PRIMARY SCHOOL RIGHT)
+        // 2. INTERACTIVE 3D FLIP CARDS (PRESCHOOL LEFT & PRIMARY SCHOOL RIGHT)
         // ----------------------------------------------------------------------
         function toggleFlipCard(cardId) {
             const cardElement = document.getElementById(cardId);
@@ -1639,7 +1535,7 @@
 
 
         // ----------------------------------------------------------------------
-        // 4. 5 EXPANDING HORIZONTAL CARDS (PROGRAMS FOR OUTSTANDING GENERATIONS)
+        // 3. 5 EXPANDING HORIZONTAL CARDS (PROGRAMS FOR OUTSTANDING GENERATIONS)
         // ----------------------------------------------------------------------
         function activateProgramCard(clickedCard) {
             const allProgramCards = document.querySelectorAll('.program-expand-card');
@@ -1651,13 +1547,9 @@
 
 
         // ----------------------------------------------------------------------
-        // 5. CELEBRATING INDIVIDUALITY INTERACTIVE SPOTLIGHT DATA & SWITCHER
+        // 4. CELEBRATING INDIVIDUALITY CAROUSEL (CONNECTED TO FILAMENT + FALLBACK)
         // ----------------------------------------------------------------------
-        // 5. CELEBRATING INDIVIDUALITY CAROUSEL (NOTTINGHAM HIGH SCHOOL LAYOUT)
-        //    - Alternating Portrait (tall) & Square cards
-        //    - Faded edge cards, top-left vertical ribbon, bottom centered name
-        // ----------------------------------------------------------------------
-        const jacosIndividualityProfiles = [
+        const defaultIndividualityProfiles = [
             {
                 name: "Aisyah Humaira",
                 tag: "14/08/2026",
@@ -1716,37 +1608,36 @@
             }
         ];
 
-        let activeCenterProfileIndex = 3; // Starts centered on "Zayd & House Team" (4th item out of 7)
+        const dbIndividualityProfiles = @json($profiles ?? []);
+        const jacosIndividualityProfiles = (Array.isArray(dbIndividualityProfiles) && dbIndividualityProfiles.length > 0)
+            ? dbIndividualityProfiles
+            : defaultIndividualityProfiles;
+
+        let activeCenterProfileIndex = Math.floor(jacosIndividualityProfiles.length / 2);
 
         function renderIndividualityCarousel() {
             const track = document.getElementById('indiv-cards-track');
-            if (!track) return;
+            if (!track || jacosIndividualityProfiles.length === 0) return;
 
             const total = jacosIndividualityProfiles.length;
-            // Render 7 visible slots (-3, -2, -1, 0, +1, +2, +3 relative to activeCenterProfileIndex)
             const offsets = [-3, -2, -1, 0, 1, 2, 3];
 
             track.innerHTML = offsets.map(offset => {
                 const itemIdx = (activeCenterProfileIndex + offset + total * 10) % total;
                 const profile = jacosIndividualityProfiles[itemIdx];
 
-                // Alternating Portrait & Square pattern based on slot position (exact Screenshot 3 rhythm)
-                // Center (0), -2, +2 are Tall Portrait; -1, +1, -3, +3 are Smaller Square
                 const isPortraitSlot = Math.abs(offset) % 2 === 0;
                 const isEdgeFaded = Math.abs(offset) >= 3;
                 const isSubtleDimmed = Math.abs(offset) === 1 && !isPortraitSlot;
 
-                // Dimensions matching Screenshot 3
                 const sizeClasses = isPortraitSlot
                     ? "w-[230px] sm:w-[265px] h-[340px] sm:h-[385px]"
                     : "w-[185px] sm:w-[215px] h-[205px] sm:h-[235px]";
 
-                // Frame & Fade styling matching Screenshot 3
                 const edgeOpacityClass = isEdgeFaded
                     ? "opacity-35 hover:opacity-75 scale-95"
                     : "opacity-100 hover:-translate-y-1.5 shadow-xl";
 
-                // Border frame color in JACOS palette (Blue/Indigo/Gold accent frame)
                 const frameBgClass = isEdgeFaded
                     ? "bg-[#9EC6E1]/60 border-[#6DAAD3]/50"
                     : "bg-[#0D72B5] border-[#2F3181]";
@@ -1755,23 +1646,19 @@
                     <article onclick="handleIndividualityCardClick(${offset}, ${itemIdx})" 
                              class="relative shrink-0 ${sizeClasses} ${edgeOpacityClass} ${frameBgClass} p-[7px] border transition-all duration-500 cursor-pointer group">
                         
-                        <!-- Inner Image Container -->
                         <div class="relative w-full h-full overflow-hidden bg-jacos-indigo">
                             <img src="${profile.img}" 
                                  alt="${profile.name}" 
                                  class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105">
                             
-                            <!-- Subtle Dark/Blue Tint on Square Cards or Bottom Gradient on Portrait Cards -->
                             <div class="absolute inset-0 ${isSubtleDimmed ? 'bg-jacos-indigo/45 group-hover:bg-jacos-indigo/20' : 'bg-gradient-to-t from-black/80 via-black/15 to-transparent'} transition-colors duration-300"></div>
 
-                            <!-- Top-Left Vertical Ribbon Tag (Exact Screenshot 3 placement) -->
                             <div class="absolute top-0 left-0 bg-[#0D72B5]/95 text-white px-1.5 py-2.5 shadow-md">
                                 <span class="indiv-vertical-tag block font-heading font-bold text-[10px] sm:text-[11px] tracking-wider uppercase text-jacos-gold">
                                     ${profile.tag}
                                 </span>
                             </div>
 
-                            <!-- Student Name Centered at Bottom -->
                             <div class="absolute bottom-4 left-3 right-3 text-center">
                                 <h3 class="font-heading font-bold text-white text-sm sm:text-base tracking-wide drop-shadow">
                                     ${profile.name}
@@ -1785,6 +1672,7 @@
 
         function shiftIndividualityCarousel(step) {
             const total = jacosIndividualityProfiles.length;
+            if (total === 0) return;
             activeCenterProfileIndex = (activeCenterProfileIndex + step + total) % total;
             renderIndividualityCarousel();
         }
@@ -1820,14 +1708,14 @@
 
         function modalStepProfile(step) {
             const total = jacosIndividualityProfiles.length;
+            if (total === 0) return;
             const nextIndex = (activeCenterProfileIndex + step + total) % total;
             openIndividualityModal(nextIndex);
             renderIndividualityCarousel();
         }
 
         // ----------------------------------------------------------------------
-        // 6. SMOOTH SCROLL-REVEAL ANIMATION CONTROLLER (INTERSECTION OBSERVER)
-        //    - Animates elements with `.reveal-on-scroll` smoothly on scroll down
+        // 5. SMOOTH SCROLL-REVEAL ANIMATION CONTROLLER (INTERSECTION OBSERVER)
         // ----------------------------------------------------------------------
         function initSmoothScrollReveal() {
             const revealElements = document.querySelectorAll('.reveal-on-scroll');
@@ -1851,7 +1739,6 @@
             revealElements.forEach(el => observer.observe(el));
         }
 
-        // Initialize Carousel & Scroll-Reveal Animations on Page Load
         window.addEventListener('DOMContentLoaded', () => {
             renderIndividualityCarousel();
             initSmoothScrollReveal();
