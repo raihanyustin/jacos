@@ -32,13 +32,13 @@ Route::get('/', function () {
 
     return view('homepage', compact('profiles'));
 })->name('home');
-Route::get('/Homepage.html', fn () => redirect()->route('home'));
+Route::get('/Homepage', fn () => redirect()->route('home'));
 
 Route::get('/programs', function () {
     $programs = Program::orderBy('sort_order')->get();
     return view('programs', compact('programs'));
 })->name('programs');
-Route::get('/Programs.html', fn () => redirect()->route('programs'));
+Route::get('/Programs', fn () => redirect()->route('programs'));
 
 Route::get('/news', function () {
     $featuredNews = News::where('is_featured', true)->latest('published_at')->first()
@@ -46,16 +46,16 @@ Route::get('/news', function () {
     $articles = News::latest('published_at')->get();
     return view('news', compact('featuredNews', 'articles'));
 })->name('news');
-Route::get('/News.html', fn () => redirect()->route('news'));
+Route::get('/News', fn () => redirect()->route('news'));
 
 Route::get('/career', function () {
     $vacancies = Vacancy::where('is_active', true)->latest()->get();
     return view('career', compact('vacancies'));
 })->name('career');
-Route::get('/Career.html', fn () => redirect()->route('career'));
+Route::get('/Career', fn () => redirect()->route('career'));
 
 Route::get('/admission', function () {
     $admission = AdmissionSetting::first();
     return view('admission', compact('admission'));
 })->name('admission');
-Route::get('/Admission.html', fn () => redirect()->route('admission'));
+Route::get('/Admission', fn () => redirect()->route('admission'));

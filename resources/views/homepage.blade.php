@@ -1252,7 +1252,7 @@
 
         <!-- 6.3 Bottom Bar: Centered "View all profiles" + Right Arrow Controls -->
         <div class="reveal-on-scroll reveal-delay-200 max-w-[1280px] mx-auto px-6 sm:px-12 mt-12 relative flex items-center justify-center">
-            <button type="button" onclick="openIndividualityModal(activeCenterProfileIndex)" class="group flex flex-col items-center focus:outline-none">
+            <a href="/"></a><button type="button" onclick="openIndividualityModal(activeCenterProfileIndex)" class="group flex flex-col items-center focus:outline-none">
                 <span class="font-heading font-semibold text-sm sm:text-base text-jacos-indigo group-hover:text-jacos-blue transition-colors pb-3 px-8">
                     View all profiles
                 </span>

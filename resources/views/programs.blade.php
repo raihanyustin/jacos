@@ -875,11 +875,11 @@
                 <div class="lg:col-span-2 space-y-3">
                     <h4 class="font-heading font-bold text-xs uppercase tracking-[0.2em] text-jacos-gold">Navigation</h4>
                     <ul class="space-y-2.5 text-sm text-white/80">
-                        <li><a href="Homepage" class="hover:text-jacos-gold transition-colors">Home</a></li>
-                        <li><a href="Programs" class="text-jacos-gold font-semibold">Programs</a></li>
-                        <li><a href="News" class="hover:text-jacos-gold transition-colors">News</a></li>
-                        <li><a href="Career" class="hover:text-jacos-gold transition-colors">Career</a></li>
-                        <li><a href="Admission" class="hover:text-jacos-gold transition-colors">Admission</a></li>
+                        <li><a href="/homepage" class="hover:text-jacos-gold transition-colors">Home</a></li>
+                        <li><a href="/programs" class="text-jacos-gold font-semibold">Programs</a></li>
+                        <li><a href="/news" class="hover:text-jacos-gold transition-colors">News</a></li>
+                        <li><a href="/career" class="hover:text-jacos-gold transition-colors">Career</a></li>
+                        <li><a href="/admission" class="hover:text-jacos-gold transition-colors">Admission</a></li>
                     </ul>
                 </div>
 

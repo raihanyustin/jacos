@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Career & Opportunities | Jakarta Cosmopolite Islamic School (JACOS)</title>
     <meta name="description" content="Join our visionary team of educators and professionals at Jakarta Cosmopolite Islamic School (JACOS). We're hiring Primary Teacher and accepting Talent Pool applications.">
-    <link rel="icon" type="image/png" href="Asset/LOGO-JACOS.png">
+    <link rel="icon" type="image/png" href="{{ asset('Asset/LOGO-JACOS.png') }}">
 
     <!-- ==========================================================================
          01. BRAND GUIDELINE TYPOGRAPHY (JACOS 2026)
@@ -188,6 +188,15 @@
 </head>
 <body class="selection:bg-jacos-gold selection:text-jacos-indigo">
 
+    @php
+        $vacancyList = isset($vacancies) ? $vacancies : collect();
+        $totalOpenings = $vacancyList->count();
+        $preschoolCount = $vacancyList->where('department', 'preschool')->count();
+        $primaryCount = $vacancyList->where('department', 'primary')->count();
+        $islamicCount = $vacancyList->where('department', 'islamic')->count();
+        $adminCount = $vacancyList->where('department', 'admin')->count();
+    @endphp
+
     <!-- ==========================================================================
          SECTION 1: NAVBAR (TRANSPARENT AT TOP -> SOLID WHITE ON SCROLL DOWN)
          ========================================================================== -->
@@ -195,8 +204,8 @@
         <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 flex items-center justify-between">
             
             <!-- 1.1 Left: Official JACOS Shield Logogram + 3-Line Logotype -->
-            <a href="Homepage" class="logo-safe-zone flex items-center gap-3.5 group focus:outline-none" aria-label="Jakarta Cosmopolite Islamic School Home">
-                <img src="Asset/LOGO-JACOS.png" alt="" class="w-16 h-16 object-contain transition-transform duration-300 group-hover:scale-105">
+            <a href="{{ url('/') }}" class="logo-safe-zone flex items-center gap-3.5 group focus:outline-none" aria-label="Jakarta Cosmopolite Islamic School Home">
+                <img src="{{ asset('Asset/LOGO-JACOS.png') }}" alt="Logo JACOS" class="w-16 h-16 object-contain transition-transform duration-300 group-hover:scale-105">
 
                 <div id="navbar-logo-text" class="flex flex-col justify-center leading-[1.12] tracking-wide font-heading font-extrabold text-white transition-colors duration-300 text-xs sm:text-sm md:text-[15px]">
                     <span>JAKARTA</span>
@@ -207,26 +216,26 @@
 
             <!-- 1.2 Center: Main Navigation Menu (Career is Active on this Page) -->
             <nav class="hidden lg:flex items-center space-x-8 xl:space-x-10" aria-label="Primary Navigation">
-                <a href="Homepage" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+                <a href="{{ url('/') }}" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
                     Home
                 </a>
-                <a href="Programs" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+                <a href="{{ url('/programs') }}" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
                     Programs
                 </a>
-                <a href="News" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+                <a href="{{ url('/news') }}" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
                     News
                 </a>
-                <a href="Career" class="nav-item nav-link-underlined active-nav text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+                <a href="{{ url('/career') }}" class="nav-item nav-link-underlined active-nav text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
                     Career
                 </a>
-                <a href="Admission" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+                <a href="{{ url('/admission') }}" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
                     Admission
                 </a>
             </nav>
 
             <!-- 1.3 Right: Contact Us Link & Mobile Menu Button -->
             <div class="flex items-center space-x-5">
-                <a href="https://wa.me/6282140000477"" class="nav-item nav-link-underlined hidden sm:inline-block text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+                <a href="https://wa.me/6282140000477" target="_blank" rel="noopener noreferrer" class="nav-item nav-link-underlined hidden sm:inline-block text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
                     Contact Us
                 </a>
 
@@ -240,11 +249,11 @@
         <!-- 1.4 Responsive Mobile Dropdown Menu -->
         <div id="mobile-menu-drawer" class="hidden lg:hidden bg-white border-t border-slate-100 shadow-2xl px-6 py-6 mt-3">
             <div class="flex flex-col space-y-4 font-heading font-bold text-sm text-jacos-indigo">
-                <a href="Homepage" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Home</a>
-                <a href="Programs" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Programs</a>
-                <a href="News" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">News</a>
-                <a href="Career" class="mobile-nav-link py-2 border-b border-slate-100 text-jacos-blue">Career</a>
-                <a href="Admission" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Admission</a>
+                <a href="{{ url('/') }}" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Home</a>
+                <a href="{{ url('/programs') }}" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Programs</a>
+                <a href="{{ url('/news') }}" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">News</a>
+                <a href="{{ url('/career') }}" class="mobile-nav-link py-2 border-b border-slate-100 text-jacos-blue">Career</a>
+                <a href="{{ url('/admission') }}" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Admission</a>
                 <a href="#footer-contact" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Contact Us</a>
             </div>
         </div>
@@ -258,7 +267,7 @@
         
         <!-- 2.1 Background Image & Editorial Gradient -->
         <div class="absolute inset-0 z-0">
-            <img src="Asset/Career Background.png" 
+            <img src="{{ asset('Asset/Career Background.png') }}" 
                  alt="Career at Jakarta Cosmopolite Islamic School" 
                  class="w-full h-full object-cover object-bottom scale-100 animate-[pulse_16s_ease-in-out_infinite]"
                  onerror="this.src='https://placehold.co/1920x900/2F3181/FFD225?text=Career+at+JACOS'">
@@ -285,7 +294,7 @@
         <div class="relative z-10 w-full pb-8 pt-6 bg-gradient-to-t from-black/85 via-black/40 to-transparent">
             <div class="max-w-7xl mx-auto px-6 flex flex-wrap items-center justify-center gap-8 sm:gap-16">
                 <a href="#current-openings" class="hero-bottom-link text-white hover:text-jacos-gold font-heading font-semibold text-sm sm:text-base tracking-wide transition-colors flex items-center gap-2 group">
-                    <span>Current Job Openings (1)</span>
+                    <span>Current Job Openings ({{ $totalOpenings }})</span>
                     <i class="ph-bold ph-arrow-down-right text-sm text-jacos-gold group-hover:translate-x-0.5 group-hover:translate-y-0.5 transition-transform"></i>
                 </a>
                 <a href="#why-work-at-jacos" class="hero-bottom-link text-white hover:text-jacos-gold font-heading font-semibold text-sm sm:text-base tracking-wide transition-colors flex items-center gap-2 group">
@@ -303,10 +312,7 @@
 
 
     <!-- ==========================================================================
-         SECTION 3: CURRENT JOB OPENINGS (FEATURING "WE'RE HIRING PRIMARY TEACHER!")
-         - Displays active job opening card for Primary School
-         - Automatically toggles Empty State if a department with 0 openings is selected
-         - Ready for Laravel Blade @forelse($vacancies as $job) ... @empty ... @endforelse
+         SECTION 3: CURRENT JOB OPENINGS (CONNECTED TO FILAMENT CMS)
          ========================================================================== -->
     <section id="current-openings" class="py-24 lg:py-32 bg-white relative overflow-hidden">
         <!-- Decorative Brand Blurs -->
@@ -329,196 +335,186 @@
                 </p>
             </div>
 
-            <!-- 3.2 Department Filter Bar (All Departments & Primary School show 1 Active Opening) -->
+            <!-- 3.2 Department Filter Bar (Dynamic Counts from Filament) -->
             <div class="reveal-on-scroll reveal-delay-100 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-12">
                 <button type="button" onclick="selectDepartmentFilter(this, 'all', 'All Departments')" class="dept-filter-btn active px-5 py-2.5 rounded-xl border border-slate-200 font-heading font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-2">
                     <span>All Departments</span>
-                    <span class="px-2 py-0.5 rounded-full bg-jacos-gold text-jacos-indigo font-extrabold text-[10px]">1</span>
+                    <span class="px-2 py-0.5 rounded-full bg-jacos-gold text-jacos-indigo font-extrabold text-[10px]">{{ $totalOpenings }}</span>
                 </button>
                 <button type="button" onclick="selectDepartmentFilter(this, 'preschool', 'Preschool & Kindergarten')" class="dept-filter-btn px-5 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 font-heading font-bold text-xs uppercase tracking-wider text-slate-700 transition-all flex items-center gap-2">
                     <span>Preschool &amp; Kindergarten</span>
-                    <span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-600 text-[10px]">0</span>
+                    <span class="px-2 py-0.5 rounded-full {{ $preschoolCount > 0 ? 'bg-emerald-500 text-white font-extrabold' : 'bg-slate-200 text-slate-600' }} text-[10px]">{{ $preschoolCount }}</span>
                 </button>
                 <button type="button" onclick="selectDepartmentFilter(this, 'primary', 'Primary School')" class="dept-filter-btn px-5 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 font-heading font-bold text-xs uppercase tracking-wider text-slate-700 transition-all flex items-center gap-2">
                     <span>Primary School</span>
-                    <span class="px-2 py-0.5 rounded-full bg-emerald-500 text-white font-extrabold text-[10px]">1</span>
+                    <span class="px-2 py-0.5 rounded-full {{ $primaryCount > 0 ? 'bg-emerald-500 text-white font-extrabold' : 'bg-slate-200 text-slate-600' }} text-[10px]">{{ $primaryCount }}</span>
                 </button>
                 <button type="button" onclick="selectDepartmentFilter(this, 'islamic', 'Islamic & Qur\'anic Studies')" class="dept-filter-btn px-5 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 font-heading font-bold text-xs uppercase tracking-wider text-slate-700 transition-all flex items-center gap-2">
                     <span>Islamic &amp; Qur'anic Studies</span>
-                    <span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-600 text-[10px]">0</span>
+                    <span class="px-2 py-0.5 rounded-full {{ $islamicCount > 0 ? 'bg-emerald-500 text-white font-extrabold' : 'bg-slate-200 text-slate-600' }} text-[10px]">{{ $islamicCount }}</span>
                 </button>
                 <button type="button" onclick="selectDepartmentFilter(this, 'admin', 'Administration & Support')" class="dept-filter-btn px-5 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 font-heading font-bold text-xs uppercase tracking-wider text-slate-700 transition-all flex items-center gap-2">
                     <span>Administration &amp; Support</span>
-                    <span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-600 text-[10px]">0</span>
+                    <span class="px-2 py-0.5 rounded-full {{ $adminCount > 0 ? 'bg-emerald-500 text-white font-extrabold' : 'bg-slate-200 text-slate-600' }} text-[10px]">{{ $adminCount }}</span>
                 </button>
             </div>
 
             <!-- ==============================================================
-                 3.3 ACTIVE JOB VACANCY CARD: WE'RE HIRING PRIMARY TEACHER!
-                 - Semua teks lowongan berada langsung di dalam HTML di bawah ini
+                 3.3 ACTIVE JOB VACANCY CARDS LIST (FROM FILAMENT)
                  ============================================================== -->
             <div id="active-vacancies-list" class="space-y-8 max-w-5xl mx-auto">
-                
-                <article id="job-primary-teacher" data-dept="primary" class="vacancy-card-item reveal-on-scroll reveal-delay-200 rounded-[2.25rem] bg-white border-2 border-jacos-blue/30 hover:border-jacos-blue shadow-editorial overflow-hidden transition-all duration-500">
-                    
-                    <!-- Top Banner Strip Inside Job Card -->
-                    <div class="bg-gradient-to-r from-jacos-indigo via-jacos-indigo to-jacos-blue px-7 py-6 sm:px-10 sm:py-8 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b-4 border-jacos-gold">
-                        <div>
-                            <div class="flex flex-wrap items-center gap-2.5 mb-3">
-                                <span class="px-3.5 py-1 rounded-full bg-emerald-500 text-white font-heading font-extrabold text-[11px] uppercase tracking-wider flex items-center gap-1.5 shadow">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>
-                                    <span>Open Vacancy</span>
-                                </span>
-                                <span class="px-3.5 py-1 rounded-full bg-jacos-gold text-jacos-indigo font-heading font-extrabold text-[11px] uppercase tracking-wider">
-                                    Primary School Department
-                                </span>
-                                <span class="px-3.5 py-1 rounded-full bg-white/15 text-white font-heading font-semibold text-[11px] uppercase tracking-wider">
-                                    Duren Sawit, East Jakarta
-                                </span>
-                            </div>
-
-                            <h3 class="font-heading font-extrabold text-2xl sm:text-3xl lg:text-4xl text-white leading-tight">
-                                We’re Hiring <span class="text-jacos-gold">Primary Teacher!</span>
-                            </h3>
-                            <p class="font-body text-white/90 text-sm sm:text-base mt-2 max-w-2xl leading-relaxed">
-                                Jakarta Cosmopolite Islamic School (JACOS) is looking for passionate and dedicated educators to join our growing team.
-                            </p>
-                        </div>
-
-                        <!-- Quick Apply CTA in Header -->
-                        <div class="shrink-0 flex flex-wrap gap-3">
-                            <a href="mailto:career@jacos.sch.id?subject=Application%20for%20Primary%20Teacher%20-%20%5BYour%20Full%20Name%5D" 
-                               class="px-6 py-3.5 rounded-xl bg-jacos-gold hover:bg-jacos-goldLight1 text-jacos-indigo font-heading font-extrabold text-xs uppercase tracking-wider shadow-gold-glow transition-all flex items-center gap-2">
-                                <i class="ph-bold ph-paper-plane-tilt text-base"></i>
-                                <span>Apply Now via Email</span>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Main Body of Job Card: Qualifications & How to Apply -->
-                    <div class="p-7 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+                @foreach($vacancyList as $job)
+                    @php
+                        $jobEmail = $job->recruitment_email ?? 'career@jacos.sch.id';
+                        $reqs = is_array($job->requirements) ? $job->requirements : [];
+                    @endphp
+                    <article id="job-{{ $job->id }}" data-dept="{{ $job->department ?? 'primary' }}" class="vacancy-card-item reveal-on-scroll reveal-delay-200 rounded-[2.25rem] bg-white border-2 border-jacos-blue/30 hover:border-jacos-blue shadow-editorial overflow-hidden transition-all duration-500">
                         
-                        <!-- Left Column: Qualifications & Requirements (7 cols) -->
-                        <div class="lg:col-span-7 space-y-5">
-                            <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 rounded-xl bg-jacos-blue/10 text-jacos-blue flex items-center justify-center shrink-0">
-                                    <i class="ph-fill ph-student text-2xl"></i>
+                        <!-- Top Banner Strip Inside Job Card -->
+                        <div class="bg-gradient-to-r from-jacos-indigo via-jacos-indigo to-jacos-blue px-7 py-6 sm:px-10 sm:py-8 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b-4 border-jacos-gold">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2.5 mb-3">
+                                    <span class="px-3.5 py-1 rounded-full bg-emerald-500 text-white font-heading font-extrabold text-[11px] uppercase tracking-wider flex items-center gap-1.5 shadow">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>
+                                        <span>Open Vacancy</span>
+                                    </span>
+                                    <span class="px-3.5 py-1 rounded-full bg-jacos-gold text-jacos-indigo font-heading font-extrabold text-[11px] uppercase tracking-wider">
+                                        {{ $job->department_label ?? 'Primary School Department' }}
+                                    </span>
+                                    <span class="px-3.5 py-1 rounded-full bg-white/15 text-white font-heading font-semibold text-[11px] uppercase tracking-wider">
+                                        {{ $job->location ?? 'Duren Sawit, East Jakarta' }}
+                                    </span>
                                 </div>
-                                <div>
-                                    <span class="block text-[11px] font-heading font-bold uppercase tracking-widest text-jacos-blue">Candidate Profile</span>
-                                    <h4 class="font-heading font-extrabold text-xl text-jacos-indigo">
-                                        Qualifications &amp; Requirements:
-                                    </h4>
-                                </div>
+
+                                <h3 class="font-heading font-extrabold text-2xl sm:text-3xl lg:text-4xl text-white leading-tight">
+                                    {{ $job->title }}
+                                </h3>
+                                <p class="font-body text-white/90 text-sm sm:text-base mt-2 max-w-2xl leading-relaxed">
+                                    {{ $job->intro_description }}
+                                </p>
                             </div>
 
-                            <ul class="space-y-3.5 pt-2 text-sm sm:text-[15px] text-slate-700 leading-relaxed">
-                                <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
-                                    <i class="ph-fill ph-check-circle text-jacos-blue text-xl shrink-0 mt-0.5"></i>
-                                    <span>Bachelor’s degree in <strong>Primary Education (PGSD)</strong>.</span>
-                                </li>
-                                <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
-                                    <i class="ph-fill ph-check-circle text-jacos-blue text-xl shrink-0 mt-0.5"></i>
-                                    <span>Minimum <strong>GPA of 3.25</strong>.</span>
-                                </li>
-                                <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
-                                    <i class="ph-fill ph-check-circle text-jacos-blue text-xl shrink-0 mt-0.5"></i>
-                                    <span>At least <strong>2 years</strong> of teaching experience.</span>
-                                </li>
-                                <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
-                                    <i class="ph-fill ph-check-circle text-jacos-blue text-xl shrink-0 mt-0.5"></i>
-                                    <span>English proficiency certificate (minimum <strong>TOEFL 500</strong> or <strong>TOEIC 750</strong>).</span>
-                                </li>
-                                <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
-                                    <i class="ph-fill ph-check-circle text-jacos-blue text-xl shrink-0 mt-0.5"></i>
-                                    <span><strong>Teaching portfolio</strong>.</span>
-                                </li>
-                                <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-jacos-blue/5 border border-jacos-blue/20">
-                                    <i class="ph-fill ph-video-camera text-jacos-indigo text-xl shrink-0 mt-0.5"></i>
-                                    <span>A <strong>short teaching demonstration video</strong> (approximately 5 minutes), conducted entirely in English, showcasing your teaching skills and instructional delivery.</span>
-                                </li>
-                            </ul>
-                        </div>
-
-                        <!-- Right Column: How to Apply Box (5 cols) -->
-                        <div class="lg:col-span-5 bg-gradient-to-b from-slate-50 to-jacos-blue/5 rounded-3xl p-6 sm:p-8 border-2 border-jacos-blue/20 flex flex-col justify-between space-y-6">
-                            <div class="space-y-4">
-                                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-jacos-indigo text-jacos-gold font-heading font-extrabold text-[11px] uppercase tracking-wider">
-                                    <i class="ph-fill ph-envelope-open"></i>
-                                    <span>Application Submission</span>
-                                </div>
-
-                                <h4 class="font-heading font-extrabold text-xl sm:text-2xl text-jacos-indigo">
-                                    How to Apply:
-                                </h4>
-
-                                <p class="font-body text-slate-600 text-sm sm:text-[15px] leading-relaxed">
-                                    Send your <strong>CV</strong>, <strong>supporting documents</strong>, <strong>teaching portfolio</strong>, and <strong>teaching demonstration video</strong> to:
-                                </p>
-
-                                <!-- Official Career Email Highlight Box -->
-                                <div class="p-4 rounded-2xl bg-white border-2 border-jacos-blue/30 shadow-sm flex items-center justify-between gap-3">
-                                    <div class="flex items-center gap-3 overflow-hidden">
-                                        <div class="w-10 h-10 rounded-xl bg-jacos-gold text-jacos-indigo flex items-center justify-center shrink-0">
-                                            <i class="ph-bold ph-at text-xl"></i>
-                                        </div>
-                                        <div class="truncate">
-                                            <span class="block text-[10px] font-heading font-bold uppercase tracking-widest text-slate-400">Official Recruitment Email</span>
-                                            <a href="mailto:career@jacos.sch.id?subject=Application%20for%20Primary%20Teacher%20-%20%5BYour%20Full%20Name%5D" class="font-heading font-extrabold text-sm sm:text-base text-jacos-blue hover:text-jacos-indigo underline truncate block">
-                                                career@jacos.sch.id
-                                            </a>
-                                        </div>
-                                    </div>
-                                    <button type="button" onclick="copyCareerEmail()" id="copy-email-btn" class="px-3 py-2 rounded-lg bg-slate-100 hover:bg-jacos-indigo hover:text-white text-slate-700 font-heading font-bold text-[11px] uppercase tracking-wider transition-colors shrink-0" title="Copy Email Address">
-                                        Copy
-                                    </button>
-                                </div>
-
-                                <!-- Application Checklist Reminder -->
-                                <div class="p-4 rounded-2xl bg-amber-50/90 border border-amber-200 text-xs text-slate-700 space-y-1.5">
-                                    <p class="font-heading font-extrabold text-jacos-indigo uppercase tracking-wider flex items-center gap-1.5">
-                                        <i class="ph-fill ph-check-square-offset text-amber-600 text-base"></i>
-                                        <span>Document Checklist Before Sending:</span>
-                                    </p>
-                                    <p class="text-slate-600 leading-relaxed">
-                                        1. Updated CV &amp; S1 PGSD Transcript (GPA &ge; 3.25)<br>
-                                        2. TOEFL ITP (&ge; 500) or TOEIC (&ge; 750) Certificate<br>
-                                        3. Teaching Portfolio<br>
-                                        4. 5-Minute English Teaching Demo Video (File/Link)
-                                    </p>
-                                </div>
-                            </div>
-
-                            <!-- Closing Callout & Action Buttons -->
-                            <div class="pt-4 border-t border-slate-200/80 space-y-4">
-                                <p class="font-heading font-bold text-xs sm:text-sm text-jacos-indigo italic text-center">
-                                    "Join the JACOS family and be part of an inspiring learning journey!"
-                                </p>
-
-                                <a href="mailto:career@jacos.sch.id?subject=Application%20for%20Primary%20Teacher%20-%20%5BYour%20Full%20Name%5D&body=Assalamu'alaikum%20HR%20%26%20Recruitment%20Team%20JACOS%2C%0A%0APlease%20find%20attached%20my%20application%20for%20the%20Primary%20Teacher%20position%3A%0A1.%20Curriculum%20Vitae%20(CV)%0A2.%20Supporting%20Documents%20(PGSD%20Degree%2C%20Transcript%2C%20TOEFL%2FTOEIC)%0A3.%20Teaching%20Portfolio%0A4.%205-Minute%20English%20Teaching%20Demonstration%20Video%20Link%3A%20%5BInsert%20Link%5D%0A%0AThank%20you%20for%20your%20time%20and%20consideration." 
-                                   class="w-full py-4 px-6 rounded-xl bg-jacos-indigo hover:bg-jacos-blue text-white font-heading font-extrabold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-lg">
-                                    <i class="ph-bold ph-envelope-simple text-jacos-gold text-base"></i>
-                                    <span>Send Application to career@jacos.sch.id</span>
+                            <!-- Quick Apply CTA in Header -->
+                            <div class="shrink-0 flex flex-wrap gap-3">
+                                <a href="mailto:{{ $jobEmail }}?subject={{ rawurlencode('Application for ' . $job->title . ' - [Your Full Name]') }}" 
+                                   class="px-6 py-3.5 rounded-xl bg-jacos-gold hover:bg-jacos-goldLight1 text-jacos-indigo font-heading font-extrabold text-xs uppercase tracking-wider shadow-gold-glow transition-all flex items-center gap-2">
+                                    <i class="ph-bold ph-paper-plane-tilt text-base"></i>
+                                    <span>Apply Now via Email</span>
                                 </a>
                             </div>
                         </div>
 
-                    </div>
+                        <!-- Main Body of Job Card: Qualifications & How to Apply -->
+                        <div class="p-7 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+                            
+                            <!-- Left Column: Qualifications & Requirements (7 cols) -->
+                            <div class="lg:col-span-7 space-y-5">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-jacos-blue/10 text-jacos-blue flex items-center justify-center shrink-0">
+                                        <i class="ph-fill ph-student text-2xl"></i>
+                                    </div>
+                                    <div>
+                                        <span class="block text-[11px] font-heading font-bold uppercase tracking-widest text-jacos-blue">Candidate Profile</span>
+                                        <h4 class="font-heading font-extrabold text-xl text-jacos-indigo">
+                                            Qualifications &amp; Requirements:
+                                        </h4>
+                                    </div>
+                                </div>
 
-                </article>
+                                <ul class="space-y-3.5 pt-2 text-sm sm:text-[15px] text-slate-700 leading-relaxed">
+                                    @foreach($reqs as $reqItem)
+                                        @php
+                                            $reqText = is_array($reqItem) ? ($reqItem['item'] ?? '') : $reqItem;
+                                            $isVideoReq = stripos($reqText, 'video') !== false;
+                                        @endphp
+                                        <li class="flex items-start gap-3 p-3.5 rounded-2xl {{ $isVideoReq ? 'bg-jacos-blue/5 border border-jacos-blue/20' : 'bg-slate-50 border border-slate-100' }}">
+                                            <i class="ph-fill {{ $isVideoReq ? 'ph-video-camera text-jacos-indigo' : 'ph-check-circle text-jacos-blue' }} text-xl shrink-0 mt-0.5"></i>
+                                            <span>{{ $reqText }}</span>
+                                        </li>
+                                    @endforeach
+                                </ul>
+                            </div>
 
+                            <!-- Right Column: How to Apply Box (5 cols) -->
+                            <div class="lg:col-span-5 bg-gradient-to-b from-slate-50 to-jacos-blue/5 rounded-3xl p-6 sm:p-8 border-2 border-jacos-blue/20 flex flex-col justify-between space-y-6">
+                                <div class="space-y-4">
+                                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-jacos-indigo text-jacos-gold font-heading font-extrabold text-[11px] uppercase tracking-wider">
+                                        <i class="ph-fill ph-envelope-open"></i>
+                                        <span>Application Submission</span>
+                                    </div>
+
+                                    <h4 class="font-heading font-extrabold text-xl sm:text-2xl text-jacos-indigo">
+                                        How to Apply:
+                                    </h4>
+
+                                    <p class="font-body text-slate-600 text-sm sm:text-[15px] leading-relaxed">
+                                        Send your <strong>CV</strong>, <strong>supporting documents</strong>, <strong>teaching portfolio</strong>, and <strong>teaching demonstration video</strong> to:
+                                    </p>
+
+                                    <!-- Official Career Email Highlight Box -->
+                                    <div class="p-4 rounded-2xl bg-white border-2 border-jacos-blue/30 shadow-sm flex items-center justify-between gap-3">
+                                        <div class="flex items-center gap-3 overflow-hidden">
+                                            <div class="w-10 h-10 rounded-xl bg-jacos-gold text-jacos-indigo flex items-center justify-center shrink-0">
+                                                <i class="ph-bold ph-at text-xl"></i>
+                                            </div>
+                                            <div class="truncate">
+                                                <span class="block text-[10px] font-heading font-bold uppercase tracking-widest text-slate-400">Official Recruitment Email</span>
+                                                <a href="mailto:{{ $jobEmail }}?subject={{ rawurlencode('Application for ' . $job->title . ' - [Your Full Name]') }}" class="font-heading font-extrabold text-sm sm:text-base text-jacos-blue hover:text-jacos-indigo underline truncate block">
+                                                    {{ $jobEmail }}
+                                                </a>
+                                            </div>
+                                        </div>
+                                        <button type="button" onclick="copyCareerEmail('{{ $jobEmail }}', this)" class="px-3 py-2 rounded-lg bg-slate-100 hover:bg-jacos-indigo hover:text-white text-slate-700 font-heading font-bold text-[11px] uppercase tracking-wider transition-colors shrink-0" title="Copy Email Address">
+                                            Copy
+                                        </button>
+                                    </div>
+
+                                    <!-- Application Checklist Reminder -->
+                                    <div class="p-4 rounded-2xl bg-amber-50/90 border border-amber-200 text-xs text-slate-700 space-y-1.5">
+                                        <p class="font-heading font-extrabold text-jacos-indigo uppercase tracking-wider flex items-center gap-1.5">
+                                            <i class="ph-fill ph-check-square-offset text-amber-600 text-base"></i>
+                                            <span>Document Checklist Before Sending:</span>
+                                        </p>
+                                        <p class="text-slate-600 leading-relaxed">
+                                            1. Updated CV &amp; Degree Transcript (GPA &ge; 3.25)<br>
+                                            2. TOEFL (&ge; 500) or TOEIC (&ge; 750) Certificate<br>
+                                            3. Teaching Portfolio<br>
+                                            4. 5-Minute English Teaching Demo Video (File/Link)
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <!-- Closing Callout & Action Buttons -->
+                                <div class="pt-4 border-t border-slate-200/80 space-y-4">
+                                    <p class="font-heading font-bold text-xs sm:text-sm text-jacos-indigo italic text-center">
+                                        "Join the JACOS family and be part of an inspiring learning journey!"
+                                    </p>
+
+                                    <a href="mailto:{{ $jobEmail }}?subject={{ rawurlencode('Application for ' . $job->title . ' - [Your Full Name]') }}" 
+                                       class="w-full py-4 px-6 rounded-xl bg-jacos-indigo hover:bg-jacos-blue text-white font-heading font-extrabold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-lg">
+                                        <i class="ph-bold ph-envelope-simple text-jacos-gold text-base"></i>
+                                        <span>Send Application to {{ $jobEmail }}</span>
+                                    </a>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </article>
+                @endforeach
             </div>
 
             <!-- ==============================================================
-                 3.4 EMPTY VACANCY STATE CARD (SHOWN WHEN FILTERING 0-OPENING DEPTS)
-                 - Automatically appears when clicking Preschool, Islamic Studies, or Admin
+                 3.4 EMPTY VACANCY STATE CARD
+                 - Automatically visible if 0 vacancies are active in Filament
+                   or when filtering a department with 0 openings
                  ============================================================== -->
-            <div id="empty-vacancy-card" class="hidden rounded-[2.25rem] bg-gradient-to-b from-slate-50 to-white border-2 border-dashed border-jacos-blueLight2/70 p-8 sm:p-14 lg:p-16 text-center shadow-editorial max-w-4xl mx-auto relative overflow-hidden">
+            <div id="empty-vacancy-card" class="{{ $totalOpenings === 0 ? '' : 'hidden' }} rounded-[2.25rem] bg-gradient-to-b from-slate-50 to-white border-2 border-dashed border-jacos-blueLight2/70 p-8 sm:p-14 lg:p-16 text-center shadow-editorial max-w-4xl mx-auto relative overflow-hidden">
                 
                 <!-- Top Right Status Pill -->
                 <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-100/90 border border-amber-300 text-jacos-indigo font-heading font-extrabold text-xs uppercase tracking-wider mb-6">
                     <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-                    <span id="empty-state-dept-label">Status: 0 Active Vacancies in This Department</span>
+                    <span id="empty-state-dept-label">Status: 0 Active Vacancies</span>
                 </div>
 
                 <!-- Center Illustration Icon -->
@@ -528,25 +524,27 @@
 
                 <!-- Main Empty State Heading -->
                 <h3 class="font-heading font-extrabold text-2xl sm:text-3xl lg:text-4xl text-jacos-indigo leading-snug">
-                    No Open Vacancies in This Department
+                    No Open Vacancies at the Moment
                 </h3>
                 <p class="font-heading font-bold text-sm sm:text-base text-jacos-blue mt-1.5">
-                    (Saat Ini Belum Ada Lowongan pada Departemen Ini)
+                    (Saat Ini Belum Ada Lowongan Pekerjaan yang Tersedia)
                 </p>
 
                 <!-- Detailed Explanation -->
                 <p class="font-body text-slate-600 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto mt-5">
-                    Currently, our active recruitment is focused on <strong>Primary Teacher (Primary School Department)</strong>. However, we warmly welcome passionate educators and staff from other departments to submit their CV to our <strong>Talent Pool</strong> below or view all active openings.
+                    Thank you for your interest in becoming part of <strong>Jakarta Cosmopolite Islamic School (JACOS)</strong>. We warmly welcome passionate educators and staff to submit their CV and portfolio to our <strong>Talent Pool</strong> below for upcoming academic intakes.
                 </p>
 
                 <!-- Action Buttons Inside Empty State -->
                 <div class="mt-9 pt-8 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-center gap-4">
-                    <button type="button" onclick="resetToAllDepartments()" class="w-full sm:w-auto px-7 py-4 rounded-xl bg-jacos-blue hover:bg-jacos-indigo text-white font-heading font-extrabold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2.5 shadow-lg">
-                        <i class="ph-bold ph-briefcase text-jacos-gold text-base"></i>
-                        <span>View Primary Teacher Vacancy (1)</span>
-                    </button>
-                    <a href="#talent-pool-section" class="w-full sm:w-auto px-7 py-4 rounded-xl bg-white hover:bg-slate-50 text-jacos-indigo border border-slate-200 font-heading font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2">
-                        <i class="ph-bold ph-paper-plane-tilt text-jacos-blue text-base"></i>
+                    @if($totalOpenings > 0)
+                        <button type="button" onclick="resetToAllDepartments()" class="w-full sm:w-auto px-7 py-4 rounded-xl bg-jacos-blue hover:bg-jacos-indigo text-white font-heading font-extrabold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2.5 shadow-lg">
+                            <i class="ph-bold ph-briefcase text-jacos-gold text-base"></i>
+                            <span>View All Active Vacancies ({{ $totalOpenings }})</span>
+                        </button>
+                    @endif
+                    <a href="#talent-pool-section" class="w-full sm:w-auto px-7 py-4 rounded-xl bg-jacos-indigo hover:bg-jacos-blue text-white font-heading font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-lg">
+                        <i class="ph-bold ph-paper-plane-tilt text-jacos-gold text-base"></i>
                         <span>Submit CV to Talent Pool</span>
                     </a>
                 </div>
@@ -566,7 +564,7 @@
             <!-- 4.1 Section Header -->
             <div class="reveal-on-scroll max-w-3xl mx-auto text-center mb-16">
                 <div class="inline-flex justify-center mb-3">
-                    <img src="Asset/LOGO-JACOS.png" alt="" class="w-16 h-16 object-contain transition-transform duration-300 group-hover:scale-105">
+                    <img src="{{ asset('Asset/LOGO-JACOS.png') }}" alt="Logo JACOS" class="w-16 h-16 object-contain transition-transform duration-300 group-hover:scale-105">
                 </div>
                 <span class="block text-xs font-heading font-extrabold uppercase tracking-[0.2em] text-jacos-blue mb-2">
                     Life &amp; Culture at JACOS
@@ -642,8 +640,6 @@
 
     <!-- ==========================================================================
          SECTION 5: TALENT POOL / SPECULATIVE APPLICATION FORM
-         - Allows candidates for other roles or Primary Teacher to submit details
-         - Ready to connect to a Laravel Controller (`CareerApplicationController@store`)
          ========================================================================== -->
     <section id="talent-pool-section" class="py-24 lg:py-32 bg-white border-t border-slate-200/80 relative">
         <div class="max-w-[1160px] mx-auto px-6 sm:px-10 lg:px-16">
@@ -661,7 +657,7 @@
                             Apply Online or Join Our Educator Talent Pool
                         </h3>
                         <p class="font-body text-white/85 text-sm sm:text-base leading-relaxed">
-                            Applying for <strong>Primary Teacher</strong> or registering interest for future roles? Send your complete application package directly to <strong>career@jacos.sch.id</strong> or leave your profile below.
+                            Applying for an open position or registering interest for future roles? Send your complete application package directly to <strong>career@jacos.sch.id</strong> or leave your profile below.
                         </p>
 
                         <div class="pt-4 border-t border-white/15 space-y-3 text-xs sm:text-sm text-white/90">
@@ -705,8 +701,8 @@
                                 <div>
                                     <label class="block font-heading font-bold text-xs uppercase tracking-wider text-jacos-indigo mb-1.5">Position Applied For *</label>
                                     <select required class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-jacos-blue">
-                                        <option value="Primary Teacher (Open Vacancy)">Primary Teacher (Open Vacancy - PGSD)</option>
-                                        <option value="Preschool & Kindergarten Teacher">Preschool &amp; Kindergarten Teacher (Talent Pool)</option>
+                                        <option value="Primary Teacher (Open Vacancy)">Primary Teacher (PGSD)</option>
+                                        <option value="Preschool & Kindergarten Teacher">Preschool &amp; Kindergarten Teacher</option>
                                         <option value="Qur'an / Tahfiz & Islamic Studies Teacher">Qur'an / Tahfiz &amp; Islamic Studies Teacher</option>
                                         <option value="English / Arabic Language Specialist">English / Arabic Language Specialist</option>
                                         <option value="School Counselor / Psychologist">School Counselor / Psychologist</option>
@@ -771,11 +767,11 @@
                     </p>
                 </div>
                 <div class="flex flex-wrap gap-4 shrink-0">
-                    <a href="Admission" class="px-6 py-3.5 rounded-xl bg-jacos-gold hover:bg-jacos-goldLight1 text-jacos-indigo font-heading font-extrabold text-sm uppercase tracking-wider shadow-lg transition-all flex items-center gap-2">
+                    <a href="{{ url('/admission') }}" class="px-6 py-3.5 rounded-xl bg-jacos-gold hover:bg-jacos-goldLight1 text-jacos-indigo font-heading font-extrabold text-sm uppercase tracking-wider shadow-lg transition-all flex items-center gap-2">
                         <span>Go to Admissions</span>
                         <i class="ph-bold ph-arrow-right"></i>
                     </a>
-                    <a href="Homepage" class="px-6 py-3.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-heading font-bold text-sm uppercase tracking-wider transition-all">
+                    <a href="{{ url('/') }}" class="px-6 py-3.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-heading font-bold text-sm uppercase tracking-wider transition-all">
                         Back to Homepage
                     </a>
                 </div>
@@ -786,8 +782,8 @@
                 
                 <!-- Column 1: Reversed White Logo & Mission (4 cols) -->
                 <div class="lg:col-span-4 space-y-5">
-                    <a href="Homepage" class="logo-safe-zone inline-flex items-center gap-3.5">
-                        <img src="Asset/LOGO-JACOS.png" alt="" class="w-16 h-16 object-contain transition-transform duration-300 group-hover:scale-105">
+                    <a href="{{ url('/') }}" class="logo-safe-zone inline-flex items-center gap-3.5">
+                        <img src="{{ asset('Asset/LOGO-JACOS.png') }}" alt="Logo JACOS" class="w-16 h-16 object-contain transition-transform duration-300 group-hover:scale-105">
                         <div class="flex flex-col justify-center leading-[1.12] font-heading font-extrabold text-white text-sm tracking-wide">
                             <span>JAKARTA</span>
                             <span>COSMOPOLITE</span>
@@ -806,7 +802,7 @@
                         <a href="https://instagram.com/jacos.school" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-jacos-gold hover:text-jacos-indigo flex items-center justify-center transition-colors" title="Instagram @jacos.school">
                             <i class="ph-bold ph-instagram-logo text-lg"></i>
                         </a>
-                        <a href="https://www.youtube.com/@jacos_id" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-jacos-gold hover:text-jacos-indigo flex items-center justify-center transition-colors" title="YouTube JACOS">
+                        <a href="https://www.youtube.com/@jacos_id" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-jacos-gold hover:text-jacos-indigo flex items-center justify-center transition-colors" title="YouTube JACOS">
                             <i class="ph-bold ph-youtube-logo text-lg"></i>
                         </a>
                         <a href="https://www.tiktok.com/@jacos_id" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-jacos-gold hover:text-jacos-indigo flex items-center justify-center transition-colors" title="TikTok @jacos_id">
@@ -819,11 +815,11 @@
                 <div class="lg:col-span-2 space-y-3">
                     <h4 class="font-heading font-bold text-xs uppercase tracking-[0.2em] text-jacos-gold">Navigation</h4>
                     <ul class="space-y-2.5 text-sm text-white/80">
-                        <li><a href="Homepage" class="hover:text-jacos-gold transition-colors">Home</a></li>
-                        <li><a href="Programs" class="hover:text-jacos-gold transition-colors">Programs</a></li>
-                        <li><a href="News" class="hover:text-jacos-gold transition-colors">News</a></li>
-                        <li><a href="Career" class="text-jacos-gold font-semibold">Career</a></li>
-                        <li><a href="Admission" class="hover:text-jacos-gold transition-colors">Admission</a></li>
+                        <li><a href="{{ url('/') }}" class="hover:text-jacos-gold transition-colors">Home</a></li>
+                        <li><a href="{{ url('/programs') }}" class="hover:text-jacos-gold transition-colors">Programs</a></li>
+                        <li><a href="{{ url('/news') }}" class="hover:text-jacos-gold transition-colors">News</a></li>
+                        <li><a href="{{ url('/career') }}" class="text-jacos-gold font-semibold">Career</a></li>
+                        <li><a href="{{ url('/admission') }}" class="hover:text-jacos-gold transition-colors">Admission</a></li>
                     </ul>
                 </div>
 
@@ -831,7 +827,7 @@
                 <div class="lg:col-span-3 space-y-3">
                     <h4 class="font-heading font-bold text-xs uppercase tracking-[0.2em] text-jacos-gold">Career &amp; HRD</h4>
                     <ul class="space-y-2.5 text-sm text-white/80">
-                        <li><a href="#current-openings" onclick="resetToAllDepartments()" class="hover:text-jacos-gold transition-colors">Hiring: Primary Teacher (1)</a></li>
+                        <li><a href="#current-openings" onclick="resetToAllDepartments()" class="hover:text-jacos-gold transition-colors">Current Job Openings ({{ $totalOpenings }})</a></li>
                         <li><a href="#why-work-at-jacos" class="hover:text-jacos-gold transition-colors">Life &amp; Culture at JACOS</a></li>
                         <li><a href="#talent-pool-section" class="hover:text-jacos-gold transition-colors">Submit CV to Talent Pool</a></li>
                         <li><a href="mailto:career@jacos.sch.id" class="hover:text-jacos-gold transition-colors">career@jacos.sch.id</a></li>
@@ -881,11 +877,6 @@
 
     <!-- ==========================================================================
          SECTION 7: JAVASCRIPT CONTROLLERS
-         1. Navbar Scroll Transition (Transparent at Top -> White on Scroll Down)
-         2. Department Filter Interaction (Filters Active Vacancy vs Empty State)
-         3. Copy Official Recruitment Email Helper
-         4. Talent Pool Form Submission Preview
-         5. Smooth Scroll-Reveal Animation Controller
          ========================================================================== -->
     <script>
         // ----------------------------------------------------------------------
@@ -940,7 +931,7 @@
         });
 
         // ----------------------------------------------------------------------
-        // 2. DEPARTMENT FILTER INTERACTION (SHOWS PRIMARY TEACHER OR EMPTY STATE)
+        // 2. DEPARTMENT FILTER INTERACTION (SHOWS VACANCIES OR EMPTY STATE)
         // ----------------------------------------------------------------------
         function selectDepartmentFilter(btnEl, deptKey, deptLabel) {
             document.querySelectorAll('.dept-filter-btn').forEach(btn => btn.classList.remove('active'));
@@ -979,15 +970,14 @@
         // ----------------------------------------------------------------------
         // 3. COPY RECRUITMENT EMAIL HELPER
         // ----------------------------------------------------------------------
-        function copyCareerEmail() {
-            navigator.clipboard.writeText('career@jacos.sch.id');
-            const btn = document.getElementById('copy-email-btn');
-            if (btn) {
-                btn.textContent = 'Copied!';
-                btn.classList.add('bg-emerald-600', 'text-white');
+        function copyCareerEmail(emailText, btnEl) {
+            navigator.clipboard.writeText(emailText || 'career@jacos.sch.id');
+            if (btnEl) {
+                btnEl.textContent = 'Copied!';
+                btnEl.classList.add('bg-emerald-600', 'text-white');
                 setTimeout(() => {
-                    btn.textContent = 'Copy';
-                    btn.classList.remove('bg-emerald-600', 'text-white');
+                    btnEl.textContent = 'Copy';
+                    btnEl.classList.remove('bg-emerald-600', 'text-white');
                 }, 2000);
             }
         }
