@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online School Admission 2026/2027 | Jakarta Cosmopolite Islamic School (JACOS)</title>
+    <meta name="description" content="Jakarta Cosmopolite Islamic School (JACOS) is currently welcoming new students through our online portal. Follow our streamlined admission procedure.">
+    <link rel="icon" type="image/png" href="Asset/LOGO-JACOS.png">
+
+    <!-- ==========================================================================
+         01. BRAND GUIDELINE TYPOGRAPHY (JACOS 2026)
+         - Primary / Headings / Navigation / Buttons: Montserrat (600, 700, 800)
+         - Secondary / Body Copy / Descriptions: Inter (400, 500, 600)
+         ========================================================================== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Phosphor Icons Library for Clean Editorial UI -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- ==========================================================================
+         02. TAILWIND CSS CONFIGURATION & JACOS 2026 COLOR PALETTE
+         Color Proportions: 60% Blue | 25% Light/White | 10% Indigo | 5% Gold Accent
+         ========================================================================== -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        jacos: {
+                            // 60% Core Blue & Tints
+                            blue: '#0D72B5',
+                            blueLight1: '#3D8EC5',
+                            blueLight2: '#6DAAD3',
+                            blueLight3: '#9EC6E1',
+                            // 10% Core Indigo & Tints
+                            indigo: '#2F3181',
+                            indigoLight1: '#484A92',
+                            indigoLight2: '#5E5FA0',
+                            indigoLight3: '#7474AD',
+                            // 5% Core Flat Gold Accent & Tints
+                            gold: '#FFD225',
+                            goldLight1: '#FFDA50',
+                            goldLight2: '#FFE47D',
+                            goldLight3: '#FFEDA6',
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['Montserrat', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'nav': '0 12px 32px -10px rgba(47, 49, 129, 0.12)',
+                        'editorial': '0 24px 48px -15px rgba(13, 114, 181, 0.14)',
+                        'gold-glow': '0 10px 25px -5px rgba(255, 210, 37, 0.4)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- ==========================================================================
+         03. CUSTOM CSS (NAVBAR STATES, NHS WATERMARK, SMOOTH REVEAL ANIMATION)
+         ========================================================================== -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1E293B;
+            background-color: #FFFFFF;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6, .font-montserrat {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Logo Minimum Clear Space (1X Safe Zone per Page 5 of Brand Guideline) */
+        .logo-safe-zone {
+            padding: 0.35rem 0.5rem;
+        }
+
+        /* ----------------------------------------------------------------------
+           A. NAVBAR UNDERLINE STYLING (MATCHING WIREFRAME & NOTTINGHAM STYLE)
+           ---------------------------------------------------------------------- */
+        .nav-link-underlined {
+            position: relative;
+            padding-bottom: 6px;
+            transition: color 0.3s ease;
+        }
+        .nav-link-underlined::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1.5px;
+            background-color: rgba(255, 255, 255, 0.55);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .nav-link-underlined:hover::after,
+        .nav-link-underlined.active-nav::after {
+            height: 2.5px;
+            background-color: #FFD225;
+        }
+
+        /* When Scrolled (White Background State) */
+        header.navbar-scrolled .nav-link-underlined::after {
+            background-color: rgba(13, 114, 181, 0.28);
+        }
+        header.navbar-scrolled .nav-link-underlined:hover::after,
+        header.navbar-scrolled .nav-link-underlined.active-nav::after {
+            height: 2.5px;
+            background-color: #0D72B5;
+        }
+
+        /* Bottom Hero Quick Links */
+        .hero-bottom-link {
+            position: relative;
+            padding-bottom: 8px;
+        }
+        .hero-bottom-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #3D8EC5;
+            transition: all 0.35s ease;
+        }
+        .hero-bottom-link:hover::after {
+            background-color: #FFD225;
+            height: 3px;
+        }
+
+        /* ----------------------------------------------------------------------
+           B. NOTTINGHAM HIGH SCHOOL WATERMARK PATTERN BACKGROUND
+           ---------------------------------------------------------------------- */
+        .nhs-watermark-bg {
+            background-color: #F4F5F8;
+            background-image: url("data:image/svg+xml,%3Csvg width='84' height='84' viewBox='0 0 84 84' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%230D72B5' stroke-width='1.2' stroke-opacity='0.07'%3E%3Cpath d='M42 14L22 22v20c0 16 20 26 20 28 0-2 20-12 20-28V22L42 14z'/%3E%3Ccircle cx='42' cy='34' r='6'/%3E%3Cpath d='M30 48c8-6 16-6 24 0'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* ----------------------------------------------------------------------
+           C. SMOOTH SCROLL-REVEAL ANIMATIONS (INTERSECTION OBSERVER)
+           ---------------------------------------------------------------------- */
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(42px);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+        .reveal-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-100 { transition-delay: 100ms; }
+        .reveal-delay-200 { transition-delay: 200ms; }
+        .reveal-delay-300 { transition-delay: 300ms; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F8FAFC;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0D72B5;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2F3181;
+        }
+    </style>
+</head>
+<body class="selection:bg-jacos-gold selection:text-jacos-indigo">
+
+    <!-- ==========================================================================
+         SECTION 1: NAVBAR (TRANSPARENT AT TOP -> SOLID WHITE ON SCROLL DOWN)
+         ========================================================================== -->
+    <header id="main-navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-gradient-to-b from-black/80 via-black/40 to-transparent py-4 lg:py-5">
+        <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 flex items-center justify-between">
+            
+            <!-- 1.1 Left: Official JACOS Shield Logogram + 3-Line Logotype -->
+            <a href="Homepage" class="logo-safe-zone flex items-center gap-3.5 group focus:outline-none" aria-label="Jakarta Cosmopolite Islamic School Home">
+                <img src="Asset/LOGO-JACOS.png" alt="Logo JACOS" class="w-16 h-16 object-contain transition-transform duration-300 group-hover:scale-105">
+
+                <div id="navbar-logo-text" class="flex flex-col justify-center leading-[1.12] tracking-wide font-heading font-extrabold text-white transition-colors duration-300 text-xs sm:text-sm md:text-[15px]">
+                    <span>JAKARTA</span>
+                    <span>COSMOPOLITE</span>
+                    <span>ISLAMIC SCHOOL</span>
+                </div>
+            </a>
+
+            <!-- 1.2 Center: Main Navigation Menu (Admission is Active on this Page) -->
+            <nav class="hidden lg:flex items-center space-x-8 xl:space-x-10" aria-label="Primary Navigation">
+                <a href="Homepage" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+                    Home
+                </a>
+                <a href="Programs" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+                    Programs
+                </a>
+                <a href="News" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+                    News
+                </a>
+                <a href="Career" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+                    Career
+                </a>
+                <a href="Admission" class="nav-item nav-link-underlined active-nav text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+                    Admission
+                </a>
+            </nav>
+
+            <!-- 1.3 Right: Contact Us Link & Mobile Menu Button -->
+            <div class="flex items-center space-x-5">
+                <a href="https://wa.me/6282140000477" target="_blank" rel="noopener noreferrer" class="nav-item nav-link-underlined hidden sm:inline-block text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+                    Contact Us
+                </a>
+
+                <button id="mobile-menu-btn" type="button" class="lg:hidden text-white p-2.5 rounded-xl hover:bg-white/15 focus:outline-none transition-colors" aria-label="Toggle Menu">
+                    <i class="ph-bold ph-list text-2xl"></i>
+                </button>
+            </div>
+
+        </div>
+
+        <!-- 1.4 Responsive Mobile Dropdown Menu -->
+        <div id="mobile-menu-drawer" class="hidden lg:hidden bg-white border-t border-slate-100 shadow-2xl px-6 py-6 mt-3">
+            <div class="flex flex-col space-y-4 font-heading font-bold text-sm text-jacos-indigo">
+                <a href="Homepage" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Home</a>
+                <a href="Programs" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Programs</a>
+                <a href="News" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">News</a>
+                <a href="Career" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Career</a>
+                <a href="Admission" class="mobile-nav-link py-2 border-b border-slate-100 text-jacos-blue">Admission</a>
+                <a href="#footer-contact" class="mobile-nav-link py-2 text-jacos-blue">Contact Us</a>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- ==========================================================================
+         SECTION 2: ADMISSION HERO BANNER
+         ========================================================================== -->
+    <section id="admission-hero" class="relative w-full h-[60vh] min-h-[650px] max-h-[640px] flex flex-col justify-between overflow-hidden bg-slate-900">
+        
+        <!-- 2.1 Background Image & Editorial Gradient -->
+        <div class="absolute inset-0 z-0">
+            <img src="Asset/Admission Background.jpeg" 
+                 alt="Admission Jakarta Cosmopolite Islamic School" 
+                 class="w-full h-full object-cover object-center scale-100 animate-[pulse_16s_ease-in-out_infinite]"
+                 onerror="this.src='https://placehold.co/1920x900/2F3181/FFD225?text=JACOS+Online+Admission'">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-jacos-indigo/70 to-jacos-indigo/95"></div>
+        </div>
+
+        <!-- Top Spacer for Fixed Navbar -->
+        <div class="h-24 relative z-10"></div>
+
+        <!-- 2.2 Center Hero Heading -->
+        <div class="relative z-10 max-w-4xl mx-auto px-6 text-center text-white my-auto">
+            <h1 class="font-heading font-extrabold text-3xl sm:text-5xl lg:text-6xl leading-[1.12] tracking-tight">
+                Jakarta Cosmopolite <span class="text-jacos-gold">Islamic School</span>
+            </h1>
+
+            <p class="font-heading font-bold text-jacos-goldLight2 text-xs sm:text-sm md:text-base uppercase tracking-[0.16em] mt-4">
+                Nurturing Faith &bull; Building Character &bull; Inspiring Joyful Learning
+            </p>
+        </div>
+
+        <!-- 2.3 Bottom Quick Section Anchors -->
+        <div class="relative z-10 w-full pb-8 pt-6 bg-gradient-to-t from-black/85 via-black/40 to-transparent">
+            <div class="max-w-7xl mx-auto px-6 flex flex-wrap items-center justify-center gap-8 sm:gap-16">
+                <a href="#online-school-admission" class="hero-bottom-link text-white hover:text-jacos-gold font-heading font-semibold text-sm sm:text-base tracking-wide transition-colors flex items-center gap-2 group">
+                    <span>Online School Admission 2026/2027</span>
+                    <i class="ph-bold ph-arrow-down-right text-sm text-jacos-gold group-hover:translate-x-0.5 group-hover:translate-y-0.5 transition-transform"></i>
+                </a>
+                <a href="#admission-stages" class="hero-bottom-link text-white hover:text-jacos-gold font-heading font-semibold text-sm sm:text-base tracking-wide transition-colors flex items-center gap-2 group">
+                    <span>Admission Procedure Stages</span>
+                    <i class="ph-bold ph-arrow-down-right text-sm text-jacos-gold group-hover:translate-x-0.5 group-hover:translate-y-0.5 transition-transform"></i>
+                </a>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================================================
+         SECTION 3: JACOS ADMISSION 2027 (EXACT CONTENT FROM SCREENSHOT)
+         1. Banner Card:
+            - "JACOS Admission 2027"
+            - "ONLINE SCHOOL ADMISSION 2026/2027"
+            - Exact paragraph description
+            - Buttons: "Apply Now" & "Contact us ->"
+         2. Three Stages:
+            - "Stage One: Application & Assessment"
+            - "Stage Two: Assessment Results & Policy Review"
+            - "Stage Three: Final Enrollment & Welcome"
+         3. Button:
+            - "Download Brochure ->"
+         ========================================================================== -->
+    <section id="online-school-admission" class="py-20 lg:py-28 nhs-watermark-bg relative overflow-hidden">
+        <!-- Decorative Brand Blurs -->
+        <div class="absolute top-12 left-0 w-96 h-96 bg-jacos-blueLight3/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-12 right-0 w-96 h-96 bg-jacos-goldLight3/30 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-[1160px] mx-auto px-6 sm:px-10 lg:px-16 relative z-10">
+
+            <!-- 3.1 Main Online School Admission 2026/2027 Card -->
+            <div class="reveal-on-scroll rounded-[2.25rem] bg-white shadow-editorial border border-slate-200/90 p-8 sm:p-12 lg:p-16 relative overflow-hidden">
+                
+                <!-- Subtle Geometric Architectural Accent on the Right (Matching Screenshot Feel in JACOS Palette) -->
+                <div class="absolute -right-16 -top-16 w-80 h-80 rounded-3xl bg-gradient-to-br from-jacos-blue/10 via-jacos-indigo/5 to-transparent rotate-12 pointer-events-none"></div>
+                <div class="absolute right-10 -bottom-20 w-72 h-72 rounded-3xl bg-gradient-to-tr from-jacos-gold/15 via-jacos-blue/5 to-transparent -rotate-12 pointer-events-none"></div>
+                <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-jacos-indigo via-jacos-blue to-jacos-gold"></div>
+
+                <div class="relative z-10 max-w-4xl">
+                    <!-- Eyebrow Title -->
+                    <span class="block font-heading font-bold text-base sm:text-xl text-jacos-blue tracking-wide mb-2">
+                        JACOS Admission 2027
+                    </span>
+
+                    <!-- Main Heading -->
+                    <h2 class="font-heading font-extrabold text-2xl sm:text-4xl lg:text-[42px] text-jacos-indigo leading-tight tracking-tight uppercase">
+                        ONLINE SCHOOL ADMISSION 2026/2027
+                    </h2>
+
+                    <!-- Description Paragraph (Exact Text) -->
+                    <p class="font-body text-slate-600 text-sm sm:text-base lg:text-[17px] leading-relaxed mt-5">
+                        Jakarta Cosmopolite Islamic School (JACOS) is currently welcoming new students through our online portal. We offer year-round enrollment, with class placement determined by the student’s age and developmental stage. We invite you to follow our streamlined admission procedure to begin your child’s journey in nurturing faith, building character, and inspiring joyful learning.
+                    </p>
+
+                    <!-- Action Buttons: Apply Now & Contact us -> -->
+                    <div class="mt-9 flex flex-wrap items-center gap-4">
+                        <button type="button" class="px-8 py-3.5 rounded-full bg-jacos-indigo hover:bg-jacos-blue text-white font-heading font-bold text-sm tracking-wide shadow-lg transition-all duration-300 hover:-translate-y-0.5">
+                            <a href="https://jacos.sch.id/connect/" target="_blank" rel="noopener noreferrer">Apply Now</a>
+                        </button>
+
+                        <a href="https://wa.me/6282140000477?text=Assalamu'alaikum%20Tim%20Admisi%20JACOS,%20saya%20ingin%20bertanya%20mengenai%20Online%20School%20Admission%202026/2027." 
+                           target="_blank" rel="noopener noreferrer"
+                           class="px-8 py-3.5 rounded-full bg-white hover:bg-jacos-blue hover:text-white text-jacos-indigo border-2 border-jacos-blue font-heading font-bold text-sm tracking-wide transition-all duration-300 flex items-center gap-2 group">
+                            <span>Contact us</span>
+                            <i class="ph-bold ph-arrow-right text-base group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 3.2 Three Admission Stages Section -->
+            <div id="admission-stages" class="mt-14 lg:mt-16 space-y-5">
+
+                <!-- Stage One: Application & Assessment -->
+                <div class="reveal-on-scroll reveal-delay-100 rounded-2xl bg-white border border-slate-200/90 hover:border-jacos-blue shadow-sm hover:shadow-editorial transition-all duration-300 overflow-hidden">
+                    <button type="button" onclick="toggleStageAccordion(1)" class="w-full px-6 py-6 sm:px-9 sm:py-7 text-left flex items-center justify-between gap-4 group">
+                        <div class="flex items-center gap-4 sm:gap-5">
+                            <span class="w-11 h-11 rounded-xl bg-jacos-indigo text-jacos-gold font-heading font-extrabold text-sm flex items-center justify-center shrink-0 shadow-sm group-hover:bg-jacos-blue group-hover:text-white transition-colors">
+                                01
+                            </span>
+                            <h3 class="font-heading font-bold text-lg sm:text-2xl text-slate-800 group-hover:text-jacos-indigo transition-colors">
+                                Stage One: Application &amp; Assessment
+                            </h3>
+                        </div>
+                        <span id="stage-icon-1" class="w-9 h-9 rounded-full bg-slate-100 group-hover:bg-jacos-blue/10 text-jacos-indigo flex items-center justify-center shrink-0 transition-transform duration-300">
+                            <i class="ph-bold ph-caret-down text-lg"></i>
+                        </span>
+                    </button>
+                    <div id="stage-content-1" class="hidden px-6 pb-7 sm:px-9 sm:pb-8 pt-1 border-t border-slate-100 text-slate-600 text-sm sm:text-base leading-relaxed">
+                        <p class="pl-0 sm:pl-16">
+                            Complete the online registration form and submit the required initial documents through our admission portal. Once registered, our Admissions Team will schedule a school observation, student developmental readiness assessment, and parent interview.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Stage Two: Assessment Results & Policy Review -->
+                <div class="reveal-on-scroll reveal-delay-200 rounded-2xl bg-white border border-slate-200/90 hover:border-jacos-blue shadow-sm hover:shadow-editorial transition-all duration-300 overflow-hidden">
+                    <button type="button" onclick="toggleStageAccordion(2)" class="w-full px-6 py-6 sm:px-9 sm:py-7 text-left flex items-center justify-between gap-4 group">
+                        <div class="flex items-center gap-4 sm:gap-5">
+                            <span class="w-11 h-11 rounded-xl bg-jacos-indigo text-jacos-gold font-heading font-extrabold text-sm flex items-center justify-center shrink-0 shadow-sm group-hover:bg-jacos-blue group-hover:text-white transition-colors">
+                                02
+                            </span>
+                            <h3 class="font-heading font-bold text-lg sm:text-2xl text-slate-800 group-hover:text-jacos-indigo transition-colors">
+                                Stage Two: Assessment Results &amp; Policy Review
+                            </h3>
+                        </div>
+                        <span id="stage-icon-2" class="w-9 h-9 rounded-full bg-slate-100 group-hover:bg-jacos-blue/10 text-jacos-indigo flex items-center justify-center shrink-0 transition-transform duration-300">
+                            <i class="ph-bold ph-caret-down text-lg"></i>
+                        </span>
+                    </button>
+                    <div id="stage-content-2" class="hidden px-6 pb-7 sm:px-9 sm:pb-8 pt-1 border-t border-slate-100 text-slate-600 text-sm sm:text-base leading-relaxed">
+                        <p class="pl-0 sm:pl-16">
+                            Parents receive the official assessment feedback and class placement recommendation based on the student’s age and developmental stage, followed by a review of JACOS academic policies, school regulations, and tuition guidelines.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Stage Three: Final Enrollment & Welcome -->
+                <div class="reveal-on-scroll reveal-delay-300 rounded-2xl bg-white border border-slate-200/90 hover:border-jacos-blue shadow-sm hover:shadow-editorial transition-all duration-300 overflow-hidden">
+                    <button type="button" onclick="toggleStageAccordion(3)" class="w-full px-6 py-6 sm:px-9 sm:py-7 text-left flex items-center justify-between gap-4 group">
+                        <div class="flex items-center gap-4 sm:gap-5">
+                            <span class="w-11 h-11 rounded-xl bg-jacos-indigo text-jacos-gold font-heading font-extrabold text-sm flex items-center justify-center shrink-0 shadow-sm group-hover:bg-jacos-blue group-hover:text-white transition-colors">
+                                03
+                            </span>
+                            <h3 class="font-heading font-bold text-lg sm:text-2xl text-slate-800 group-hover:text-jacos-indigo transition-colors">
+                                Stage Three: Final Enrollment &amp; Welcome
+                            </h3>
+                        </div>
+                        <span id="stage-icon-3" class="w-9 h-9 rounded-full bg-slate-100 group-hover:bg-jacos-blue/10 text-jacos-indigo flex items-center justify-center shrink-0 transition-transform duration-300">
+                            <i class="ph-bold ph-caret-down text-lg"></i>
+                        </span>
+                    </button>
+                    <div id="stage-content-3" class="hidden px-6 pb-7 sm:px-9 sm:pb-8 pt-1 border-t border-slate-100 text-slate-600 text-sm sm:text-base leading-relaxed">
+                        <p class="pl-0 sm:pl-16">
+                            Finalize the enrollment administration, uniform fitting, and student orientation schedule. Welcome to the Jakarta Cosmopolite Islamic School (JACOS) family!
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 3.3 Download Brochure Button -->
+            <div class="reveal-on-scroll mt-10">
+                <a href="Asset/Brosur-SD-TK.pdf" target="_blank" rel="noopener noreferrer" 
+                   class="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-white hover:bg-jacos-indigo text-jacos-blue hover:text-white border-2 border-jacos-blue hover:border-jacos-indigo font-heading font-bold text-sm tracking-wide shadow-sm transition-all duration-300 group">
+                    <span>Download Brochure</span>
+                    <i class="ph-bold ph-arrow-right text-base group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ==========================================================================
+         SECTION 4: MODAL ONLINE ADMISSION APPLICATION (OPENED BY "Apply Now")
+         ========================================================================== -->
+    <div id="admission-apply-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-jacos-indigo/80 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border-2 border-jacos-gold my-auto">
+            <!-- Modal Top Header -->
+            <div class="bg-gradient-to-r from-jacos-indigo to-jacos-blue p-6 sm:p-8 text-white flex items-start justify-between gap-4">
+                <div>
+                    <span class="inline-block px-3 py-1 rounded-full bg-jacos-gold text-jacos-indigo font-heading font-extrabold text-[11px] uppercase tracking-wider">
+                        JACOS Admission 2027
+                    </span>
+                    <h3 class="font-heading font-extrabold text-2xl sm:text-3xl mt-2">
+                        Online School Admission
+                    </h3>
+                    <p class="text-xs sm:text-sm text-jacos-goldLight1 font-heading font-semibold mt-1">
+                        Academic Year 2026 / 2027
+                    </p>
+                </div>
+                <button type="button" onclick="closeAdmissionModal()" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center shrink-0">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Modal Form Body -->
+            <form id="admission-application-form" onsubmit="submitAdmissionForm(event)" class="p-6 sm:p-8 space-y-4">
+                <p class="text-slate-600 text-xs sm:text-sm leading-relaxed pb-2 border-b border-slate-100">
+                    Complete the initial application details below to begin Stage One (Application &amp; Assessment) with our Admissions Team.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-heading font-bold text-xs uppercase tracking-wider text-jacos-indigo mb-1.5">Parent / Guardian Name *</label>
+                        <input type="text" id="applicant-parent-name" required placeholder="e.g., Bapak/Ibu Ahmad" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-jacos-blue">
+                    </div>
+                    <div>
+                        <label class="block font-heading font-bold text-xs uppercase tracking-wider text-jacos-indigo mb-1.5">WhatsApp Number *</label>
+                        <input type="tel" id="applicant-phone" required placeholder="0812-xxxx-xxxx" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-jacos-blue">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-heading font-bold text-xs uppercase tracking-wider text-jacos-indigo mb-1.5">Child's Full Name *</label>
+                        <input type="text" id="applicant-child-name" required placeholder="Child's Full Name" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-jacos-blue">
+                    </div>
+                    <div>
+                        <label class="block font-heading font-bold text-xs uppercase tracking-wider text-jacos-indigo mb-1.5">Program / Level *</label>
+                        <select id="apply-program-input" required class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-jacos-blue">
+                            <option value="Preschool (P1 & P2)">Preschool (P1 &amp; P2)</option>
+                            <option value="Kindergarten (K1 & K2)">Kindergarten (K1 &amp; K2)</option>
+                            <option value="Primary School">Primary School</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-heading font-bold text-xs uppercase tracking-wider text-jacos-indigo mb-1.5">Child's Age *</label>
+                        <input type="text" id="applicant-child-age" required placeholder="e.g., 4 Years Old" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-jacos-blue">
+                    </div>
+                    <div>
+                        <label class="block font-heading font-bold text-xs uppercase tracking-wider text-jacos-indigo mb-1.5">Notes (Optional)</label>
+                        <input type="text" id="applicant-notes" placeholder="Preferred observation schedule..." class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-jacos-blue">
+                    </div>
+                </div>
+
+                <div class="pt-3 flex flex-col sm:flex-row items-center justify-end gap-3 border-t border-slate-100">
+                    <button type="button" onclick="closeAdmissionModal()" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-heading font-bold text-xs uppercase tracking-wider">
+                        Cancel
+                    </button>
+                    <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-jacos-gold hover:bg-jacos-goldLight1 text-jacos-indigo font-heading font-extrabold text-xs uppercase tracking-wider shadow-lg flex items-center justify-center gap-2">
+                        <i class="ph-fill ph-whatsapp-logo text-base"></i>
+                        <span>Submit Application</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- ==========================================================================
+         SECTION 5: OFFICIAL FOOTER (JACOS 2026 BRAND GUIDELINE COMPLIANT)
+         ========================================================================== -->
+    <footer id="footer-contact" class="bg-[#1E205E] text-white pt-20 pb-12 border-t-4 border-jacos-gold">
+        <div class="max-w-[1360px] mx-auto px-6 sm:px-10 lg:px-16">
+            
+            <!-- 5.1 Top CTA Strip Inside Footer -->
+            <div class="reveal-on-scroll rounded-3xl bg-jacos-blue p-8 sm:p-10 mb-16 shadow-xl flex flex-col lg:flex-row items-center justify-between gap-6 border border-jacos-blueLight1">
+                <div>
+                    <span class="px-3 py-1 rounded-full bg-jacos-gold text-jacos-indigo font-heading font-extrabold text-xs uppercase tracking-wider">
+                        Admissions 2026 / 2027
+                    </span>
+                    <h3 class="font-heading font-extrabold text-2xl sm:text-3xl mt-3">
+                        Ready to Experience JACOS Firsthand?
+                    </h3>
+                    <p class="text-white/90 text-sm sm:text-base mt-1">
+                        Schedule a Private School Tour or Free Trial Class for Preschool, Kindergarten, or Primary School.
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-4 shrink-0">
+                    <a href="https://wa.me/6282140000477" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-xl bg-jacos-gold hover:bg-jacos-goldLight1 text-jacos-indigo font-heading font-extrabold text-sm uppercase tracking-wider shadow-lg transition-all flex items-center gap-2">
+                        <i class="ph-fill ph-whatsapp-logo text-xl"></i>
+                        <span>WhatsApp Admissions</span>
+                    </a>
+                    <a href="Programs" class="px-6 py-3.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-heading font-bold text-sm uppercase tracking-wider transition-all">
+                        Explore Programs
+                    </a>
+                </div>
+            </div>
+
+            <!-- 5.2 Main Footer Columns -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-14 border-b border-white/15">
+                
+                <!-- Column 1: Reversed White Logo & Mission (4 cols) -->
+                <div class="lg:col-span-4 space-y-5">
+                    <a href="Homepage" class="logo-safe-zone inline-flex items-center gap-3.5">
+                        <img src="Asset/LOGO-JACOS.png" alt="Logo JACOS" class="w-16 h-16 object-contain transition-transform duration-300 group-hover:scale-105">
+                        <div class="flex flex-col justify-center leading-[1.12] font-heading font-extrabold text-white text-sm tracking-wide">
+                            <span>JAKARTA</span>
+                            <span>COSMOPOLITE</span>
+                            <span>ISLAMIC SCHOOL</span>
+                        </div>
+                    </a>
+
+                    <p class="text-white/80 text-sm leading-relaxed">
+                        <strong>World Class Islamic School</strong> — Nurturing Faith, Building Character, and Inspiring Joyful Learning. Progressive &bull; Islamic &bull; International &bull; Academic &bull; Clean.
+                    </p>
+
+                    <div class="flex items-center gap-3 pt-1">
+                        <a href="https://jacos.sch.id" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-jacos-gold hover:text-jacos-indigo flex items-center justify-center transition-colors" title="Official Website jacos.sch.id">
+                            <i class="ph-bold ph-globe text-lg"></i>
+                        </a>
+                        <a href="https://instagram.com/jacos.school" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-jacos-gold hover:text-jacos-indigo flex items-center justify-center transition-colors" title="Instagram @jacos.school">
+                            <i class="ph-bold ph-instagram-logo text-lg"></i>
+                        </a>
+                        <a href="https://www.youtube.com/@jacos_id" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-jacos-gold hover:text-jacos-indigo flex items-center justify-center transition-colors" title="YouTube JACOS">
+                            <i class="ph-bold ph-youtube-logo text-lg"></i>
+                        </a>
+                        <a href="https://www.tiktok.com/@jacos_id" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-jacos-gold hover:text-jacos-indigo flex items-center justify-center transition-colors" title="TikTok @jacos_id">
+                            <i class="ph-bold ph-tiktok-logo text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Navigation Directory (2 cols) -->
+                <div class="lg:col-span-2 space-y-3">
+                    <h4 class="font-heading font-bold text-xs uppercase tracking-[0.2em] text-jacos-gold">Navigation</h4>
+                    <ul class="space-y-2.5 text-sm text-white/80">
+                        <li><a href="Homepage" class="hover:text-jacos-gold transition-colors">Home</a></li>
+                        <li><a href="Programs" class="hover:text-jacos-gold transition-colors">Programs</a></li>
+                        <li><a href="News" class="hover:text-jacos-gold transition-colors">News</a></li>
+                        <li><a href="Career" class="hover:text-jacos-gold transition-colors">Career</a></li>
+                        <li><a href="Admission" class="text-jacos-gold font-semibold">Admission</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Admission Procedure Links (3 cols) -->
+                <div class="lg:col-span-3 space-y-3">
+                    <h4 class="font-heading font-bold text-xs uppercase tracking-[0.2em] text-jacos-gold">Admission Procedure</h4>
+                    <ul class="space-y-2.5 text-sm text-white/80">
+                        <li><a href="#online-school-admission" onclick="openAdmissionModal()" class="hover:text-jacos-gold transition-colors">Online School Admission 2026/2027</a></li>
+                        <li><a href="#admission-stages" onclick="toggleStageAccordion(1)" class="hover:text-jacos-gold transition-colors">Stage One: Application &amp; Assessment</a></li>
+                        <li><a href="#admission-stages" onclick="toggleStageAccordion(2)" class="hover:text-jacos-gold transition-colors">Stage Two: Assessment Results</a></li>
+                        <li><a href="#admission-stages" onclick="toggleStageAccordion(3)" class="hover:text-jacos-gold transition-colors">Stage Three: Final Enrollment</a></li>
+                        <li><a href="Asset/Brosur-SD-TK.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-jacos-gold transition-colors">Download Brochure (PDF)</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Official JACOS Contact Details (3 cols) -->
+                <div class="lg:col-span-3 space-y-4">
+                    <h4 class="font-heading font-bold text-xs uppercase tracking-[0.2em] text-jacos-gold">Contact Us</h4>
+                    <ul class="space-y-3 text-sm text-white/85">
+                        <li class="flex items-start gap-3">
+                            <i class="ph-fill ph-map-pin text-jacos-gold text-lg shrink-0 mt-0.5"></i>
+                            <span>Jl. Swadaya Raya No.2, RT.8/RW.1, Duren Sawit, Kec. Duren Sawit, Kota Jakarta Timur, Daerah Khusus Ibukota Jakarta 13440</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="ph-fill ph-phone-call text-jacos-gold text-lg shrink-0"></i>
+                            <span>+62 821-4000-0477 / +62 813-7000-244</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="ph-fill ph-envelope-simple text-jacos-gold text-lg shrink-0"></i>
+                            <span>admission@jacos.id</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="ph-fill ph-globe text-jacos-gold text-lg shrink-0"></i>
+                            <span>jacos.sch.id</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- 5.3 Bottom Copyright & 2026 Color Palette Proportion Indicator -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-white/60 gap-4">
+                <p>© 2026 Jakarta Cosmopolite Islamic School (JACOS). All Rights Reserved.</p>
+                <div class="flex items-center gap-2" title="JACOS 2026 Brand Guideline Color Proportions: 60% Blue, 25% White, 10% Indigo, 5% Gold">
+                    <span>JACOS 2026 Identity System:</span>
+                    <span class="w-8 h-2.5 rounded-full bg-jacos-blue inline-block"></span>
+                    <span class="w-5 h-2.5 rounded-full bg-white inline-block"></span>
+                    <span class="w-3 h-2.5 rounded-full bg-jacos-indigoLight1 border border-white/30 inline-block"></span>
+                    <span class="w-2 h-2.5 rounded-full bg-jacos-gold inline-block"></span>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+
+    <!-- ==========================================================================
+         SECTION 6: JAVASCRIPT CONTROLLERS
+         1. Navbar Scroll Transition (Transparent at Top -> White on Scroll Down)
+         2. Stage Accordion Toggle (Stage One, Stage Two, Stage Three)
+         3. Apply Now Modal Controller
+         4. Smooth Scroll-Reveal Animation Controller
+         ========================================================================== -->
+    <script>
+        // ----------------------------------------------------------------------
+        // 1. NAVBAR SCROLL BEHAVIOR (TRANSPARENT AT TOP -> SOLID WHITE ON SCROLL)
+        // ----------------------------------------------------------------------
+        const mainNavbar = document.getElementById('main-navbar');
+        const navbarLogoText = document.getElementById('navbar-logo-text');
+        const navItems = document.querySelectorAll('.nav-item');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenuDrawer = document.getElementById('mobile-menu-drawer');
+
+        function updateNavbarOnScroll() {
+            if (window.scrollY > 40) {
+                mainNavbar.classList.add('navbar-scrolled', 'bg-white', 'shadow-nav', 'py-3');
+                mainNavbar.classList.remove('bg-gradient-to-b', 'from-black/80', 'via-black/40', 'to-transparent', 'py-4', 'lg:py-5');
+
+                navbarLogoText.classList.remove('text-white');
+                navbarLogoText.classList.add('text-jacos-blue');
+
+                navItems.forEach(link => {
+                    link.classList.remove('text-white', 'hover:text-jacos-gold');
+                    link.classList.add('text-jacos-indigo', 'hover:text-jacos-blue');
+                });
+
+                mobileMenuBtn.classList.remove('text-white', 'hover:bg-white/15');
+                mobileMenuBtn.classList.add('text-jacos-indigo', 'hover:bg-slate-100');
+            } else {
+                mainNavbar.classList.remove('navbar-scrolled', 'bg-white', 'shadow-nav', 'py-3');
+                mainNavbar.classList.add('bg-gradient-to-b', 'from-black/80', 'via-black/40', 'to-transparent', 'py-4', 'lg:py-5');
+
+                navbarLogoText.classList.add('text-white');
+                navbarLogoText.classList.remove('text-jacos-blue');
+
+                navItems.forEach(link => {
+                    link.classList.add('text-white', 'hover:text-jacos-gold');
+                    link.classList.remove('text-jacos-indigo', 'hover:text-jacos-blue');
+                });
+
+                mobileMenuBtn.classList.add('text-white', 'hover:bg-white/15');
+                mobileMenuBtn.classList.remove('text-jacos-indigo', 'hover:bg-slate-100');
+            }
+        }
+
+        window.addEventListener('scroll', updateNavbarOnScroll);
+        window.addEventListener('load', updateNavbarOnScroll);
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenuDrawer.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenuDrawer.classList.add('hidden'));
+        });
+
+        // ----------------------------------------------------------------------
+        // 2. ADMISSION STAGES ACCORDION CONTROLLER
+        // ----------------------------------------------------------------------
+        function toggleStageAccordion(stageNum) {
+            const contentEl = document.getElementById(`stage-content-${stageNum}`);
+            const iconEl = document.getElementById(`stage-icon-${stageNum}`);
+            if (!contentEl) return;
+
+            const isHidden = contentEl.classList.contains('hidden');
+            if (isHidden) {
+                contentEl.classList.remove('hidden');
+                if (iconEl) iconEl.classList.add('rotate-180');
+            } else {
+                contentEl.classList.add('hidden');
+                if (iconEl) iconEl.classList.remove('rotate-180');
+            }
+        }
+
+        // ----------------------------------------------------------------------
+        // 3. APPLY NOW MODAL CONTROLLER
+        // ----------------------------------------------------------------------
+        function openAdmissionModal() {
+            const modal = document.getElementById('admission-apply-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAdmissionModal() {
+            const modal = document.getElementById('admission-apply-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitAdmissionForm(event) {
+            event.preventDefault();
+            const program = document.getElementById('apply-program-input').value;
+            const parentName = document.getElementById('applicant-parent-name').value;
+            const phone = document.getElementById('applicant-phone').value;
+            const childName = document.getElementById('applicant-child-name').value;
+            const childAge = document.getElementById('applicant-child-age').value;
+            const notes = document.getElementById('applicant-notes').value;
+
+            const waMessage = `Assalamu'alaikum Admissions Team JACOS,%0A%0ASaya ingin mendaftarkan putra/putri saya pada *Online School Admission 2026/2027*:%0A- *Program*: ${program}%0A- *Nama Orang Tua*: ${parentName}%0A- *No. WhatsApp*: ${phone}%0A- *Nama Anak*: ${childName}%0A- *Usia Anak*: ${childAge}${notes ? `%0A- *Catatan*: ${notes}` : ''}%0A%0AMohon informasi tahapan selanjutnya (Stage One: Application & Assessment). Terima kasih.`;
+
+            window.open(`https://wa.me/6282140000477?text=${waMessage}`, '_blank');
+            closeAdmissionModal();
+        }
+
+        // ----------------------------------------------------------------------
+        // 4. SMOOTH SCROLL-REVEAL ANIMATION CONTROLLER (INTERSECTION OBSERVER)
+        // ----------------------------------------------------------------------
+        function initSmoothScrollReveal() {
+            const revealElements = document.querySelectorAll('.reveal-on-scroll');
+
+            if (!('IntersectionObserver' in window)) {
+                revealElements.forEach(el => el.classList.add('is-visible'));
+                return;
+            }
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, {
+                threshold: 0.12,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            revealElements.forEach(el => observer.observe(el));
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initSmoothScrollReveal();
+        });
+    </script>
+</body>
+</html>
