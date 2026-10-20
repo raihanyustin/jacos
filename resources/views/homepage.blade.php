@@ -287,7 +287,8 @@
         }
 
         .indiv-carousel-track {
-            transition: transform 0.65s cubic-bezier(0.25, 1, 0.35, 1);
+            transition: transform 0.5s cubic-bezier(0.25, 1, 0.35, 1);
+            will-change: transform;
         }
 
         /* ----------------------------------------------------------------------
@@ -1250,14 +1251,15 @@
             </div>
         </div>
 
-        <!-- 6.3 Bottom Bar: Centered "View all profiles" + Right Arrow Controls -->
+        <!-- 6.3 Bottom Bar: Centered "See More" Redirect + Right Arrow Controls -->
         <div class="reveal-on-scroll reveal-delay-200 max-w-[1280px] mx-auto px-6 sm:px-12 mt-12 relative flex items-center justify-center">
-            <a href="/"></a><button type="button" onclick="openIndividualityModal(activeCenterProfileIndex)" class="group flex flex-col items-center focus:outline-none">
-                <span class="font-heading font-semibold text-sm sm:text-base text-jacos-indigo group-hover:text-jacos-blue transition-colors pb-3 px-8">
-                    View all profiles
+            <a href="{{ route('individuality') }}" class="group flex flex-col items-center focus:outline-none">
+                <span class="font-heading font-extrabold text-sm sm:text-base text-jacos-indigo group-hover:text-jacos-blue transition-colors pb-3 px-8 flex items-center gap-2">
+                    <span>See More</span>
+                    <i class="ph-bold ph-arrow-right text-sm text-jacos-blue group-hover:translate-x-1 transition-transform"></i>
                 </span>
                 <span class="w-44 sm:w-52 h-[2px] bg-jacos-blue group-hover:bg-jacos-gold transition-colors"></span>
-            </button>
+            </a>
 
             <div class="absolute right-6 sm:right-12 flex items-center gap-5">
                 <button type="button" onclick="shiftIndividualityCarousel(-1)" class="p-2 text-jacos-indigo hover:text-jacos-blue transition-transform hover:-translate-x-1 focus:outline-none" aria-label="Previous Profile">
@@ -1614,67 +1616,85 @@
             : defaultIndividualityProfiles;
 
         let activeCenterProfileIndex = Math.floor(jacosIndividualityProfiles.length / 2);
+        let isAnimating = false;
 
-        function renderIndividualityCarousel() {
+        function renderIndividualityCarousel(slideDirection = 0) {
             const track = document.getElementById('indiv-cards-track');
-            if (!track || jacosIndividualityProfiles.length === 0) return;
+            if (!track) return;
 
             const total = jacosIndividualityProfiles.length;
             const offsets = [-3, -2, -1, 0, 1, 2, 3];
 
-            track.innerHTML = offsets.map(offset => {
-                const itemIdx = (activeCenterProfileIndex + offset + total * 10) % total;
-                const profile = jacosIndividualityProfiles[itemIdx];
+            // Jika ada arah geser (1 atau -1), berikan efek translate sementara untuk animasi
+            if (slideDirection !== 0) {
+                track.style.transform = `translateX(${slideDirection * -60}px)`;
+                track.style.opacity = '0.4';
+            }
 
-                const isPortraitSlot = Math.abs(offset) % 2 === 0;
-                const isEdgeFaded = Math.abs(offset) >= 3;
-                const isSubtleDimmed = Math.abs(offset) === 1 && !isPortraitSlot;
+            setTimeout(() => {
+                track.innerHTML = offsets.map(offset => {
+                    const itemIdx = (activeCenterProfileIndex + offset + total * 10) % total;
+                    const profile = jacosIndividualityProfiles[itemIdx];
 
-                const sizeClasses = isPortraitSlot
-                    ? "w-[230px] sm:w-[265px] h-[340px] sm:h-[385px]"
-                    : "w-[185px] sm:w-[215px] h-[205px] sm:h-[235px]";
+                    const isPortraitSlot = Math.abs(offset) % 2 === 0;
+                    const isEdgeFaded = Math.abs(offset) >= 3;
+                    const isSubtleDimmed = Math.abs(offset) === 1 && !isPortraitSlot;
 
-                const edgeOpacityClass = isEdgeFaded
-                    ? "opacity-35 hover:opacity-75 scale-95"
-                    : "opacity-100 hover:-translate-y-1.5 shadow-xl";
+                    const sizeClasses = isPortraitSlot
+                        ? "w-[230px] sm:w-[265px] h-[340px] sm:h-[385px]"
+                        : "w-[185px] sm:w-[215px] h-[205px] sm:h-[235px]";
 
-                const frameBgClass = isEdgeFaded
-                    ? "bg-[#9EC6E1]/60 border-[#6DAAD3]/50"
-                    : "bg-[#0D72B5] border-[#2F3181]";
+                    const edgeOpacityClass = isEdgeFaded
+                        ? "opacity-35 hover:opacity-75 scale-95"
+                        : "opacity-100 hover:-translate-y-1.5 shadow-xl";
 
-                return `
-                    <article onclick="handleIndividualityCardClick(${offset}, ${itemIdx})" 
-                             class="relative shrink-0 ${sizeClasses} ${edgeOpacityClass} ${frameBgClass} p-[7px] border transition-all duration-500 cursor-pointer group">
-                        
-                        <div class="relative w-full h-full overflow-hidden bg-jacos-indigo">
-                            <img src="${profile.img}" 
-                                 alt="${profile.name}" 
-                                 class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105">
+                    const frameBgClass = isEdgeFaded
+                        ? "bg-[#9EC6E1]/60 border-[#6DAAD3]/50"
+                        : "bg-[#0D72B5] border-[#2F3181]";
+
+                    return `
+                        <article onclick="handleIndividualityCardClick(${offset}, ${itemIdx})" 
+                                 class="relative shrink-0 ${sizeClasses} ${edgeOpacityClass} ${frameBgClass} p-[7px] border transition-all duration-500 cursor-pointer group">
                             
-                            <div class="absolute inset-0 ${isSubtleDimmed ? 'bg-jacos-indigo/45 group-hover:bg-jacos-indigo/20' : 'bg-gradient-to-t from-black/80 via-black/15 to-transparent'} transition-colors duration-300"></div>
+                            <div class="relative w-full h-full overflow-hidden bg-jacos-indigo">
+                                <img src="${profile.img}" 
+                                     alt="${profile.name}" 
+                                     class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105">
+                                
+                                <div class="absolute inset-0 ${isSubtleDimmed ? 'bg-jacos-indigo/45 group-hover:bg-jacos-indigo/20' : 'bg-gradient-to-t from-black/80 via-black/15 to-transparent'} transition-colors duration-300"></div>
 
-                            <div class="absolute top-0 left-0 bg-[#0D72B5]/95 text-white px-1.5 py-2.5 shadow-md">
-                                <span class="indiv-vertical-tag block font-heading font-bold text-[10px] sm:text-[11px] tracking-wider uppercase text-jacos-gold">
-                                    ${profile.tag}
-                                </span>
-                            </div>
+                                <div class="absolute top-0 left-0 bg-[#0D72B5]/95 text-white px-1.5 py-2.5 shadow-md">
+                                    <span class="indiv-vertical-tag block font-heading font-bold text-[10px] sm:text-[11px] tracking-wider uppercase text-jacos-gold">
+                                        ${profile.tag}
+                                    </span>
+                                </div>
 
-                            <div class="absolute bottom-4 left-3 right-3 text-center">
-                                <h3 class="font-heading font-bold text-white text-sm sm:text-base tracking-wide drop-shadow">
-                                    ${profile.name}
-                                </h3>
+                                <div class="absolute bottom-4 left-3 right-3 text-center">
+                                    <h3 class="font-heading font-bold text-white text-sm sm:text-base tracking-wide drop-shadow">
+                                        ${profile.name}
+                                    </h3>
+                                </div>
                             </div>
-                        </div>
-                    </article>
-                `;
-            }).join('');
+                        </article>
+                    `;
+                }).join('');
+
+                // Kembalikan posisi track ke semula dengan mulus
+                track.style.transform = 'translateX(0px)';
+                track.style.opacity = '1';
+                isAnimating = false;
+            }, slideDirection !== 0 ? 180 : 0);
         }
 
         function shiftIndividualityCarousel(step) {
+            if (isAnimating) return;
+            isAnimating = true;
+
             const total = jacosIndividualityProfiles.length;
-            if (total === 0) return;
             activeCenterProfileIndex = (activeCenterProfileIndex + step + total) % total;
-            renderIndividualityCarousel();
+            
+            // Parameter step (1 atau -1) menentukan arah geser animasi
+            renderIndividualityCarousel(step);
         }
 
         function handleIndividualityCardClick(offset, itemIdx) {

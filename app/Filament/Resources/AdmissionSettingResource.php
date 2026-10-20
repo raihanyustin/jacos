@@ -15,13 +15,15 @@ use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class AdmissionSettingResource extends Resource
 {
+    protected static ?string $navigationIcon = 'heroicon-o-Identification';
+
+    protected static ?string $navigationLabel = 'Manage Admission Info';
+
+    protected static ?string $navigationGroup = 'Content Management';
+
+    protected static ?int $navigationSort = 5;
+
     protected static ?string $model = AdmissionSetting::class;
-
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
-
-    protected static ?string $navigationLabel = 'Admission Page Info';
-
-    protected static ?string $navigationGroup = 'Admission';
 
     public static function form(Form $form): Form
     {

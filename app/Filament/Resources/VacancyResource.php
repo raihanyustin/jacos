@@ -15,9 +15,15 @@ use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class VacancyResource extends Resource
 {
-    protected static ?string $model = Vacancy::class;
+    protected static ?string $navigationIcon = 'heroicon-o-briefcase';
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $navigationLabel = 'Manage Career';
+
+    protected static ?string $navigationGroup = 'Content Management';
+
+    protected static ?int $navigationSort = 4;
+
+    protected static ?string $model = Vacancy::class;
 
     public static function form(Form $form): Form
     {
@@ -104,5 +110,10 @@ class VacancyResource extends Resource
             'create' => Pages\CreateVacancy::route('/create'),
             'edit' => Pages\EditVacancy::route('/{record}/edit'),
         ];
+    }
+
+    public static function getNavigationBadge(): ?string
+    {
+        return (string) static::getModel()::where('is_active', true)->count();
     }
 }

@@ -17,11 +17,13 @@ class IndividualityProfileResource extends Resource
 {
     protected static ?string $model = IndividualityProfile::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $navigationIcon = 'heroicon-o-sparkles';
+
+    protected static ?string $navigationGroup = 'Content Management';
+
+    protected static ?int $navigationSort = 1;
 
     protected static ?string $navigationLabel = 'Celebrating Individuality';
-    
-    protected static ?string $navigationGroup = 'Homepage';
 
     public static function form(Form $form): Form
     {
@@ -66,12 +68,10 @@ class IndividualityProfileResource extends Resource
                     ->required()
                     ->rows(4)
                     ->columnSpanFull(),
-                Forms\Components\Toggle::make('is_active')
-                    ->label('Show on Homepage')
-                    ->default(true),
-                Forms\Components\TextInput::make('sort_order')
-                    ->numeric()
-                    ->default(1),
+                Forms\Components\Placeholder::make('queue_info')
+                    ->label('Info Antrean Otomatis Homepage')
+                    ->content('Data baru akan otomatis menjadi No. Urut 1 (Aktif di Homepage), dan menggeser No. Urut 6 menjadi No. Urut 7 (Nonaktif di Homepage, namun tetap tampil di halaman See More Celebrating Individuality).')
+                    ->columnSpanFull(),
             ]);
     }
 
@@ -79,14 +79,22 @@ class IndividualityProfileResource extends Resource
     {
         return $table
             ->columns([
+                Tables\Columns\TextColumn::make('sort_order')
+                    ->label('No. Urut')
+                    ->badge()
+                    ->color(fn (int $state): string => $state <= 6 ? 'success' : 'gray')
+                    ->sortable(),
                 Tables\Columns\ImageColumn::make('image')->label('Photo'),
                 Tables\Columns\TextColumn::make('name')->searchable()->sortable(),
-                Tables\Columns\TextColumn::make('role_type')->badge()->color(fn (string $state): string => $state === 'Teacher' ? 'warning' : 'info'),
+                Tables\Columns\TextColumn::make('role_type')
+                    ->badge()
+                    ->color(fn (string $state): string => $state === 'Teacher' ? 'warning' : 'info'),
                 Tables\Columns\TextColumn::make('tag')->badge(),
-                Tables\Columns\TextColumn::make('grade')->limit(35),
-                Tables\Columns\ToggleColumn::make('is_active')->label('Active'),
+                Tables\Columns\TextColumn::make('grade')->limit(30),
+                Tables\Columns\ToggleColumn::make('is_active')
+                    ->label('Active on Homepage (Top 6)'),
             ])
-            ->defaultSort('sort_order')
+            ->defaultSort('sort_order', 'asc')
             ->actions([
                 Tables\Actions\EditAction::make(),
                 Tables\Actions\DeleteAction::make(),
@@ -107,5 +115,10 @@ class IndividualityProfileResource extends Resource
             'create' => Pages\CreateIndividualityProfile::route('/create'),
             'edit' => Pages\EditIndividualityProfile::route('/{record}/edit'),
         ];
+    }
+
+    public static function getNavigationBadge(): ?string
+    {
+        return (string) static::getModel()::count();
     }
 }

@@ -15,9 +15,15 @@ use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class ProgramResource extends Resource
 {
-    protected static ?string $model = Program::class;
+    protected static ?string $navigationIcon = 'heroicon-o-academic-cap';
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $navigationLabel = 'Manage Programs';
+
+    protected static ?string $navigationGroup = 'Content Management';
+
+    protected static ?int $navigationSort = 2;
+
+    protected static ?string $model = Program::class;
 
     public static function form(Form $form): Form
     {
@@ -96,5 +102,10 @@ class ProgramResource extends Resource
             'create' => Pages\CreateProgram::route('/create'),
             'edit' => Pages\EditProgram::route('/{record}/edit'),
         ];
+    }
+    
+        public static function getNavigationBadge(): ?string
+    {
+        return (string) static::getModel()::count();
     }
 }

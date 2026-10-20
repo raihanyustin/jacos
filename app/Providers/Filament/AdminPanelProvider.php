@@ -29,8 +29,7 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
-            ->brandName('JACOS CMS Portal')
-            ->brandLogo(fn () => view('filament.brand-logo'))
+            ->brandLogo(asset('Asset/LOGO-JACOS.png'))
             ->brandLogoHeight('3.5rem')
             ->favicon(asset('Asset/LOGO-JACOS.png'))
             ->font('Inter')
@@ -207,18 +206,28 @@ class AdminPanelProvider extends PanelProvider
 
                         /* 6. Halaman Login Admin Bertema JACOS */
                         .fi-simple-layout {
-                            background: linear-gradient(135deg, #1E205E 0%, #2F3181 55%, #0D72B5 100%) !important;
+                            background-image:
+                                linear-gradient(
+                                    rgba(0, 0, 0, 0.6),
+                                    rgba(0, 0, 0, 0.2)
+                                ),
+                                url('/Asset/Login Background.png') !important;
+
+                            background-size: cover !important;
+                            background-position: center !important;
+                            background-repeat: no-repeat !important;
                         }
                         .fi-simple-main {
                             border-radius: 2rem !important;
-                            border: 3px solid #FFD225 !important;
+                            border: 2px solid #0D72B5 !important;
                             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45) !important;
                         }
                         .fi-simple-header .fi-logo {
-                            background-color: #1E205E;
-                            padding: 0.75rem 1.25rem;
-                            border-radius: 1rem;
-                            border: 2px solid #FFD225;
+                            content: url('/Asset/LOGO-JACOS-HORIZONTAL.png') !important;
+                            height: 10rem !important;
+                            width: auto !important;
+                            max-width: 100% !important;
+                            object-fit: contain;
                         }
                     </style>
                 HTML)
@@ -229,9 +238,9 @@ class AdminPanelProvider extends PanelProvider
                 Pages\Dashboard::class,
             ])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\\Filament\\Widgets')
-            ->widgets([
-                \App\Filament\Widgets\JacosDashboardOverview::class,
-            ])
+           // ->widgets([
+           //     \App\Filament\Widgets\JacosDashboardOverview::class,
+           // ])
             ->middleware([
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,
