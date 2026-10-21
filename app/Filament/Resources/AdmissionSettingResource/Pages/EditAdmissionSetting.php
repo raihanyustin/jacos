@@ -4,6 +4,7 @@ namespace App\Filament\Resources\AdmissionSettingResource\Pages;
 
 use App\Filament\Resources\AdmissionSettingResource;
 use Filament\Actions;
+use App\Traits\HasJacosEditPageBehavior;
 use Filament\Resources\Pages\EditRecord;
 
 class EditAdmissionSetting extends EditRecord
@@ -16,4 +17,6 @@ class EditAdmissionSetting extends EditRecord
             Actions\DeleteAction::make(),
         ];
     }
+
+    use HasJacosEditPageBehavior;
 }

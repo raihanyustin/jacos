@@ -4,6 +4,7 @@ namespace App\Filament\Resources\UserResource\Pages;
 
 use App\Filament\Resources\UserResource;
 use Filament\Actions;
+use App\Traits\HasJacosEditPageBehavior;
 use Filament\Resources\Pages\EditRecord;
 
 class EditUser extends EditRecord
@@ -17,4 +18,7 @@ class EditUser extends EditRecord
                 ->hidden(fn (): bool => $this->record->getKey() === auth()->id()),
         ];
     }
+
+    use HasJacosEditPageBehavior;
+    
 }

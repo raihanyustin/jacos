@@ -4,6 +4,7 @@ namespace App\Filament\Resources\VacancyResource\Pages;
 
 use App\Filament\Resources\VacancyResource;
 use Filament\Actions;
+use App\Traits\HasJacosEditPageBehavior;
 use Filament\Resources\Pages\EditRecord;
 
 class EditVacancy extends EditRecord
@@ -16,4 +17,6 @@ class EditVacancy extends EditRecord
             Actions\DeleteAction::make(),
         ];
     }
+
+    use HasJacosEditPageBehavior;
 }

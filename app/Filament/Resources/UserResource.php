@@ -9,6 +9,7 @@ use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Hash;
 
 class UserResource extends Resource
@@ -20,7 +21,6 @@ class UserResource extends Resource
     protected static ?string $navigationGroup = 'Administrator';
     protected static ?int $navigationSort = 1;
 
-    // Hanya Super Admin yang bisa melihat menu Manage Admins
     public static function shouldRegisterNavigation(): bool
     {
         return auth()->check() && auth()->user()->role === 'super_admin';
@@ -31,8 +31,7 @@ class UserResource extends Resource
         return auth()->check() && auth()->user()->role === 'super_admin';
     }
 
-    // Mencegah Admin / Super Admin menghapus akunnya sendiri (baik dari tabel maupun bulk action)
-    public static function canDelete(\Illuminate\Database\Eloquent\Model $record): bool
+    public static function canDelete(Model $record): bool
     {
         return auth()->check()
             && auth()->user()->role === 'super_admin'
@@ -44,15 +43,8 @@ class UserResource extends Resource
         return $form
             ->schema([
                 Forms\Components\Section::make('Data Akun Administrator')
-                    ->description('Jika foto profil dikosongkan, sistem otomatis memberikan salah satu dari 6 profil default JACOS.')
+                    ->description('Saat akun baru dibuat, sistem otomatis memilihkan 1 dari 6 foto profil default JACOS secara acak.')
                     ->schema([
-                        Forms\Components\FileUpload::make('avatar_url')
-                            ->label('Foto Profil (Opsional - Otomatis 6 Default jika kosong)')
-                            ->image()
-                            ->avatar()
-                            ->directory('admin-avatars')
-                            ->columnSpanFull(),
-
                         Forms\Components\TextInput::make('name')
                             ->label('Nama Lengkap Admin')
                             ->required()
@@ -77,7 +69,7 @@ class UserResource extends Resource
                         Forms\Components\TextInput::make('visible_password')
                             ->label('Password Login User')
                             ->password()
-                            ->revealable() // Super Admin bisa klik ikon mata untuk melihat password
+                            ->revealable()
                             ->required(fn (string $operation): bool => $operation === 'create')
                             ->helperText('Ketik password untuk user ini. Super Admin dapat melihat password ini kapan saja.')
                             ->afterStateHydrated(function (Forms\Components\TextInput $component, ?User $record) {
@@ -99,15 +91,17 @@ class UserResource extends Resource
             ]);
     }
 
-    
-    public static function table(Table $table): Table
+public static function table(Table $table): Table
     {
         return $table
             ->columns([
-                Tables\Columns\ImageColumn::make('avatar')
+                // Render langsung tag <img> dari getFilamentAvatarUrl() agar tidak diubah Filament ke /storage/
+                Tables\Columns\TextColumn::make('avatar_display')
                     ->label('Profil')
-                    ->state(fn (User $record): ?string => $record->getFilamentAvatarUrl())
-                    ->circular(),
+                    ->state(fn (User $record): string => $record->getFilamentAvatarUrl())
+                    ->formatStateUsing(fn (string $state): \Illuminate\Support\HtmlString => new \Illuminate\Support\HtmlString(
+                        "<img src=\"{$state}\" alt=\"Avatar\" style=\"width: 42px; height: 42px; border-radius: 9999px; object-fit: cover; border: 2px solid #0D72B5; box-shadow: 0 2px 6px rgba(13,114,181,0.18); background-color: #F8FAFC;\" onerror=\"this.src='" . asset('Asset/LOGO-JACOS.png') . "'\" />"
+                    )),
 
                 Tables\Columns\TextColumn::make('name')
                     ->label('Nama Admin')
@@ -148,7 +142,6 @@ class UserResource extends Resource
                 Tables\Actions\BulkActionGroup::make([
                     Tables\Actions\DeleteBulkAction::make()
                         ->before(function (\Illuminate\Database\Eloquent\Collection $records) {
-                            // Jangan izinkan menghapus akun sendiri lewat centang massal
                             if ($records->contains('id', auth()->id())) {
                                 \Filament\Notifications\Notification::make()
                                     ->danger()
@@ -162,7 +155,6 @@ class UserResource extends Resource
                 ]),
             ]);
     }
-
 
     public static function getPages(): array
     {

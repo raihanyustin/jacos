@@ -4,9 +4,12 @@ namespace App\Filament\Resources\ProgramResource\Pages;
 
 use App\Filament\Resources\ProgramResource;
 use Filament\Actions;
+use App\Traits\HasJacosCreatePageBehavior;
 use Filament\Resources\Pages\CreateRecord;
 
 class CreateProgram extends CreateRecord
 {
     protected static string $resource = ProgramResource::class;
+
+    use HasJacosCreatePageBehavior;
 }

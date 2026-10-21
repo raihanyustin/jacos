@@ -74,6 +74,23 @@ class AdminPanelProvider extends PanelProvider
                     ->sort(5),
             ])
             ->renderHook(
+                PanelsRenderHook::USER_MENU_BEFORE,
+                fn (): string => Blade::render(<<<'HTML'
+                    @auth
+                        <div style="display: flex; align-items: center; gap: 0.65rem; margin-right: 0.35rem; text-align: right;">
+                            <div style="display: flex; flex-direction: column; line-height: 1.2;">
+                                <span style="font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 0.85rem; color: #2F3181;">
+                                    {{ auth()->user()->name }}
+                                </span>
+                                <span style="font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.06em; color: #0D72B5;">
+                                    {{ auth()->user()->role === 'super_admin' ? 'Super Admin' : 'Admin' }}
+                                </span>
+                            </div>
+                        </div>
+                    @endauth
+                HTML)
+            )
+            ->renderHook(
                 PanelsRenderHook::HEAD_END,
                 fn (): string => Blade::render(<<<'HTML'
                     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -232,6 +249,7 @@ class AdminPanelProvider extends PanelProvider
                         }
                     </style>
                 HTML)
+                
             )
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')

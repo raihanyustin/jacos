@@ -4,6 +4,7 @@ namespace App\Filament\Resources\NewsResource\Pages;
 
 use App\Filament\Resources\NewsResource;
 use Filament\Actions;
+use App\Traits\HasJacosEditPageBehavior;
 use Filament\Resources\Pages\EditRecord;
 
 class EditNews extends EditRecord
@@ -16,4 +17,6 @@ class EditNews extends EditRecord
             Actions\DeleteAction::make(),
         ];
     }
+
+    use HasJacosEditPageBehavior;
 }
