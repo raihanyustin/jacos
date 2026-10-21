@@ -185,9 +185,9 @@
          ========================================================================== -->
     <header id="main-navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-gradient-to-b from-black/80 via-black/40 to-transparent py-4 lg:py-5">
         <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 flex items-center justify-between">
-            
+
             <!-- 1.1 Left: Official JACOS Shield Logogram + 3-Line Logotype -->
-            <a href="Homepage" class="logo-safe-zone flex items-center gap-3.5 group focus:outline-none" aria-label="Jakarta Cosmopolite Islamic School Home">
+            <a href="/" class="logo-safe-zone flex items-center gap-3.5 group focus:outline-none shrink-0" aria-label="Jakarta Cosmopolite Islamic School Home">
                 <img src="Asset/LOGO-JACOS.png" alt="" class="w-16 h-16 object-contain transition-transform duration-300 group-hover:scale-105">
 
                 <div id="navbar-logo-text" class="flex flex-col justify-center leading-[1.12] tracking-wide font-heading font-extrabold text-white transition-colors duration-300 text-xs sm:text-sm md:text-[15px]">
@@ -197,28 +197,28 @@
                 </div>
             </a>
 
-            <!-- 1.2 Center: Main Navigation Menu (Programs is Active on this Page) -->
-            <nav class="hidden lg:flex items-center space-x-8 xl:space-x-10" aria-label="Primary Navigation">
-                <a href="Homepage" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+            <!-- 1.2 Center: Main Navigation Menu (Centered) -->
+            <nav class="hidden lg:flex flex-1 items-center justify-center px-8 space-x-8 xl:space-x-10" aria-label="Primary Navigation">
+                <a href="/" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
                     Home
                 </a>
-                <a href="Programs" class="nav-item nav-link-underlined active-nav text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+                <a href="/programs" class="nav-item nav-link-underlined active-nav text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
                     Programs
                 </a>
-                <a href="News" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+                <a href="/news" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
                     News
                 </a>
-                <a href="Career" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+                <a href="/career" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
                     Career
                 </a>
-                <a href="Admission" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+                <a href="/admission" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
                     Admission
                 </a>
             </nav>
 
             <!-- 1.3 Right: Contact Us Link & Mobile Menu Button -->
-            <div class="flex items-center space-x-5">
-                <a href="https://wa.me/6282140000477"" class="nav-item nav-link-underlined hidden sm:inline-block text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+            <div class="flex items-center justify-end space-x-5 shrink-0">
+                <a href="https://wa.me/6282140000477" class="nav-item nav-link-underlined hidden lg:inline-block text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
                     Contact Us
                 </a>
 
@@ -232,12 +232,12 @@
         <!-- 1.4 Responsive Mobile Dropdown Menu -->
         <div id="mobile-menu-drawer" class="hidden lg:hidden bg-white border-t border-slate-100 shadow-2xl px-6 py-6 mt-3">
             <div class="flex flex-col space-y-4 font-heading font-bold text-sm text-jacos-indigo">
-                <a href="Homepage" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Home</a>
-                <a href="Programs" class="mobile-nav-link py-2 border-b border-slate-100 text-jacos-blue">Programs</a>
-                <a href="News" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">News</a>
-                <a href="Career" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Career</a>
-                <a href="Admission" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Admission</a>
-                <a href="#footer-contact" class="mobile-nav-link py-2 text-jacos-blue">Contact Us</a>
+                <a href="/" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Home</a>
+                <a href="/programs" class="mobile-nav-link py-2 border-b border-slate-100 text-jacos-blue">Programs</a>
+                <a href="/news" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">News</a>
+                <a href="/career" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Career</a>
+                <a href="/admission" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Admission</a>
+                <a href="https://wa.me/6282140000477" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Contact Us</a>
             </div>
         </div>
     </header>
@@ -831,7 +831,7 @@
                         <i class="ph-fill ph-whatsapp-logo text-xl"></i>
                         <span>WhatsApp Admissions</span>
                     </a>
-                    <a href="Homepage" class="px-6 py-3.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-heading font-bold text-sm uppercase tracking-wider transition-all">
+                    <a href="/" class="px-6 py-3.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-heading font-bold text-sm uppercase tracking-wider transition-all">
                         Back to Homepage
                     </a>
                 </div>
@@ -842,7 +842,7 @@
                 
                 <!-- Column 1: Reversed White Logo & Mission (4 cols) -->
                 <div class="lg:col-span-4 space-y-5">
-                    <a href="Homepage" class="logo-safe-zone inline-flex items-center gap-3.5">
+                    <a href="/" class="logo-safe-zone inline-flex items-center gap-3.5">
                         <img src="Asset/LOGO-JACOS.png" alt="" class="w-16 h-16 object-contain transition-transform duration-300 group-hover:scale-105">
                         <div class="flex flex-col justify-center leading-[1.12] font-heading font-extrabold text-white text-sm tracking-wide">
                             <span>JAKARTA</span>
@@ -875,7 +875,7 @@
                 <div class="lg:col-span-2 space-y-3">
                     <h4 class="font-heading font-bold text-xs uppercase tracking-[0.2em] text-jacos-gold">Navigation</h4>
                     <ul class="space-y-2.5 text-sm text-white/80">
-                        <li><a href="/homepage" class="hover:text-jacos-gold transition-colors">Home</a></li>
+                        <li><a href="/" class="hover:text-jacos-gold transition-colors">Home</a></li>
                         <li><a href="/programs" class="text-jacos-gold font-semibold">Programs</a></li>
                         <li><a href="/news" class="hover:text-jacos-gold transition-colors">News</a></li>
                         <li><a href="/career" class="hover:text-jacos-gold transition-colors">Career</a></li>

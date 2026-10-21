@@ -19,11 +19,11 @@ if (!function_exists('jacos_img')) {
 
 // 1. HOMEPAGE: Wajib mengambil 6 data yang aktif berdasarkan urutan 1 - 6
 Route::get('/', function () {
-    IndividualityProfile::syncTopSixActive();
+    IndividualityProfile::syncTopTenActive();
 
     $profiles = IndividualityProfile::where('is_active', true)
         ->orderBy('sort_order', 'asc')
-        ->take(6)
+        ->take(10)
         ->get()
         ->map(fn ($p) => [
             'name'  => $p->name,
@@ -36,7 +36,6 @@ Route::get('/', function () {
 
     return view('homepage', compact('profiles'));
 })->name('home');
-Route::get('/Homepage.html', fn () => redirect()->route('home'));
 
 // 2. HALAMAN CELEBRATING INDIVIDUALITY (SEE MORE): Load 10 data per scroll
 Route::get('/celebrating-individuality', function (Request $request) {

@@ -335,12 +335,11 @@
          ========================================================================== -->
     <header id="main-navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-gradient-to-b from-black/80 via-black/40 to-transparent py-4 lg:py-5">
         <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 flex items-center justify-between">
-            
-            <!-- 1.1 Left: Official JACOS Shield Logogram + 3-Line Logotype -->
-            <a href="#home" class="logo-safe-zone flex items-center gap-3.5 group focus:outline-none" aria-label="Jakarta Cosmopolite Islamic School Home">
-                <img src="{{ asset('Asset/LOGO-JACOS.png') }}" alt="Logo JACOS" class="w-16 h-16 object-contain transition-transform duration-300 group-hover:scale-105">
 
-                <!-- 3-Line Logotype (Montserrat ExtraBold) -->
+            <!-- 1.1 Left: Official JACOS Shield Logogram + 3-Line Logotype -->
+            <a href="/" class="logo-safe-zone flex items-center gap-3.5 group focus:outline-none shrink-0" aria-label="Jakarta Cosmopolite Islamic School Home">
+                <img src="Asset/LOGO-JACOS.png" alt="" class="w-16 h-16 object-contain transition-transform duration-300 group-hover:scale-105">
+
                 <div id="navbar-logo-text" class="flex flex-col justify-center leading-[1.12] tracking-wide font-heading font-extrabold text-white transition-colors duration-300 text-xs sm:text-sm md:text-[15px]">
                     <span>JAKARTA</span>
                     <span>COSMOPOLITE</span>
@@ -348,32 +347,31 @@
                 </div>
             </a>
 
-            <!-- 1.2 Center: Main Navigation Menu (Home, Programs, News, Career, Admission) -->
-            <nav class="hidden lg:flex items-center space-x-8 xl:space-x-10" aria-label="Primary Navigation">
-                <a href="#home" class="nav-item nav-link-underlined active-nav text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+            <!-- 1.2 Center: Main Navigation Menu (Centered) -->
+            <nav class="hidden lg:flex flex-1 items-center justify-center px-8 space-x-8 xl:space-x-10" aria-label="Primary Navigation">
+                <a href="/" class="nav-item nav-link-underlined active-nav text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
                     Home
                 </a>
-                <a href="{{ url('/programs') }}" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+                <a href="/programs" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
                     Programs
                 </a>
-                <a href="{{ url('/news') }}" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+                <a href="/news" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
                     News
                 </a>
-                <a href="{{ url('/career') }}" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+                <a href="/career" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
                     Career
                 </a>
-                <a href="{{ url('/admission') }}" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+                <a href="/admission" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
                     Admission
                 </a>
             </nav>
 
             <!-- 1.3 Right: Contact Us Link & Mobile Menu Button -->
-            <div class="flex items-center space-x-5">
-                <a href="https://wa.me/6282140000477" target="_blank" rel="noopener noreferrer" class="nav-item nav-link-underlined hidden sm:inline-block text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+            <div class="flex items-center justify-end space-x-5 shrink-0">
+                <a href="https://wa.me/6282140000477" class="nav-item nav-link-underlined hidden lg:inline-block text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
                     Contact Us
                 </a>
 
-                <!-- Mobile Drawer Toggle Button -->
                 <button id="mobile-menu-btn" type="button" class="lg:hidden text-white p-2.5 rounded-xl hover:bg-white/15 focus:outline-none transition-colors" aria-label="Toggle Menu">
                     <i class="ph-bold ph-list text-2xl"></i>
                 </button>
@@ -384,12 +382,12 @@
         <!-- 1.4 Responsive Mobile Dropdown Menu -->
         <div id="mobile-menu-drawer" class="hidden lg:hidden bg-white border-t border-slate-100 shadow-2xl px-6 py-6 mt-3">
             <div class="flex flex-col space-y-4 font-heading font-bold text-sm text-jacos-indigo">
-                <a href="{{ url('/') }}" class="mobile-nav-link py-2 border-b border-slate-100 text-jacos-blue">Home</a>
-                <a href="{{ url('/programs') }}" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Programs</a>
-                <a href="{{ url('/news') }}" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">News</a>
-                <a href="{{ url('/career') }}" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Career</a>
-                <a href="{{ url('/admission') }}" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Admission</a>
-                <a href="https://wa.me/6282140000477" target="_blank" rel="noopener noreferrer" class="mobile-nav-link py-2 text-jacos-blue">Contact Us</a>
+                <a href="/" class="mobile-nav-link py-2 border-b border-slate-100 text-jacos-blue">Home</a>
+                <a href="/programs" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Programs</a>
+                <a href="/news" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">News</a>
+                <a href="/career" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Career</a>
+                <a href="/admission" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Admission</a>
+                <a href="https://wa.me/6282140000477" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Contact Us</a>
             </div>
         </div>
     </header>
@@ -1458,7 +1456,7 @@
 
 
     <!-- ==========================================================================
-         SECTION 8: JAVASCRIPT CONTROLLERS
+         SECTION 8: JAVASCRIPT CONTROLLERS (CLEAN & FIXED)
          ========================================================================== -->
     <script>
         // ----------------------------------------------------------------------
@@ -1471,47 +1469,59 @@
         const mobileMenuDrawer = document.getElementById('mobile-menu-drawer');
 
         function updateNavbarOnScroll() {
+            if (!mainNavbar) return;
             if (window.scrollY > 40) {
                 mainNavbar.classList.add('navbar-scrolled', 'bg-white', 'shadow-nav', 'py-3');
                 mainNavbar.classList.remove('bg-gradient-to-b', 'from-black/80', 'via-black/40', 'to-transparent', 'py-4', 'lg:py-5');
 
-                navbarLogoText.classList.remove('text-white');
-                navbarLogoText.classList.add('text-jacos-blue');
+                if (navbarLogoText) {
+                    navbarLogoText.classList.remove('text-white');
+                    navbarLogoText.classList.add('text-jacos-blue');
+                }
 
                 navItems.forEach(link => {
                     link.classList.remove('text-white', 'hover:text-jacos-gold');
                     link.classList.add('text-jacos-indigo', 'hover:text-jacos-blue');
                 });
 
-                mobileMenuBtn.classList.remove('text-white', 'hover:bg-white/15');
-                mobileMenuBtn.classList.add('text-jacos-indigo', 'hover:bg-slate-100');
+                if (mobileMenuBtn) {
+                    mobileMenuBtn.classList.remove('text-white', 'hover:bg-white/15');
+                    mobileMenuBtn.classList.add('text-jacos-indigo', 'hover:bg-slate-100');
+                }
             } else {
                 mainNavbar.classList.remove('navbar-scrolled', 'bg-white', 'shadow-nav', 'py-3');
                 mainNavbar.classList.add('bg-gradient-to-b', 'from-black/80', 'via-black/40', 'to-transparent', 'py-4', 'lg:py-5');
 
-                navbarLogoText.classList.add('text-white');
-                navbarLogoText.classList.remove('text-jacos-blue');
+                if (navbarLogoText) {
+                    navbarLogoText.classList.add('text-white');
+                    navbarLogoText.classList.remove('text-jacos-blue');
+                }
 
                 navItems.forEach(link => {
                     link.classList.add('text-white', 'hover:text-jacos-gold');
                     link.classList.remove('text-jacos-indigo', 'hover:text-jacos-blue');
                 });
 
-                mobileMenuBtn.classList.add('text-white', 'hover:bg-white/15');
-                mobileMenuBtn.classList.remove('text-jacos-indigo', 'hover:bg-slate-100');
+                if (mobileMenuBtn) {
+                    mobileMenuBtn.classList.add('text-white', 'hover:bg-white/15');
+                    mobileMenuBtn.classList.remove('text-jacos-indigo', 'hover:bg-slate-100');
+                }
             }
         }
 
         window.addEventListener('scroll', updateNavbarOnScroll);
         window.addEventListener('load', updateNavbarOnScroll);
 
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenuDrawer.classList.toggle('hidden');
-        });
+        if (mobileMenuBtn && mobileMenuDrawer) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenuDrawer.classList.toggle('hidden');
+            });
+        }
         document.querySelectorAll('.mobile-nav-link').forEach(link => {
-            link.addEventListener('click', () => mobileMenuDrawer.classList.add('hidden'));
+            link.addEventListener('click', () => {
+                if (mobileMenuDrawer) mobileMenuDrawer.classList.add('hidden');
+            });
         });
-
 
         // ----------------------------------------------------------------------
         // 2. INTERACTIVE 3D FLIP CARDS (PRESCHOOL LEFT & PRIMARY SCHOOL RIGHT)
@@ -1535,7 +1545,6 @@
             }
         }
 
-
         // ----------------------------------------------------------------------
         // 3. 5 EXPANDING HORIZONTAL CARDS (PROGRAMS FOR OUTSTANDING GENERATIONS)
         // ----------------------------------------------------------------------
@@ -1547,75 +1556,13 @@
             clickedCard.classList.add('active');
         }
 
-
         // ----------------------------------------------------------------------
-        // 4. CELEBRATING INDIVIDUALITY CAROUSEL (CONNECTED TO FILAMENT + FALLBACK)
+        // 4. CELEBRATING INDIVIDUALITY CAROUSEL (MURNI DATA DARI ADMIN FILAMENT)
         // ----------------------------------------------------------------------
-        const defaultIndividualityProfiles = [
-            {
-                name: "Aisyah Humaira",
-                tag: "14/08/2026",
-                shape: "square",
-                grade: "Kindergarten K2 • Little Gardener",
-                img: "https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=700&q=80",
-                story: "Aisyah discovered her love for nature and environmental stewardship during the JACOS Green Project Harvest Day, leading her classmates in caring for organic plants."
-            },
-            {
-                name: "Rayyan Al-Fatih",
-                tag: "18/09/2026",
-                shape: "portrait",
-                grade: "Primary Grade 4 • STEAM Science Gold",
-                img: "https://images.unsplash.com/photo-1544717302-de2939b7ef71?auto=format&fit=crop&w=700&q=80",
-                story: "Guided by JACOS's STEAM laboratory, Rayyan represented Indonesia in the Junior Mathematics & Science Olympiad while completing Juz 29."
-            },
-            {
-                name: "Maryam Azzahra",
-                tag: "Tahfiz Al-Qur'an 2026",
-                shape: "square",
-                grade: "Primary Grade 3 • Young Hafizhah",
-                img: "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=700&q=80",
-                story: "Through joyful, melody-based Tahfiz mentoring, Maryam blossomed from a shy listener into a confident reciter of Juz 30 and daily Prophetic Du'a."
-            },
-            {
-                name: "Zayd & House Team",
-                tag: "JACOS House Cup (JHC)",
-                shape: "portrait",
-                grade: "Primary School • Leadership & Adab",
-                img: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=700&q=80",
-                story: "Our cross-grade House System celebrates collaboration, sportsmanship, and noble Akhlaq—empowering older students to mentor younger peers like brothers and sisters."
-            },
-            {
-                name: "Khansa Nadira",
-                tag: "2025 – 2026",
-                shape: "square",
-                grade: "Primary Grade 5 • Trilingual Storyteller",
-                img: "https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=700&q=80",
-                story: "Fluent in English, Arabic, and Bahasa Indonesia, Khansa inspires her peers during morning assembly with captivating stories of Islamic civilization."
-            },
-            {
-                name: "Ibrahim Khalil",
-                tag: "2025 – 2026",
-                shape: "portrait",
-                grade: "Primary Grade 6 • Independence Day Cup",
-                img: "https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=700&q=80",
-                story: "Winner of the JACOS Independence Day Festival Trophy, Ibrahim combines artistic creativity with robotic coding to design assistive tools for the community."
-            },
-            {
-                name: "Safiya & Family",
-                tag: "02/10/2026",
-                shape: "square",
-                grade: "Preschool P2 • National Batik Day",
-                img: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=700&q=80",
-                story: "Celebrating Indonesian heritage during Hari Batik Nasional ('Learning With Culture'), Safiya expressed her creativity through traditional Nusantara batik patterns."
-            }
-        ];
-
-        const dbIndividualityProfiles = @json($profiles ?? []);
-        const jacosIndividualityProfiles = (Array.isArray(dbIndividualityProfiles) && dbIndividualityProfiles.length > 0)
-            ? dbIndividualityProfiles
-            : defaultIndividualityProfiles;
-
-        let activeCenterProfileIndex = Math.floor(jacosIndividualityProfiles.length / 2);
+        const jacosIndividualityProfiles = @json($profiles ?? []);
+        let activeCenterProfileIndex = jacosIndividualityProfiles.length > 0
+            ? Math.floor(jacosIndividualityProfiles.length / 2)
+            : 0;
         let isAnimating = false;
 
         function renderIndividualityCarousel(slideDirection = 0) {
@@ -1623,10 +1570,21 @@
             if (!track) return;
 
             const total = jacosIndividualityProfiles.length;
+
+            // Jika belum ada data dari Admin Filament, tampilkan informasi kosong
+            if (total === 0) {
+                track.innerHTML = `
+                    <div class="py-12 px-8 text-center bg-white/80 rounded-3xl border border-dashed border-jacos-blue/40 max-w-md mx-auto">
+                        <p class="font-heading font-bold text-sm text-jacos-indigo">Belum ada data profil prestasi yang ditambahkan dari Admin.</p>
+                    </div>
+                `;
+                return;
+            }
+
             const offsets = [-3, -2, -1, 0, 1, 2, 3];
 
-            // Jika ada arah geser (1 atau -1), berikan efek translate sementara untuk animasi
             if (slideDirection !== 0) {
+                track.style.transition = 'transform 0.2s ease-out, opacity 0.2s ease-out';
                 track.style.transform = `translateX(${slideDirection * -60}px)`;
                 track.style.opacity = '0.4';
             }
@@ -1679,7 +1637,7 @@
                     `;
                 }).join('');
 
-                // Kembalikan posisi track ke semula dengan mulus
+                track.style.transition = 'transform 0.35s cubic-bezier(0.25, 1, 0.35, 1), opacity 0.35s ease';
                 track.style.transform = 'translateX(0px)';
                 track.style.opacity = '1';
                 isAnimating = false;
@@ -1687,13 +1645,11 @@
         }
 
         function shiftIndividualityCarousel(step) {
-            if (isAnimating) return;
+            const total = jacosIndividualityProfiles.length;
+            if (total === 0 || isAnimating) return;
             isAnimating = true;
 
-            const total = jacosIndividualityProfiles.length;
             activeCenterProfileIndex = (activeCenterProfileIndex + step + total) % total;
-            
-            // Parameter step (1 atau -1) menentukan arah geser animasi
             renderIndividualityCarousel(step);
         }
 
@@ -1716,14 +1672,18 @@
             document.getElementById('modal-student-story').textContent = profile.story;
 
             const modal = document.getElementById('indiv-profile-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
         }
 
         function closeIndividualityModal() {
             const modal = document.getElementById('indiv-profile-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
         }
 
         function modalStepProfile(step) {
@@ -1760,8 +1720,8 @@
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            renderIndividualityCarousel();
             initSmoothScrollReveal();
+            renderIndividualityCarousel();
         });
     </script>
 </body>

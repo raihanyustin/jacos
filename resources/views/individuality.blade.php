@@ -182,13 +182,13 @@
 <body class="selection:bg-jacos-gold selection:text-jacos-indigo">
 
     <!-- ==========================================================================
-         SECTION 1: NAVBAR (TRANSPARENT AT TOP -> SOLID WHITE ON SCROLL DOWN)
+         SECTION 1: NAVBAR (CENTERED NAV & HIDDEN CONTACT US ON MOBILE)
          ========================================================================== -->
     <header id="main-navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-gradient-to-b from-black/80 via-black/40 to-transparent py-4 lg:py-5">
         <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 flex items-center justify-between">
             
             <!-- 1.1 Left: Official JACOS Shield Logogram + 3-Line Logotype -->
-            <a href="{{ url('/') }}" class="logo-safe-zone flex items-center gap-3.5 group focus:outline-none" aria-label="Jakarta Cosmopolite Islamic School Home">
+            <a href="{{ url('/') }}" class="logo-safe-zone flex items-center gap-3.5 group focus:outline-none shrink-0" aria-label="Jakarta Cosmopolite Islamic School Home">
                 <img src="{{ asset('Asset/LOGO-JACOS.png') }}" alt="Logo JACOS" class="w-16 h-16 object-contain transition-transform duration-300 group-hover:scale-105">
 
                 <div id="navbar-logo-text" class="flex flex-col justify-center leading-[1.12] tracking-wide font-heading font-extrabold text-white transition-colors duration-300 text-xs sm:text-sm md:text-[15px]">
@@ -198,8 +198,8 @@
                 </div>
             </a>
 
-            <!-- 1.2 Center: Main Navigation Menu -->
-            <nav class="hidden lg:flex items-center space-x-8 xl:space-x-10" aria-label="Primary Navigation">
+            <!-- 1.2 Center: Main Navigation Menu (Centered) -->
+            <nav class="hidden lg:flex flex-1 items-center justify-center px-8 space-x-8 xl:space-x-10" aria-label="Primary Navigation">
                 <a href="{{ url('/') }}" class="nav-item nav-link-underlined active-nav text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
                     Home
                 </a>
@@ -217,9 +217,9 @@
                 </a>
             </nav>
 
-            <!-- 1.3 Right: Contact Us Link & Mobile Menu Button -->
-            <div class="flex items-center space-x-5">
-                <a href="https://wa.me/6282140000477" target="_blank" rel="noopener noreferrer" class="nav-item nav-link-underlined hidden sm:inline-block text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+            <!-- 1.3 Right: Contact Us Link (Desktop Only) & Mobile Menu Button -->
+            <div class="flex items-center justify-end space-x-5 shrink-0">
+                <a href="https://wa.me/6282140000477" target="_blank" rel="noopener noreferrer" class="nav-item nav-link-underlined hidden lg:inline-block text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
                     Contact Us
                 </a>
 
@@ -336,14 +336,18 @@
 
             <!-- 3.2 Profiles Grid (10 Initial Items + 10 Items per Scroll Down) -->
             <div id="individuality-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-                <!-- Rendered via JS from initial 10 items & appended on scroll -->
+                <!-- Rendered via JS from Filament data -->
             </div>
 
-            <!-- Empty Search State Message -->
-            <div id="indiv-empty-state" class="hidden text-center py-16 bg-white rounded-3xl border border-slate-100 mt-8">
-                <i class="ph-duotone ph-users-three text-5xl text-jacos-blue mb-3 inline-block"></i>
-                <h3 class="font-heading font-extrabold text-xl text-jacos-indigo">No Matching Profiles Found</h3>
-                <p class="text-slate-500 text-sm mt-1">Try resetting the search keyword or selecting "All Profiles".</p>
+            <!-- Empty State Message (When DB is empty or no search match) -->
+            <div id="indiv-empty-state" class="hidden rounded-[2.25rem] bg-gradient-to-b from-slate-50 to-white border-2 border-dashed border-jacos-blueLight2/70 p-10 sm:p-14 text-center shadow-editorial max-w-3xl mx-auto mt-8">
+                <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-jacos-indigo to-jacos-blue text-jacos-gold flex items-center justify-center mx-auto shadow-lg border-4 border-white mb-5">
+                    <i class="ph-duotone ph-users-three text-4xl"></i>
+                </div>
+                <h3 class="font-heading font-extrabold text-xl sm:text-2xl text-jacos-indigo">Belum Ada Data Profil yang Ditampilkan</h3>
+                <p class="text-slate-500 text-sm mt-2 max-w-lg mx-auto">
+                    Silakan tambahkan data prestasi siswa atau guru melalui menu <strong>Celebrating Individuality</strong> di panel Admin Filament, atau atur ulang kata kunci pencarian Anda.
+                </p>
             </div>
 
             <!-- 3.3 Infinite Scroll Trigger Sentinel & Loading Indicator -->
@@ -353,7 +357,7 @@
                     <span>Loading next 10 profiles...</span>
                 </div>
 
-                <div id="end-of-results-msg" class="{{ !empty($hasMore) ? 'hidden' : 'flex' }} items-center gap-2 text-xs font-heading font-bold uppercase tracking-widest text-slate-400">
+                <div id="end-of-results-msg" class="{{ (!empty($hasMore) || empty($initialProfiles) || count($initialProfiles) === 0) ? 'hidden' : 'flex' }} items-center gap-2 text-xs font-heading font-bold uppercase tracking-widest text-slate-400">
                     <i class="ph-fill ph-check-circle text-jacos-blue text-base"></i>
                     <span>All profiles have been loaded</span>
                 </div>
@@ -488,7 +492,7 @@
                         <li><a href="#all-profiles-directory" onclick="setRoleFilter('all', document.querySelector('.indiv-filter-btn'))" class="hover:text-jacos-gold transition-colors">All Profiles Directory</a></li>
                         <li><a href="#all-profiles-directory" onclick="setRoleFilter('Student', document.querySelectorAll('.indiv-filter-btn')[1])" class="hover:text-jacos-gold transition-colors">Student Achievements</a></li>
                         <li><a href="#all-profiles-directory" onclick="setRoleFilter('Teacher', document.querySelectorAll('.indiv-filter-btn')[2])" class="hover:text-jacos-gold transition-colors">Educator &amp; Teacher Spotlight</a></li>
-                        <li><a href="{{ url('/#celebrating-individuality') }}" class="hover:text-jacos-gold transition-colors">Top 6 Homepage Spotlight</a></li>
+                        <li><a href="{{ url('/#celebrating-individuality') }}" class="hover:text-jacos-gold transition-colors">Top 10 Homepage Spotlight</a></li>
                     </ul>
                 </div>
 
@@ -534,7 +538,7 @@
 
 
     <!-- ==========================================================================
-         SECTION 6: JAVASCRIPT CONTROLLERS (INFINITE SCROLL 10 ITEMS + MODAL)
+         SECTION 6: JAVASCRIPT CONTROLLERS (MURNI DATA DARI ADMIN + INFINITE SCROLL)
          ========================================================================== -->
     <script>
         // ----------------------------------------------------------------------
@@ -547,115 +551,58 @@
         const mobileMenuDrawer = document.getElementById('mobile-menu-drawer');
 
         function updateNavbarOnScroll() {
+            if (!mainNavbar) return;
             if (window.scrollY > 40) {
                 mainNavbar.classList.add('navbar-scrolled', 'bg-white', 'shadow-nav', 'py-3');
                 mainNavbar.classList.remove('bg-gradient-to-b', 'from-black/80', 'via-black/40', 'to-transparent', 'py-4', 'lg:py-5');
-                navbarLogoText.classList.remove('text-white');
-                navbarLogoText.classList.add('text-jacos-blue');
+                if (navbarLogoText) {
+                    navbarLogoText.classList.remove('text-white');
+                    navbarLogoText.classList.add('text-jacos-blue');
+                }
                 navItems.forEach(link => {
                     link.classList.remove('text-white', 'hover:text-jacos-gold');
                     link.classList.add('text-jacos-indigo', 'hover:text-jacos-blue');
                 });
-                mobileMenuBtn.classList.remove('text-white', 'hover:bg-white/15');
-                mobileMenuBtn.classList.add('text-jacos-indigo', 'hover:bg-slate-100');
+                if (mobileMenuBtn) {
+                    mobileMenuBtn.classList.remove('text-white', 'hover:bg-white/15');
+                    mobileMenuBtn.classList.add('text-jacos-indigo', 'hover:bg-slate-100');
+                }
             } else {
                 mainNavbar.classList.remove('navbar-scrolled', 'bg-white', 'shadow-nav', 'py-3');
                 mainNavbar.classList.add('bg-gradient-to-b', 'from-black/80', 'via-black/40', 'to-transparent', 'py-4', 'lg:py-5');
-                navbarLogoText.classList.add('text-white');
-                navbarLogoText.classList.remove('text-jacos-blue');
+                if (navbarLogoText) {
+                    navbarLogoText.classList.add('text-white');
+                    navbarLogoText.classList.remove('text-jacos-blue');
+                }
                 navItems.forEach(link => {
                     link.classList.add('text-white', 'hover:text-jacos-gold');
                     link.classList.remove('text-jacos-indigo', 'hover:text-jacos-blue');
                 });
-                mobileMenuBtn.classList.add('text-white', 'hover:bg-white/15');
-                mobileMenuBtn.classList.remove('text-jacos-indigo', 'hover:bg-slate-100');
+                if (mobileMenuBtn) {
+                    mobileMenuBtn.classList.add('text-white', 'hover:bg-white/15');
+                    mobileMenuBtn.classList.remove('text-jacos-indigo', 'hover:bg-slate-100');
+                }
             }
         }
 
         window.addEventListener('scroll', updateNavbarOnScroll);
         window.addEventListener('load', updateNavbarOnScroll);
 
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenuDrawer.classList.toggle('hidden');
+        if (mobileMenuBtn && mobileMenuDrawer) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenuDrawer.classList.toggle('hidden');
+            });
+        }
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                if (mobileMenuDrawer) mobileMenuDrawer.classList.add('hidden');
+            });
         });
 
         // ----------------------------------------------------------------------
-        // 2. DATA STORE & FALLBACK (LOADS 10 INITIAL + 10 PER SCROLL)
+        // 2. DATA STORE (MURNI DARI ADMIN FILAMENT, TANPA FALLBACK STATIS)
         // ----------------------------------------------------------------------
-        const fallbackProfiles = [
-            {
-                id: 1,
-                sort_order: 1,
-                name: "Aisyah Humaira",
-                role_type: "Student",
-                tag: "14/08/2026",
-                grade: "Kindergarten K2 • Little Gardener",
-                is_active: true,
-                img: "https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=700&q=80",
-                story: "Aisyah discovered her love for nature and environmental stewardship during the JACOS Green Project Harvest Day, leading her classmates in caring for organic plants."
-            },
-            {
-                id: 2,
-                sort_order: 2,
-                name: "Rayyan Al-Fatih",
-                role_type: "Student",
-                tag: "18/09/2026",
-                grade: "Primary Grade 4 • STEAM Science Gold",
-                is_active: true,
-                img: "https://images.unsplash.com/photo-1544717302-de2939b7ef71?auto=format&fit=crop&w=700&q=80",
-                story: "Guided by JACOS's STEAM laboratory, Rayyan represented Indonesia in the Junior Mathematics & Science Olympiad while completing Juz 29."
-            },
-            {
-                id: 3,
-                sort_order: 3,
-                name: "Maryam Azzahra",
-                role_type: "Student",
-                tag: "Tahfiz Al-Qur'an 2026",
-                grade: "Primary Grade 3 • Young Hafizhah",
-                is_active: true,
-                img: "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=700&q=80",
-                story: "Through joyful, melody-based Tahfiz mentoring, Maryam blossomed from a shy listener into a confident reciter of Juz 30 and daily Prophetic Du'a."
-            },
-            {
-                id: 4,
-                sort_order: 4,
-                name: "Zayd & House Team",
-                role_type: "Student",
-                tag: "JACOS House Cup (JHC)",
-                grade: "Primary School • Leadership & Adab",
-                is_active: true,
-                img: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=700&q=80",
-                story: "Our cross-grade House System celebrates collaboration, sportsmanship, and noble Akhlaq—empowering older students to mentor younger peers like brothers and sisters."
-            },
-            {
-                id: 5,
-                sort_order: 5,
-                name: "Ustadzah Khansa & Team",
-                role_type: "Teacher",
-                tag: "2025 – 2026",
-                grade: "Trilingual Educator • Creative Pedagogy Award",
-                is_active: true,
-                img: "https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=700&q=80",
-                story: "Fluent in English, Arabic, and Bahasa Indonesia, our dedicated teachers inspire students during morning assembly with interactive stories of Islamic civilization."
-            },
-            {
-                id: 6,
-                sort_order: 6,
-                name: "Ibrahim Khalil",
-                role_type: "Student",
-                tag: "2025 – 2026",
-                grade: "Primary Grade 6 • Independence Day Cup",
-                is_active: true,
-                img: "https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=700&q=80",
-                story: "Winner of the JACOS Independence Day Festival Trophy, Ibrahim combines artistic creativity with robotic coding to design assistive tools for the community."
-            }
-        ];
-
-        const serverInitialProfiles = @json($initialProfiles ?? []);
-        let loadedProfiles = (Array.isArray(serverInitialProfiles) && serverInitialProfiles.length > 0)
-            ? serverInitialProfiles
-            : fallbackProfiles;
-
+        let loadedProfiles = @json($initialProfiles ?? []);
         let currentPage = 1;
         let hasMorePages = @json($hasMore ?? false);
         let isFetching = false;
@@ -705,7 +652,7 @@
                                     </span>
                                     ${profile.is_active ? `
                                         <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/95 text-white font-heading font-bold text-[9px] uppercase tracking-wider shadow">
-                                            Top 6 Homepage
+                                            Top 10 Homepage
                                         </span>
                                     ` : ''}
                                 </div>
@@ -746,9 +693,6 @@
             if (!gridContainer) return;
             gridContainer.innerHTML = loadedProfiles.map((p, idx) => buildProfileCard(p, idx)).join('');
             if (loadedCountBadge) loadedCountBadge.textContent = loadedProfiles.length;
-            if (totalCountBadge && (!totalCountBadge.textContent || totalCountBadge.textContent === '0')) {
-                totalCountBadge.textContent = loadedProfiles.length;
-            }
             applyClientFilter();
         }
 
@@ -799,7 +743,7 @@
                         loadingSpinner.classList.add('hidden');
                         loadingSpinner.classList.remove('flex');
                     }
-                    if (endOfResultsMsg) {
+                    if (endOfResultsMsg && loadedProfiles.length > 0) {
                         endOfResultsMsg.classList.remove('hidden');
                         endOfResultsMsg.classList.add('flex');
                     }
@@ -861,14 +805,18 @@
             document.getElementById('modal-student-story').textContent = profile.story || '';
 
             const modal = document.getElementById('indiv-profile-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
         }
 
         function closeIndividualityModal() {
             const modal = document.getElementById('indiv-profile-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
         }
 
         function modalStepProfile(step) {

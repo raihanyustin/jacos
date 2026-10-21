@@ -69,8 +69,8 @@ class IndividualityProfileResource extends Resource
                     ->rows(4)
                     ->columnSpanFull(),
                 Forms\Components\Placeholder::make('queue_info')
-                    ->label('Info Antrean Otomatis Homepage')
-                    ->content('Data baru akan otomatis menjadi No. Urut 1 (Aktif di Homepage), dan menggeser No. Urut 6 menjadi No. Urut 7 (Nonaktif di Homepage, namun tetap tampil di halaman See More Celebrating Individuality).')
+                    ->label('Info Antrean Otomatis Homepage (Min 6 - Max 10)')
+                    ->content('Data baru akan otomatis menjadi No. Urut 1 (Aktif di Homepage). Maksimal 10 data teratas akan aktif di Homepage, dan urutan ke-11 otomatis menjadi Nonaktif di Homepage (namun tetap tampil di halaman See More).')
                     ->columnSpanFull(),
             ]);
     }
@@ -82,7 +82,7 @@ class IndividualityProfileResource extends Resource
                 Tables\Columns\TextColumn::make('sort_order')
                     ->label('No. Urut')
                     ->badge()
-                    ->color(fn (int $state): string => $state <= 6 ? 'success' : 'gray')
+                    ->color(fn (int $state): string => $state <= 10 ? 'success' : 'gray')
                     ->sortable(),
                 Tables\Columns\ImageColumn::make('image')->label('Photo'),
                 Tables\Columns\TextColumn::make('name')->searchable()->sortable(),
@@ -92,7 +92,7 @@ class IndividualityProfileResource extends Resource
                 Tables\Columns\TextColumn::make('tag')->badge(),
                 Tables\Columns\TextColumn::make('grade')->limit(30),
                 Tables\Columns\ToggleColumn::make('is_active')
-                    ->label('Active on Homepage (Top 6)'),
+                    ->label('Active on Homepage (Top 10)'),
             ])
             ->defaultSort('sort_order', 'asc')
             ->actions([
