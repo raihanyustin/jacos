@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class IndividualityProfile extends Model
 {
+    use \App\Traits\LogsAdminActivity;
     protected $guarded = [];
 
     protected $casts = [

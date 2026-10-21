@@ -29,6 +29,7 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
+            ->profile(\App\Filament\Pages\EditProfilePage::class)
             ->brandLogo(fn () => view('filament.brand-logo'))
             ->brandLogoHeight('3.5rem')
             ->favicon(asset('Asset/LOGO-JACOS.png'))
