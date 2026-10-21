@@ -95,7 +95,6 @@ public static function table(Table $table): Table
     {
         return $table
             ->columns([
-                // Render langsung tag <img> dari getFilamentAvatarUrl() agar tidak diubah Filament ke /storage/
                 Tables\Columns\TextColumn::make('avatar_display')
                     ->label('Profil')
                     ->state(fn (User $record): string => $record->getFilamentAvatarUrl())
@@ -129,18 +128,56 @@ public static function table(Table $table): Table
                     ->tooltip('Klik untuk menyalin password'),
 
                 Tables\Columns\TextColumn::make('created_at')
-                    ->label('Terdaftar Pada')
-                    ->dateTime('d M Y, H:i')
+                    ->label('Created At')
+                    ->formatStateUsing(fn ($state) => $state ? \Carbon\Carbon::parse($state)->translatedFormat('l, d M Y • H:i') : '-')
+                    ->sortable(),
+
+                Tables\Columns\TextColumn::make('updated_at')
+                    ->label('Last Update')
+                    ->state(function (User $record): string {
+                        if (!$record->updated_at || ($record->created_at && $record->updated_at->equalTo($record->created_at))) {
+                            return 'No Updates Yet';
+                        }
+                        return $record->updated_at->translatedFormat('l, d M Y • H:i');
+                    })
+                    ->badge(fn (User $record): bool => !$record->updated_at || ($record->created_at && $record->updated_at->equalTo($record->created_at)))
+                    ->color(fn (string $state): string => $state === 'No Updates Yet' ? 'gray' : 'info')
                     ->sortable(),
             ])
             ->actions([
                 Tables\Actions\EditAction::make(),
                 Tables\Actions\DeleteAction::make()
-                    ->hidden(fn (User $record): bool => $record->id === auth()->id()),
+                    ->hidden(fn (User $record): bool => $record->id === auth()->id())
+                    ->requiresConfirmation()
+                    ->modalHeading('Konfirmasi Hapus Admin')
+                    ->modalDescription('Tindakan ini permanen. Ketik kata "Delete" di bawah ini untuk mengonfirmasi penghapusan user.')
+                    ->form([
+                        Forms\Components\TextInput::make('confirm_text')
+                            ->label('Ketik "Delete" untuk konfirmasi')
+                            ->placeholder('Delete')
+                            ->required()
+                            ->rules(['in:Delete'])
+                            ->validationMessages([
+                                'in' => 'Penulisan harus persis "Delete".',
+                            ]),
+                    ]),
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([
                     Tables\Actions\DeleteBulkAction::make()
+                        ->requiresConfirmation()
+                        ->modalHeading('Konfirmasi Hapus Admin Terpilih')
+                        ->modalDescription('Ketik kata "Delete" di bawah ini untuk menghapus akun admin yang dipilih.')
+                        ->form([
+                            Forms\Components\TextInput::make('confirm_text')
+                                ->label('Ketik "Delete" untuk konfirmasi')
+                                ->placeholder('Delete')
+                                ->required()
+                                ->rules(['in:Delete'])
+                                ->validationMessages([
+                                    'in' => 'Penulisan harus persis "Delete".',
+                                ]),
+                        ])
                         ->before(function (\Illuminate\Database\Eloquent\Collection $records) {
                             if ($records->contains('id', auth()->id())) {
                                 \Filament\Notifications\Notification::make()

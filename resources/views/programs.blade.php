@@ -1061,6 +1061,28 @@
         window.addEventListener('DOMContentLoaded', () => {
             initSmoothScrollReveal();
         });
+
+        document.addEventListener('click', function (e) {
+            const link = e.target.closest('a, button');
+            if (!link) return;
+            const text = (link.innerText || '').toLowerCase();
+            const href = (link.getAttribute('href') || '').toLowerCase();
+
+            let btnType = null;
+            if (text.includes('apply') || text.includes('register') || href.includes('/admission')) {
+                btnType = 'Apply Now';
+            } else if (text.includes('contact') || text.includes('whatsapp') || href.includes('wa.me')) {
+                btnType = 'Contact Us';
+            }
+
+            if (btnType && navigator.sendBeacon) {
+                const data = new FormData();
+                data.append('_token', '{{ csrf_token() }}');
+                data.append('button_name', btnType);
+                data.append('page_path', window.location.pathname);
+                navigator.sendBeacon('{{ route("track.analytic") }}', data);
+            }
+        });
     </script>
 </body>
 </html>

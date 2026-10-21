@@ -2,11 +2,13 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Schema;
 use App\Models\IndividualityProfile;
 use App\Models\Program;
 use App\Models\News;
 use App\Models\Vacancy;
 use App\Models\AdmissionSetting;
+use App\Models\WebsiteAnalytic;
 
 if (!function_exists('jacos_img')) {
     function jacos_img($path, $fallback = '') {
@@ -17,8 +19,39 @@ if (!function_exists('jacos_img')) {
     }
 }
 
-// 1. HOMEPAGE: Wajib mengambil 6 data yang aktif berdasarkan urutan 1 - 6
+if (!function_exists('jacos_track_page')) {
+    function jacos_track_page(string $pageName, string $pagePath) {
+        try {
+            if (Schema::hasTable('website_analytics')) {
+                WebsiteAnalytic::create([
+                    'event_type' => 'page_view',
+                    'page_name'  => $pageName,
+                    'page_path'  => $pagePath,
+                    'ip_address' => request()->ip(),
+                ]);
+            }
+        } catch (\Throwable $e) {
+            // Abaikan jika tabel belum dimigrasi
+        }
+    }
+}
+
+// Endpoint AJAX untuk mencatat klik tombol "Apply Now" dan "Contact Us"
+Route::post('/track-analytic-event', function (Request $request) {
+    if (Schema::hasTable('website_analytics')) {
+        WebsiteAnalytic::create([
+            'event_type'  => 'button_click',
+            'page_name'   => $request->input('page_name', 'Website'),
+            'page_path'   => $request->input('page_path', '/'),
+            'button_name' => $request->input('button_name', 'Apply Now'),
+            'ip_address'  => $request->ip(),
+        ]);
+    }
+    return response()->json(['status' => 'ok']);
+})->name('track.analytic');
+
 Route::get('/', function () {
+    jacos_track_page('Homepage', '/');
     IndividualityProfile::syncTopTenActive();
 
     $profiles = IndividualityProfile::where('is_active', true)
@@ -36,9 +69,13 @@ Route::get('/', function () {
 
     return view('homepage', compact('profiles'));
 })->name('home');
+Route::get('/Homepage', fn () => redirect()->route('home'));
 
-// 2. HALAMAN CELEBRATING INDIVIDUALITY (SEE MORE): Load 10 data per scroll
 Route::get('/celebrating-individuality', function (Request $request) {
+    if (!$request->ajax() && !$request->wantsJson()) {
+        jacos_track_page('Celebrating Individuality', '/celebrating-individuality');
+    }
+
     $paginator = IndividualityProfile::orderBy('sort_order', 'asc')
         ->orderBy('created_at', 'desc')
         ->paginate(10);
@@ -56,7 +93,6 @@ Route::get('/celebrating-individuality', function (Request $request) {
         'story'      => $p->story,
     ])->values();
 
-    // Jika dipanggil saat scroll ke bawah (AJAX Fetch), kembalikan data JSON 10 berikutnya
     if ($request->ajax() || $request->wantsJson()) {
         return response()->json([
             'data'          => $items,
@@ -71,29 +107,34 @@ Route::get('/celebrating-individuality', function (Request $request) {
         'totalCount'      => $paginator->total(),
     ]);
 })->name('individuality');
+Route::get('/CelebratingIndividuality', fn () => redirect()->route('individuality'));
 
 Route::get('/programs', function () {
+    jacos_track_page('Programs', '/programs');
     $programs = Program::orderBy('sort_order')->get();
     return view('programs', compact('programs'));
 })->name('programs');
-Route::get('/Programs.html', fn () => redirect()->route('programs'));
+Route::get('/Programs', fn () => redirect()->route('programs'));
 
 Route::get('/news', function () {
+    jacos_track_page('News', '/news');
     $featuredNews = News::where('is_featured', true)->latest('published_at')->first()
                     ?? News::latest('published_at')->first();
     $articles = News::latest('published_at')->get();
     return view('news', compact('featuredNews', 'articles'));
 })->name('news');
-Route::get('/News.html', fn () => redirect()->route('news'));
+Route::get('/News', fn () => redirect()->route('news'));
 
 Route::get('/career', function () {
+    jacos_track_page('Career', '/career');
     $vacancies = Vacancy::where('is_active', true)->latest()->get();
     return view('career', compact('vacancies'));
 })->name('career');
-Route::get('/Career.html', fn () => redirect()->route('career'));
+Route::get('/Career', fn () => redirect()->route('career'));
 
 Route::get('/admission', function () {
+    jacos_track_page('Admission', '/admission');
     $admission = AdmissionSetting::first();
     return view('admission', compact('admission'));
 })->name('admission');
-Route::get('/Admission.html', fn () => redirect()->route('admission'));
+Route::get('/Admission', fn () => redirect()->route('admission'));

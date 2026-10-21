@@ -3,81 +3,66 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\VacancyResource\Pages;
-use App\Filament\Resources\VacancyResource\RelationManagers;
 use App\Models\Vacancy;
+use Carbon\Carbon;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class VacancyResource extends Resource
 {
-    protected static ?string $navigationIcon = 'heroicon-o-briefcase';
-
-    protected static ?string $navigationLabel = 'Manage Career';
-
-    protected static ?string $navigationGroup = 'Content Management';
-
-    protected static ?int $navigationSort = 4;
-
     protected static ?string $model = Vacancy::class;
+
+    protected static ?string $navigationIcon = 'heroicon-o-briefcase';
+    protected static ?string $navigationLabel = 'Manage Career';
+    protected static ?string $navigationGroup = 'Content Management';
+    protected static ?int $navigationSort = 4;
 
     public static function form(Form $form): Form
     {
         return $form
             ->schema([
                 Forms\Components\TextInput::make('title')
-                    ->required()
-                    ->placeholder('e.g., We’re Hiring Primary Teacher!'),
-                Forms\Components\Select::make('department')
-                    ->options([
-                        'primary' => 'Primary School',
-                        'preschool' => 'Preschool & Kindergarten',
-                        'islamic' => 'Islamic & Qur\'anic Studies',
-                        'admin' => 'Administration & Support',
-                    ])
-                    ->required()
-                    ->reactive()
-                    ->afterStateUpdated(fn ($state, callable $set) => $set('department_label', match ($state) {
-                        'primary' => 'Primary School Department',
-                        'preschool' => 'Preschool & Kindergarten Department',
-                        'islamic' => 'Islamic & Qur\'anic Studies Department',
-                        'admin' => 'Administration & Support Department',
-                        default => 'Academic Department',
-                    })),
-                Forms\Components\TextInput::make('department_label')
-                    ->required()
-                    ->default('Primary School Department'),
-                Forms\Components\TextInput::make('location')
-                    ->default('Duren Sawit, East Jakarta'),
-                Forms\Components\TextInput::make('recruitment_email')
-                    ->email()
-                    ->default('career@jacos.sch.id')
+                    ->label('Job Position Title')
+                    ->placeholder('Masukkan nama posisi lowongan...')
                     ->required(),
-                Forms\Components\Toggle::make('is_active')
-                    ->label('Status Lowongan Aktif (Open Vacancy)')
-                    ->default(true),
-                Forms\Components\Textarea::make('intro_description')
-                    ->required()
-                    ->default('Jakarta Cosmopolite Islamic School (JACOS) is looking for passionate and dedicated educators to join our growing team.')
-                    ->columnSpanFull(),
-                Forms\Components\Repeater::make('requirements')
-                    ->label('Qualifications & Requirements')
-                    ->simple(
-                        Forms\Components\TextInput::make('item')->required()
-                    )
-                    ->default([
-                        'Bachelor’s degree in Primary Education (PGSD).',
-                        'Minimum GPA of 3.25.',
-                        'At least 2 years of teaching experience.',
-                        'English proficiency certificate (minimum TOEFL 500 or TOEIC 750).',
-                        'Teaching portfolio.',
-                        'A short teaching demonstration video (approximately 5 minutes), conducted entirely in English, showcasing your teaching skills and instructional delivery.',
+
+                Forms\Components\TextInput::make('department')
+                    ->label('Department / Division')
+                    ->placeholder('Contoh: Primary School / Kindergarten / Operations')
+                    ->required(),
+
+                Forms\Components\Select::make('type')
+                    ->label('Employment Type')
+                    ->placeholder('Pilih tipe pekerjaan...')
+                    ->options([
+                        'Full-Time' => 'Full-Time',
+                        'Part-Time' => 'Part-Time',
+                        'Contract'  => 'Contract',
                     ])
+                    ->required(),
+
+                Forms\Components\TextInput::make('location')
+                    ->label('Campus Location')
+                    ->placeholder('Contoh: Duren Sawit, East Jakarta')
+                    ->required(),
+
+                Forms\Components\TextInput::make('apply_link')
+                    ->label('WhatsApp / Application Link')
+                    ->placeholder('Contoh: https://wa.me/6282140000477')
                     ->columnSpanFull(),
+
+                Forms\Components\Textarea::make('description')
+                    ->label('Role Description & Requirements')
+                    ->placeholder('Tuliskan deskripsi pekerjaan dan kualifikasi...')
+                    ->rows(4)
+                    ->required()
+                    ->columnSpanFull(),
+
+                Forms\Components\Toggle::make('is_active')
+                    ->label('Publish Vacancy on Website'),
             ]);
     }
 
@@ -85,35 +70,51 @@ class VacancyResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('title')->searchable(),
-                Tables\Columns\TextColumn::make('department_label')->badge()->color('warning'),
-                Tables\Columns\TextColumn::make('recruitment_email'),
-                Tables\Columns\ToggleColumn::make('is_active')->label('Open Vacancy'),
+                Tables\Columns\TextColumn::make('title')
+                    ->label('Position')
+                    ->searchable()
+                    ->weight('bold'),
+
+                Tables\Columns\TextColumn::make('department')
+                    ->badge()
+                    ->color('info'),
+
+                Tables\Columns\TextColumn::make('type')
+                    ->badge(),
+
+                Tables\Columns\ToggleColumn::make('is_active')
+                    ->label('Active'),
+
+                Tables\Columns\TextColumn::make('created_at')
+                    ->label('Created At')
+                    ->formatStateUsing(fn ($state) => $state ? Carbon::parse($state)->translatedFormat('l, d M Y • H:i') : '-')
+                    ->sortable(),
+
+                Tables\Columns\TextColumn::make('updated_at')
+                    ->label('Last Update')
+                    ->state(function (Vacancy $record): string {
+                        if (!$record->updated_at || ($record->created_at && $record->updated_at->equalTo($record->created_at))) {
+                            return 'No Updates Yet';
+                        }
+                        return $record->updated_at->translatedFormat('l, d M Y • H:i');
+                    })
+                    ->badge(fn (Vacancy $record): bool => !$record->updated_at || ($record->created_at && $record->updated_at->equalTo($record->created_at)))
+                    ->color(fn (string $state): string => $state === 'No Updates Yet' ? 'gray' : 'info')
+                    ->sortable(),
             ])
+            ->defaultSort('created_at', 'desc')
             ->actions([
                 Tables\Actions\EditAction::make(),
                 Tables\Actions\DeleteAction::make(),
             ]);
     }
 
-    public static function getRelations(): array
-    {
-        return [
-            //
-        ];
-    }
-
     public static function getPages(): array
     {
         return [
-            'index' => Pages\ListVacancies::route('/'),
+            'index'  => Pages\ListVacancies::route('/'),
             'create' => Pages\CreateVacancy::route('/create'),
-            'edit' => Pages\EditVacancy::route('/{record}/edit'),
+            'edit'   => Pages\EditVacancy::route('/{record}/edit'),
         ];
-    }
-
-    public static function getNavigationBadge(): ?string
-    {
-        return (string) static::getModel()::where('is_active', true)->count();
     }
 }

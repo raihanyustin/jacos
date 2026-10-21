@@ -22,6 +22,7 @@ class IndividualityProfile extends Model
             static::query()->increment('sort_order');
             $profile->sort_order = 1;
             $profile->is_active = true;
+            $profile->shape = 'square';
         });
 
         // Jika Admin mengaktifkan data lama (urutan > 10) dari tabel Filament, naikkan ke urutan 1

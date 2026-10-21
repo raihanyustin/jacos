@@ -4,10 +4,15 @@ namespace App\Filament\Resources;
 
 use App\Filament\Resources\ActivityLogResource\Pages;
 use App\Models\ActivityLog;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Carbon\Carbon;
+use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 
 class ActivityLogResource extends Resource
@@ -19,25 +24,21 @@ class ActivityLogResource extends Resource
     protected static ?string $navigationGroup = 'Administrator';
     protected static ?int $navigationSort = 2;
 
-    // 1. Sembunyikan dari Sidebar jika bukan Super Admin
     public static function shouldRegisterNavigation(): bool
     {
         return auth()->check() && auth()->user()->role === 'super_admin';
     }
 
-    // 2. Blokir akses URL langsung jika bukan Super Admin
     public static function canViewAny(): bool
     {
         return auth()->check() && auth()->user()->role === 'super_admin';
     }
 
-    // 3. Matikan fitur tambah manual (karena log otomatis)
     public static function canCreate(): bool
     {
         return false;
     }
 
-    // 4. Matikan fitur edit log
     public static function canEdit(Model $record): bool
     {
         return false;
@@ -53,8 +54,8 @@ class ActivityLogResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\TextColumn::make('created_at')
-                    ->label('Tanggal & Waktu')
-                    ->dateTime('d M Y • H:i:s')
+                    ->label('Hari, Tanggal & Waktu')
+                    ->formatStateUsing(fn ($state) => $state ? Carbon::parse($state)->translatedFormat('l, d M Y • H:i:s') : '-')
                     ->sortable()
                     ->weight('bold'),
 
@@ -81,6 +82,11 @@ class ActivityLogResource extends Resource
 
                 Tables\Columns\TextColumn::make('description')
                     ->label('Keterangan Aktivitas')
+                    ->formatStateUsing(function (string $state, ActivityLog $record): string {
+                        // Bersihkan nama admin di awal kalimat jika ada pada log lama
+                        $cleaned = preg_replace('/^' . preg_quote($record->admin_name, '/') . '\s+/i', '', $state);
+                        return ucfirst($cleaned);
+                    })
                     ->searchable()
                     ->wrap(),
             ])
@@ -93,12 +99,78 @@ class ActivityLogResource extends Resource
                         'Mengubah'    => 'Mengubah',
                         'Menghapus'   => 'Menghapus',
                     ]),
+
+                Tables\Filters\Filter::make('archive_period')
+                    ->form([
+                        Forms\Components\Select::make('month')
+                            ->label('Arsip Bulan')
+                            ->options([
+                                '1'  => 'Januari',
+                                '2'  => 'Februari',
+                                '3'  => 'Maret',
+                                '4'  => 'April',
+                                '5'  => 'Mei',
+                                '6'  => 'Juni',
+                                '7'  => 'Juli',
+                                '8'  => 'Agustus',
+                                '9'  => 'September',
+                                '10' => 'Oktober',
+                                '11' => 'November',
+                                '12' => 'Desember',
+                            ]),
+                        Forms\Components\Select::make('year')
+                            ->label('Arsip Tahun')
+                            ->options(function () {
+                                $currentYear = (int) date('Y');
+                                $years = [];
+                                for ($y = $currentYear - 2; $y <= $currentYear + 1; $y++) {
+                                    $years[(string) $y] = (string) $y;
+                                }
+                                return $years;
+                            }),
+                    ])
+                    ->query(function (Builder $query, array $data): Builder {
+                        return $query
+                            ->when($data['month'] ?? null, fn (Builder $q, $month) => $q->whereMonth('created_at', $month))
+                            ->when($data['year'] ?? null, fn (Builder $q, $year) => $q->whereYear('created_at', $year));
+                    }),
             ])
-            ->actions([
-                Tables\Actions\DeleteAction::make(),
-            ])
+            // Kolom aksi per baris dikosongkan (hapus tombol delete di tiap baris)
+            ->actions([])
+            // Saat checkbox dipilih: muncul tombol Print PDF & Delete (dengan konfirmasi ketik "Delete")
             ->bulkActions([
-                Tables\Actions\DeleteBulkAction::make(),
+                Tables\Actions\BulkAction::make('print_pdf')
+                    ->label('Print PDF')
+                    ->icon('heroicon-o-printer')
+                    ->color('info')
+                    ->action(function (Collection $records) {
+                        $pdf = Pdf::loadView('pdf.activity-logs', [
+                            'title'  => 'Laporan Riwayat Aktivitas Admin (Data Terpilih)',
+                            'period' => 'Data Terpilih (' . $records->count() . ' Baris)',
+                            'logs'   => $records,
+                        ])->setPaper('a4', 'landscape');
+
+                        return response()->streamDownload(
+                            fn () => print($pdf->output()),
+                            'JACOS-Activity-Logs-Selected-' . now()->format('Ymd-His') . '.pdf'
+                        );
+                    }),
+
+                Tables\Actions\DeleteBulkAction::make()
+                    ->label('Delete')
+                    ->requiresConfirmation()
+                    ->modalHeading('Konfirmasi Hapus Activity Logs')
+                    ->modalDescription('Untuk menghapus riwayat log yang dipilih, ketik kata "Delete" pada kolom di bawah ini.')
+                    ->form([
+                        Forms\Components\TextInput::make('confirm_text')
+                            ->label('Ketik "Delete" untuk konfirmasi')
+                            ->placeholder('Delete')
+                            ->required()
+                            ->rules(['in:Delete'])
+                            ->validationMessages([
+                                'in' => 'Penulisan harus persis "Delete".',
+                            ]),
+                    ]),
             ]);
     }
 
