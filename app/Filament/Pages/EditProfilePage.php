@@ -37,13 +37,17 @@ class EditProfilePage extends BaseEditProfile
     public function form(Form $form): Form
     {
         $avatarOptions = [];
+        // Daftar nama kustom sesuai urutan gambar
+        $namaKarakter = ['Jebee', 'Jeboo', 'Bearie', 'Glee', 'Foppy', 'Bearie']; 
+
         foreach (User::defaultAvatars() as $index => $path) {
-            $num = $index + 1;
             $imgUrl = asset($path);
+            $nama = $namaKarakter[$index] ?? "Avatar " . ($index + 1); // Fallback ke angka jika nama kurang
+
             $avatarOptions[$path] = new HtmlString(
                 "<div style='display:flex; align-items:center; gap:10px;'>
                     <img src='{$imgUrl}' style='width:44px; height:44px; border-radius:9999px; object-fit:cover; border:2px solid #0D72B5;' />
-                    <span style='font-weight:700; color:#2F3181;'>Default {$num}</span>
+                    <span style='font-weight:700; color:#2F3181;'>{$nama}</span>
                 </div>"
             );
         }

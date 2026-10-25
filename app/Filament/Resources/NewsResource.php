@@ -46,11 +46,15 @@ class NewsResource extends Resource
                     ->placeholder('Contoh: Admin JACOS / Kompas Edukasi')
                     ->required(),
 
+                
                 Forms\Components\DateTimePicker::make('published_at')
                     ->label('Published At (Tanggal & Waktu)')
                     ->seconds(false)
                     ->default(now())
+                    ->disabled()
+                    ->dehydrated()
                     ->required(),
+
 
                 Forms\Components\Toggle::make('is_featured')
                     ->label('Set as Featured Headline (Hanya 1 Berita Utama)')

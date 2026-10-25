@@ -39,9 +39,9 @@ class IndividualityProfileResource extends Resource
                     ->required(),
 
                 Forms\Components\TextInput::make('tag')
-                    ->label('Top-Left Vertical Ribbon Tag')
+                    ->label('Vertical Ribbon Tag')
                     ->required()
-                    ->placeholder('e.g., 14/08/2026 or Best Educator 2026'),
+                    ->placeholder('Best Educator 2026'),
 
                 Forms\Components\TextInput::make('grade')
                     ->label('Grade / Role & Achievement Title')
@@ -82,7 +82,7 @@ class IndividualityProfileResource extends Resource
                     ->sortable(),
 
                 Tables\Columns\ImageColumn::make('image')
-                    ->label('Photo 1:1')
+                    ->label('Photo')
                     ->square(),
 
                 Tables\Columns\TextColumn::make('name')
