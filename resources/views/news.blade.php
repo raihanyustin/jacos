@@ -206,13 +206,56 @@
 
             <!-- 1.2 Center: Main Navigation Menu (Centered) -->
             <nav class="hidden lg:flex flex-1 items-center justify-center px-8 space-x-8 xl:space-x-10" aria-label="Primary Navigation">
-                <a href="/" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+                <a href="/" class="nav-item nav-link-underlined active-nav text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
                     Home
                 </a>
-                <a href="/programs" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
-                    Programs
-                </a>
-                <a href="/news" class="nav-item nav-link-underlined active-nav text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+
+                <!-- Programs Menu with Hover Dropdown -->
+                <div class="relative group">
+                    <a href="#" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors inline-flex items-center gap-1.5">
+                        <span>Programs</span>
+                        <i class="ph-bold ph-caret-down text-xs transition-transform duration-300 group-hover:rotate-180"></i>
+                    </a>
+
+                    <!-- Dropdown Panel (Muncul saat Hover) -->
+                    <div class="absolute left-1/2 -translate-x-1/2 top-full pt-4 w-72 opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-300 z-50">
+                        <div class="bg-white rounded-2xl shadow-editorial border border-slate-100 border-t-4 border-t-jacos-gold p-2.5 space-y-1">
+                            
+                            <!-- Option 1: Preschool & Kindergarten -->
+                            <a href="/preschool-kindergarten" class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 transition-colors group/item">
+                                <div class="w-9 h-9 rounded-xl bg-jacos-blue/10 text-jacos-blue group-hover/item:bg-jacos-blue group-hover/item:text-white flex items-center justify-center shrink-0 transition-colors mt-0.5">
+                                    <i class="ph-fill ph-backpack text-lg"></i>
+                                </div>
+                                <div>
+                                    <span class="block font-heading font-extrabold text-xs text-jacos-indigo group-hover/item:text-jacos-blue transition-colors">
+                                        1. Preschool &amp; Kindergarten
+                                    </span>
+                                    <span class="block font-body text-[11px] text-slate-500 mt-0.5">
+                                        Ages 2.5 – 6 Years (P1–P2 &amp; K1–K2)
+                                    </span>
+                                </div>
+                            </a>
+
+                            <!-- Option 2: Primary School -->
+                            <a href="/primary-school" class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 transition-colors group/item">
+                                <div class="w-9 h-9 rounded-xl bg-jacos-indigo/10 text-jacos-indigo group-hover/item:bg-jacos-indigo group-hover/item:text-jacos-gold flex items-center justify-center shrink-0 transition-colors mt-0.5">
+                                    <i class="ph-fill ph-graduation-cap text-lg"></i>
+                                </div>
+                                <div>
+                                    <span class="block font-heading font-extrabold text-xs text-jacos-indigo group-hover/item:text-jacos-blue transition-colors">
+                                        2. Primary School
+                                    </span>
+                                    <span class="block font-body text-[11px] text-slate-500 mt-0.5">
+                                        Ages 6 – 12 Years (Grades 1 – 6)
+                                    </span>
+                                </div>
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+
+                <a href="/news" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
                     News
                 </a>
                 <a href="/career" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
@@ -239,9 +282,24 @@
         <!-- 1.4 Responsive Mobile Dropdown Menu -->
         <div id="mobile-menu-drawer" class="hidden lg:hidden bg-white border-t border-slate-100 shadow-2xl px-6 py-6 mt-3">
             <div class="flex flex-col space-y-4 font-heading font-bold text-sm text-jacos-indigo">
-                <a href="/" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Home</a>
-                <a href="/programs" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Programs</a>
-                <a href="/news" class="mobile-nav-link py-2 border-b border-slate-100 text-jacos-blue">News</a>
+                <a href="/" class="mobile-nav-link py-2 border-b border-slate-100 text-jacos-blue">Home</a>
+                
+                <!-- Mobile Programs Accordion / Sub-links -->
+                <div class="border-b border-slate-100 pb-3">
+                    <a href="/programs" class="mobile-nav-link py-2 flex items-center justify-between hover:text-jacos-blue">
+                        <span>Programs</span>
+                    </a>
+                    <div class="pl-4 mt-1 space-y-2 border-l-2 border-jacos-gold">
+                        <a href="/programs#preschool-kindergarten" class="mobile-nav-link block py-1 text-xs font-semibold text-slate-600 hover:text-jacos-blue">
+                            1. Preschool &amp; Kindergarten
+                        </a>
+                        <a href="/programs#primary-school" class="mobile-nav-link block py-1 text-xs font-semibold text-slate-600 hover:text-jacos-blue">
+                            2. Primary School
+                        </a>
+                    </div>
+                </div>
+
+                <a href="/news" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">News</a>
                 <a href="/career" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Career</a>
                 <a href="/admission" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Admission</a>
                 <a href="https://wa.me/6282140000477" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Contact Us</a>
@@ -374,65 +432,16 @@
 
                 </article>
             @else
-                <!-- Fallback Default Featured Story Card (When DB is empty) -->
-                <article id="news-article-1" data-category="summit" class="reveal-on-scroll rounded-[2rem] bg-gradient-to-br from-jacos-indigo via-jacos-indigo to-jacos-blue text-white shadow-editorial border-2 border-jacos-gold overflow-hidden grid grid-cols-1 lg:grid-cols-12 group">
-                    
-                    <div class="lg:col-span-7 relative min-h-[320px] sm:min-h-[420px] overflow-hidden bg-slate-900">
-                        <img data-article-image src="https://jacos.sch.id/wp-content/uploads/2026/02/DSC9686-1536x864.jpg" 
-                             alt="Jakarta Education Summit 2026 Perkuat Komitmen Indonesia sebagai Pusat Ilmu Pengetahuan, Pendidikan Karakter dan Sains Global" 
-                             class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                             onerror="this.src='https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&q=85'">
-                        <div class="absolute inset-0 bg-gradient-to-t from-jacos-indigo/90 via-transparent to-black/30 lg:bg-gradient-to-r lg:from-transparent lg:to-jacos-indigo/90"></div>
-
-                        <div class="absolute top-5 left-5 flex flex-wrap items-center gap-2">
-                            <span data-article-badge class="px-3.5 py-1.5 rounded-full bg-jacos-gold text-jacos-indigo font-heading font-extrabold text-xs uppercase tracking-wider shadow">
-                                Featured Headline &bull; Education Summit
-                            </span>
-                        </div>
+                <!-- Tampilan Empty State Ketika Tidak Ada Berita Utama (Featured News) -->
+                <div class="reveal-on-scroll rounded-[2.25rem] bg-white border-2 border-dashed border-slate-200 p-12 sm:p-16 text-center shadow-sm max-w-4xl mx-auto">
+                    <div class="w-20 h-20 mx-auto rounded-full bg-slate-50 border border-slate-100 text-slate-400 flex items-center justify-center mb-5">
+                        <i class="ph-duotone ph-newspaper-clipping text-4xl"></i>
                     </div>
-
-                    <div class="lg:col-span-5 p-8 sm:p-10 lg:p-12 flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center gap-2.5 text-jacos-gold font-heading font-bold text-xs uppercase tracking-widest mb-3">
-                                <i class="ph-fill ph-calendar-blank text-base"></i>
-                                <time data-article-date datetime="2026-02-21">February 21, 2026</time>
-                                <span>&bull;</span>
-                                <span>UI Salemba Campus</span>
-                            </div>
-
-                            <h2 data-article-title class="font-heading font-extrabold text-2xl sm:text-3xl text-white leading-snug group-hover:text-jacos-gold transition-colors">
-                                Jakarta Education Summit 2026 Perkuat Komitmen Indonesia sebagai Pusat Ilmu Pengetahuan, Pendidikan Karakter dan Sains Global
-                            </h2>
-
-                            <p data-article-excerpt class="font-body text-white/85 text-sm sm:text-base leading-relaxed mt-4">
-                                Komitmen untuk memperkuat posisi Indonesia sebagai pusat ilmu pengetahuan, pendidikan karakter dan sains global ditegaskan dalam Jakarta Education Summit 2026 yang diselenggarakan di Kampus Universitas Indonesia (UI) Salemba hasil kolaborasi strategis IWK SPPB UI dan JACOS.
-                            </p>
-
-                            <div data-article-body class="hidden">
-                                <p><strong>Jacos.id –</strong> Komitmen untuk memperkuat posisi Indonesia sebagai pusat ilmu pengetahuan, pendidikan karakter dan sains global ditegaskan dalam Jakarta Education Summit 2026 yang diselenggarakan pada 15 Februari 2026 di Kampus Universitas Indonesia (UI) Salemba.</p>
-                                <p>Forum ini merupakan kolaborasi strategis antara Ikatan Wanita Keluarga Sekolah Pascasarjana Pembangunan Berkelanjutan Universitas Indonesia (IWK SPPB UI), Sekolah Pascasarjana Pembangunan Berkelanjutan Universitas Indonesia, dan Jakarta Cosmopolite Islamic School (JACOS). Kolaborasi lintas institusi ini menjadi simbol sinergi antara perguruan tinggi dan lembaga pendidikan dasar dalam merumuskan arah pendidikan nasional yang berkelanjutan.</p>
-                                <p>Sebagai platform dialog akademik, konferensi ini menekankan urgensi integrasi antara pendidikan karakter dan kemajuan sains dalam menghadapi dinamika global serta percepatan transformasi digital. Para akademisi, pendidik, dan mahasiswa berdiskusi mengenai model pendidikan yang tidak hanya responsif terhadap perkembangan teknologi, tetapi juga berakar kuat pada nilai-nilai moral dan etika.</p>
-                                <h4 class="font-heading font-bold text-jacos-indigo text-lg mt-4">Visi Pendiri: Membangun Generasi Berkarakter dan Berwawasan Global</h4>
-                                <p>Pendiri Jakarta Cosmopolite Islamic School, Assoc. Prof. Dr. KH. Didi Supandi, M.Ag dan Hj. Ida Farida, SE., MM, turut hadir menyampaikan visi institusi yang mereka dirikan. Menurut mereka, JACOS lahir sebagai ikhtiar menghadirkan pendidikan yang memadukan keunggulan akademik dengan pembentukan karakter yang kokoh serta perspektif global.</p>
-                                <blockquote class="p-4 rounded-2xl bg-jacos-blue/10 border-l-4 border-jacos-blue italic text-jacos-indigo">
-                                    “Kami mendirikan sekolah ini sebagai ikhtiar untuk melahirkan generasi berkarakter mulia dan berwawasan global. Di tengah arus perubahan dunia yang begitu cepat, anak-anak perlu memiliki fondasi akhlak yang kuat agar mampu menjadi pemimpin yang membawa manfaat luas bagi masyarakat,” ujar KH. Didi.
-                                </blockquote>
-                                <p>Senada dengan hal tersebut, Prof. Dr. Bethania Kartika, BA (Hons), MA menyoroti tantangan era digital yang menuntut ketahanan moral generasi muda. Ia menegaskan bahwa pendidikan karakter berbasis Al-Qur’an menjadi fondasi penting dalam membangun ketangguhan intelektual sekaligus spiritual.</p>
-                                <h4 class="font-heading font-bold text-jacos-indigo text-lg mt-4">Pendidikan Holistik sebagai Arah Baru</h4>
-                                <p>Salah satu momentum penting dalam forum ini adalah pengenalan resmi Jakarta Cosmopolite Islamic School sebagai institusi pendidikan baru yang berkomitmen mengembangkan model pendidikan holistik, mengintegrasikan karakter, sains, dan wawasan global dalam satu kerangka pembelajaran yang komprehensif.</p>
-                                <p>Jakarta Education Summit 2026 diharapkan menjadi agenda tahunan yang konsisten mempererat kemitraan lintas institusi serta mendorong Indonesia menjadi rujukan global dalam pendidikan berbasis karakter dan sains.</p>
-                            </div>
-                        </div>
-
-                        <div class="mt-8 pt-6 border-t border-white/15 flex flex-wrap items-center justify-between gap-4">
-                            <button type="button" onclick="openArticleReader('news-article-1')" class="px-6 py-3.5 rounded-xl bg-jacos-gold hover:bg-jacos-goldLight1 text-jacos-indigo font-heading font-extrabold text-xs uppercase tracking-wider transition-all flex items-center gap-2 shadow-lg">
-                                <span>Read More &raquo;</span>
-                                <i class="ph-bold ph-book-open-text text-base"></i>
-                            </button>
-                        </div>
-                    </div>
-
-                </article>
+                    <h3 class="font-heading font-extrabold text-2xl text-slate-700">Belum Ada Berita Utama</h3>
+                    <p class="font-body text-slate-500 text-sm sm:text-base mt-2 max-w-lg mx-auto">
+                        Saat ini belum ada berita utama (Featured Headline) yang dipublikasikan oleh Administrator.
+                    </p>
+                </div>
             @endif
 
         </div>
@@ -440,7 +449,7 @@
 
 
     <!-- ==========================================================================
-         SECTION 4: UPDATED JACOS ARTICLES (CONNECTED TO FILAMENT CMS + FALLBACK)
+         SECTION 4: UPDATED JACOS ARTICLES (CONNECTED TO FILAMENT CMS + EMPTY STATE)
          ========================================================================== -->
     <section id="updated-jacos-articles" class="py-20 lg:py-28 nhs-watermark-bg border-t border-slate-200/80 relative overflow-hidden">
         <div class="max-w-[1360px] mx-auto px-6 sm:px-10 lg:px-16 relative z-10">
@@ -467,7 +476,7 @@
 
                     <div class="flex flex-wrap gap-2">
                         <button type="button" onclick="setNewsCategory('all', this)" class="news-filter-btn active px-4 py-2.5 rounded-xl bg-white border border-slate-200 font-heading font-bold text-xs uppercase tracking-wider text-slate-700 transition-all">
-                            All News ({{ isset($articles) && $articles->count() > 0 ? $articles->count() : 5 }})
+                            All News ({{ isset($articles) ? $articles->count() : 0 }})
                         </button>
                         <button type="button" onclick="setNewsCategory('summit', this)" class="news-filter-btn px-4 py-2.5 rounded-xl bg-white border border-slate-200 font-heading font-bold text-xs uppercase tracking-wider text-slate-700 hover:border-jacos-blue transition-all">
                             Education Summit
@@ -550,251 +559,16 @@
                         </article>
                     @endforeach
                 @else
-                    <!-- ==============================================================
-                         FALLBACK DEFAULT 5 ARTICLES (WHEN DB IS EMPTY)
-                         ============================================================== -->
-                    <!-- ARTICLE CARD 01 -->
-                    <article id="grid-article-1" data-category="summit" class="news-card-item reveal-on-scroll reveal-delay-100 bg-white rounded-[2rem] shadow-editorial border border-slate-100 hover:border-jacos-blue/50 overflow-hidden flex flex-col justify-between group transition-all duration-500 hover:-translate-y-2">
-                        <div>
-                            <div class="relative h-60 overflow-hidden bg-slate-900">
-                                <img data-article-image src="https://jacos.sch.id/wp-content/uploads/2026/02/DSC9686-1024x576.jpg" 
-                                     alt="Jakarta Education Summit 2026 Perkuat Komitmen Indonesia sebagai Pusat Ilmu Pengetahuan, Pendidikan Karakter dan Sains Global" 
-                                     class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-110"
-                                     onerror="this.src='https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80'">
-                                <div class="absolute inset-0 bg-gradient-to-t from-jacos-indigo/85 via-transparent to-black/20"></div>
-                                <div class="absolute top-4 left-4">
-                                    <span data-article-badge class="px-3.5 py-1 rounded-full bg-jacos-gold text-jacos-indigo font-heading font-extrabold text-[11px] uppercase tracking-wider shadow">
-                                        Education Summit
-                                    </span>
-                                </div>
-                                <div class="absolute bottom-3.5 left-5 flex items-center gap-2 text-white text-xs font-heading font-semibold">
-                                    <i class="ph-fill ph-calendar-blank text-jacos-gold"></i>
-                                    <time data-article-date datetime="2026-02-21">February 21, 2026</time>
-                                </div>
-                            </div>
-
-                            <div class="p-7 sm:p-8">
-                                <h3 data-article-title class="font-heading font-extrabold text-xl text-jacos-indigo leading-snug group-hover:text-jacos-blue transition-colors line-clamp-3">
-                                    Jakarta Education Summit 2026 Perkuat Komitmen Indonesia sebagai Pusat Ilmu Pengetahuan, Pendidikan Karakter dan Sains Global
-                                </h3>
-                                <p data-article-excerpt class="font-body text-slate-600 text-sm leading-relaxed mt-3.5 line-clamp-3">
-                                    Komitmen untuk memperkuat posisi Indonesia sebagai pusat ilmu pengetahuan, pendidikan karakter dan sains global ditegaskan dalam Jakarta Education Summit 2026 di Kampus UI Salemba.
-                                </p>
-                                <div data-article-body class="hidden">
-                                    <p><strong>Jacos.id –</strong> Komitmen untuk memperkuat posisi Indonesia sebagai pusat ilmu pengetahuan, pendidikan karakter dan sains global ditegaskan dalam Jakarta Education Summit 2026 yang diselenggarakan pada 15 Februari 2026 di Kampus Universitas Indonesia (UI) Salemba.</p>
-                                    <p>Forum ini merupakan kolaborasi strategis antara Ikatan Wanita Keluarga Sekolah Pascasarjana Pembangunan Berkelanjutan Universitas Indonesia (IWK SPPB UI), Sekolah Pascasarjana Pembangunan Berkelanjutan Universitas Indonesia, dan Jakarta Cosmopolite Islamic School (JACOS). Kolaborasi lintas institusi ini menjadi simbol sinergi antara perguruan tinggi dan lembaga pendidikan dasar dalam merumuskan arah pendidikan nasional yang berkelanjutan.</p>
-                                    <p>Pendiri Jakarta Cosmopolite Islamic School, Assoc. Prof. Dr. KH. Didi Supandi, M.Ag dan Hj. Ida Farida, SE., MM, turut hadir menyampaikan visi institusi yang mereka dirikan. Menurut mereka, JACOS lahir sebagai ikhtiar menghadirkan pendidikan yang memadukan keunggulan akademik dengan pembentukan karakter yang kokoh serta perspektif global.</p>
-                                    <blockquote class="p-4 rounded-2xl bg-jacos-blue/10 border-l-4 border-jacos-blue italic text-jacos-indigo">
-                                        “Kami mendirikan sekolah ini sebagai ikhtiar untuk melahirkan generasi berkarakter mulia dan berwawasan global. Di tengah arus perubahan dunia yang begitu cepat, anak-anak perlu memiliki fondasi akhlak yang kuat agar mampu menjadi pemimpin yang membawa manfaat luas bagi masyarakat,” ujar KH. Didi.
-                                    </blockquote>
-                                    <p>Senada dengan hal tersebut, Prof. Dr. Bethania Kartika, BA (Hons), MA menyoroti tantangan era digital yang menuntut ketahanan moral generasi muda. Ia menegaskan bahwa pendidikan karakter berbasis Al-Qur’an menjadi fondasi penting dalam membangun ketangguhan intelektual sekaligus spiritual.</p>
-                                </div>
-                            </div>
+                    <!-- Tampilan Empty State Ketika Tidak Ada Berita Secara Keseluruhan (Database Kosong) -->
+                    <div class="col-span-1 md:col-span-2 lg:col-span-3 rounded-[2.25rem] bg-white border-2 border-dashed border-slate-200 p-12 sm:p-16 text-center shadow-sm w-full">
+                        <div class="w-20 h-20 mx-auto rounded-full bg-jacos-blue/10 text-jacos-blue flex items-center justify-center mb-5">
+                            <i class="ph-duotone ph-newspaper-clipping text-4xl"></i>
                         </div>
-
-                        <div class="px-7 pb-7 sm:px-8 sm:pb-8 pt-2 flex items-center justify-between border-t border-slate-100 mt-2">
-                            <button type="button" onclick="openArticleReader('grid-article-1')" class="font-heading font-extrabold text-xs uppercase tracking-wider text-jacos-blue hover:text-jacos-indigo flex items-center gap-1.5 py-2 transition-colors">
-                                <span>Read More &raquo;</span>
-                            </button>
-                            <a data-article-url href="https://jacos.sch.id/jakarta-education-summit-2026-perkuat-komitmen-indonesia-sebagai-pusat-ilmu-pengetahuan-pendidikan-karakter-dan-sains-global/" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-jacos-gold text-jacos-indigo flex items-center justify-center transition-colors" title="Open Official Article Link">
-                                <i class="ph-bold ph-arrow-up-right"></i>
-                            </a>
-                        </div>
-                    </article>
-
-                    <!-- ARTICLE CARD 02 -->
-                    <article id="grid-article-2" data-category="summit" class="news-card-item reveal-on-scroll reveal-delay-200 bg-white rounded-[2rem] shadow-editorial border border-slate-100 hover:border-jacos-blue/50 overflow-hidden flex flex-col justify-between group transition-all duration-500 hover:-translate-y-2">
-                        <div>
-                            <div class="relative h-60 overflow-hidden bg-slate-900">
-                                <img data-article-image src="https://jacos.sch.id/wp-content/uploads/2026/02/Screenshot_2026-02-15_10-30-41-1024x576.jpg" 
-                                     alt="JACOS Resmi Diperkenalkan di UI, Siap Cetak Generasi Berkarakter Global" 
-                                     class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-110"
-                                     onerror="this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80'">
-                                <div class="absolute inset-0 bg-gradient-to-t from-jacos-indigo/85 via-transparent to-black/20"></div>
-                                <div class="absolute top-4 left-4">
-                                    <span data-article-badge class="px-3.5 py-1 rounded-full bg-jacos-blue text-white font-heading font-extrabold text-[11px] uppercase tracking-wider shadow">
-                                        Grand Introduction
-                                    </span>
-                                </div>
-                                <div class="absolute bottom-3.5 left-5 flex items-center gap-2 text-white text-xs font-heading font-semibold">
-                                    <i class="ph-fill ph-calendar-blank text-jacos-gold"></i>
-                                    <time data-article-date datetime="2026-02-21">February 21, 2026</time>
-                                </div>
-                            </div>
-
-                            <div class="p-7 sm:p-8">
-                                <h3 data-article-title class="font-heading font-extrabold text-xl text-jacos-indigo leading-snug group-hover:text-jacos-blue transition-colors line-clamp-3">
-                                    JACOS Resmi Diperkenalkan di UI, Siap Cetak Generasi Berkarakter Global
-                                </h3>
-                                <p data-article-excerpt class="font-body text-slate-600 text-sm leading-relaxed mt-3.5 line-clamp-3">
-                                    Mengusung tagline “Nurturing Faith, Building Character, Inspiring Joyful Learning”, JACOS resmi diperkenalkan di Kampus UI Salemba untuk mengembangkan model pendidikan holistik.
-                                </p>
-                                <div data-article-body class="hidden">
-                                    <p><strong>Jacos.id –</strong> Komitmen memperkuat posisi Indonesia sebagai pusat ilmu pengetahuan, pendidikan karakter, dan sains global ditegaskan dalam Jakarta Education Summit 2026 yang digelar pada 15 Februari 2026 di Kampus Universitas Indonesia (UI) Salemba.</p>
-                                    <p>Forum ini merupakan kolaborasi antara Ikatan Wanita Keluarga Sekolah Pascasarjana Pembangunan Berkelanjutan UI (IWK SPPB UI) dan Jakarta Cosmopolite Islamic School (JACOS). Sinergi tersebut menjadi simbol kemitraan antara perguruan tinggi dan lembaga pendidikan dasar dalam merumuskan arah pendidikan nasional yang berkelanjutan.</p>
-                                    <p>JACOS mengusung tagline <strong>“Nurturing Faith, Building Character, Inspiring Joyful Learning”</strong>, yang mencerminkan integrasi nilai akhlak, sains, dan pengalaman belajar yang menyenangkan dalam setiap proses pembelajaran.</p>
-                                    <p>Academic Director JACOS, Prof. Madya Dr. Betania Kartika, B.A. (Hons), M.A., menyoroti tantangan era digital yang menuntut ketahanan moral generasi muda. Ia menekankan pentingnya pendidikan karakter berbasis Al-Qur’an sebagai fondasi ketangguhan intelektual dan spiritual.</p>
-                                    <blockquote class="p-4 rounded-2xl bg-jacos-blue/10 border-l-4 border-jacos-blue italic text-jacos-indigo">
-                                        “Perkembangan teknologi bergerak sangat cepat. Dengan Iqra, pendidikan karakter berbasis Al-Qur’an menjadi landasan utama agar anak-anak tumbuh dengan nilai yang kuat, mampu beradaptasi, dan tetap memiliki arah moral yang jelas. Dengan fondasi Al-Qur’an, seluruh proses dan tujuan pendidikan diarahkan untuk Allah Yang Maha Menciptakan,” jelasnya.
-                                    </blockquote>
-                                    <p>Dalam forum tersebut, JACOS diperkenalkan sebagai institusi pendidikan baru yang berkomitmen mengembangkan model pendidikan holistik—mengintegrasikan karakter, sains, dan wawasan global dalam satu kerangka pembelajaran yang komprehensif.</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="px-7 pb-7 sm:px-8 sm:pb-8 pt-2 flex items-center justify-between border-t border-slate-100 mt-2">
-                            <button type="button" onclick="openArticleReader('grid-article-2')" class="font-heading font-extrabold text-xs uppercase tracking-wider text-jacos-blue hover:text-jacos-indigo flex items-center gap-1.5 py-2 transition-colors">
-                                <span>Read More &raquo;</span>
-                            </button>
-                            <a data-article-url href="https://jacos.sch.id/jacos-resmi-diperkenalkan-di-ui-siap-cetak-generasi-berkarakter-global/" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-jacos-gold text-jacos-indigo flex items-center justify-center transition-colors" title="Open Official Article Link">
-                                <i class="ph-bold ph-arrow-up-right"></i>
-                            </a>
-                        </div>
-                    </article>
-
-                    <!-- ARTICLE CARD 03 -->
-                    <article id="grid-article-3" data-category="leadership" class="news-card-item reveal-on-scroll reveal-delay-300 bg-white rounded-[2rem] shadow-editorial border border-slate-100 hover:border-jacos-blue/50 overflow-hidden flex flex-col justify-between group transition-all duration-500 hover:-translate-y-2">
-                        <div>
-                            <div class="relative h-60 overflow-hidden bg-slate-900">
-                                <img data-article-image src="https://jacos.sch.id/wp-content/uploads/2026/02/IMG_8621.JPG-1024x576.jpeg" 
-                                     alt="Dari Panggung Global ke Rumah Bangsa: KH Didi Supandi Tegaskan Kepemimpinan Berakar pada Nilai Indonesia" 
-                                     class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-110"
-                                     onerror="this.src='https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=900&q=80'">
-                                <div class="absolute inset-0 bg-gradient-to-t from-jacos-indigo/85 via-transparent to-black/20"></div>
-                                <div class="absolute top-4 left-4">
-                                    <span data-article-badge class="px-3.5 py-1 rounded-full bg-jacos-indigo text-jacos-gold border border-jacos-gold/40 font-heading font-extrabold text-[11px] uppercase tracking-wider shadow">
-                                        Leadership &amp; Values
-                                    </span>
-                                </div>
-                                <div class="absolute bottom-3.5 left-5 flex items-center gap-2 text-white text-xs font-heading font-semibold">
-                                    <i class="ph-fill ph-calendar-blank text-jacos-gold"></i>
-                                    <time data-article-date datetime="2026-02-17">February 17, 2026</time>
-                                </div>
-                            </div>
-
-                            <div class="p-7 sm:p-8">
-                                <h3 data-article-title class="font-heading font-extrabold text-xl text-jacos-indigo leading-snug group-hover:text-jacos-blue transition-colors line-clamp-3">
-                                    Dari Panggung Global ke Rumah Bangsa: KH Didi Supandi Tegaskan Kepemimpinan Berakar pada Nilai Indonesia
-                                </h3>
-                                <p data-article-excerpt class="font-body text-slate-600 text-sm leading-relaxed mt-3.5 line-clamp-3">
-                                    Founder JACOS, Assoc. Prof. Dr. K.H. Didi Supandi, Lc., M.A., menegaskan bahwa pengalaman global harus memperkuat identitas kebangsaan, empati, dan nilai spiritual Indonesia.
-                                </p>
-                                <div data-article-body class="hidden">
-                                    <p><strong>JAKARTA –</strong> Founder Jakarta Cosmopolite Islamic School (JACOS), Assoc. Prof. Dr. K.H. Didi Supandi, Lc., M.A., menjadi salah satu narasumber dalam ajang Jakarta Leadership &amp; Innovation Summit 2026 yang diselenggarakan oleh IWK SPPB Universitas Indonesia pada Sabtu, 14 Februari 2026, bertempat di IASTH Building, Lantai 5, Kampus UI Salemba, Jakarta.</p>
-                                    <p>Dalam paparannya, KH Didi Supandi menekankan bahwa pengalaman global harus memperkuat, bukan mengikis, identitas kebangsaan. Sebagai figur yang telah berinteraksi dengan berbagai ekosistem pendidikan dan kepemimpinan di Eropa, Amerika, Asia, hingga Afrika, ia menegaskan bahwa Indonesia memiliki kekuatan khas yang tidak dimiliki bangsa lain.</p>
-                                    <blockquote class="p-4 rounded-2xl bg-jacos-blue/10 border-l-4 border-jacos-blue italic text-jacos-indigo">
-                                        “Saya telah melihat banyak model kepemimpinan di berbagai benua. Kita belajar tentang sistem, inovasi, dan tata kelola. Namun Indonesia tetap rumah terbaik—karena keramahan, empati, dan nilai spiritual masyarakatnya,” tegasnya.
-                                    </blockquote>
-                                    <h4 class="font-heading font-bold text-jacos-indigo text-lg mt-4">Inovasi Tanpa Nilai Adalah Rapuh</h4>
-                                    <p>“Leadership without values is dangerous. Innovation without ethics is fragile. Kita harus melahirkan pemimpin yang bukan hanya cerdas, tetapi juga berintegritas,” ujarnya.</p>
-                                    <p>Partisipasi JACOS dalam forum ini menjadi penegasan bahwa sekolah bukan hanya ruang akademik, melainkan pusat strategis pembentukan pemimpin masa depan.</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="px-7 pb-7 sm:px-8 sm:pb-8 pt-2 flex items-center justify-between border-t border-slate-100 mt-2">
-                            <button type="button" onclick="openArticleReader('grid-article-3')" class="font-heading font-extrabold text-xs uppercase tracking-wider text-jacos-blue hover:text-jacos-indigo flex items-center gap-1.5 py-2 transition-colors">
-                                <span>Read More &raquo;</span>
-                            </button>
-                            <a data-article-url href="https://jacos.sch.id/dari-panggung-global-ke-rumah-bangsa-kh-didi-supandi-tegaskan-kepemimpinan-berakar-pada-nilai-indonesia/" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-jacos-gold text-jacos-indigo flex items-center justify-center transition-colors" title="Open Official Article Link">
-                                <i class="ph-bold ph-arrow-up-right"></i>
-                            </a>
-                        </div>
-                    </article>
-
-                    <!-- ARTICLE CARD 04 -->
-                    <article id="grid-article-4" data-category="summit" class="news-card-item reveal-on-scroll reveal-delay-100 bg-white rounded-[2rem] shadow-editorial border border-slate-100 hover:border-jacos-blue/50 overflow-hidden flex flex-col justify-between group transition-all duration-500 hover:-translate-y-2">
-                        <div>
-                            <div class="relative h-60 overflow-hidden bg-slate-900">
-                                <img data-article-image src="https://jacos.sch.id/wp-content/uploads/2026/02/8-1024x576.png" 
-                                     alt="Jakarta Education Summit 2026" 
-                                     class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-110"
-                                     onerror="this.src='https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=900&q=80'">
-                                <div class="absolute inset-0 bg-gradient-to-t from-jacos-indigo/85 via-transparent to-black/20"></div>
-                                <div class="absolute top-4 left-4">
-                                    <span data-article-badge class="px-3.5 py-1 rounded-full bg-jacos-gold text-jacos-indigo font-heading font-extrabold text-[11px] uppercase tracking-wider shadow">
-                                        Academic Conference
-                                    </span>
-                                </div>
-                                <div class="absolute bottom-3.5 left-5 flex items-center gap-2 text-white text-xs font-heading font-semibold">
-                                    <i class="ph-fill ph-calendar-blank text-jacos-gold"></i>
-                                    <time data-article-date datetime="2026-02-17">February 17, 2026</time>
-                                </div>
-                            </div>
-
-                            <div class="p-7 sm:p-8">
-                                <h3 data-article-title class="font-heading font-extrabold text-xl text-jacos-indigo leading-snug group-hover:text-jacos-blue transition-colors line-clamp-3">
-                                    Jakarta Education Summit 2026
-                                </h3>
-                                <p data-article-excerpt class="font-body text-slate-600 text-sm leading-relaxed mt-3.5 line-clamp-3">
-                                    Kolaborasi strategis antara IWK SPPB Universitas Indonesia dan Jakarta Cosmopolite Islamic School (JACOS) dalam merumuskan arah pendidikan nasional yang berkelanjutan.
-                                </p>
-                                <div data-article-body class="hidden">
-                                    <p><strong>JAKARTA –</strong> Komitmen untuk memperkuat posisi Indonesia sebagai pusat ilmu pengetahuan, pendidikan karakter dan sains global ditegaskan dalam Jakarta Education Summit 2026 yang diselenggarakan pada 15 Februari 2026 di Kampus Universitas Indonesia (UI) Salemba.</p>
-                                    <p>Forum ini merupakan kolaborasi strategis antara Ikatan Wanita Keluarga Sekolah Pascasarjana Pembangunan Berkelanjutan Universitas Indonesia (IWK SPPB UI) dan Jakarta Cosmopolite Islamic School (JACOS). Kolaborasi lintas institusi ini menjadi simbol sinergi antara perguruan tinggi dan lembaga pendidikan dasar dalam merumuskan arah pendidikan nasional yang berkelanjutan.</p>
-                                    <p>Sebagai platform dialog akademik, konferensi ini menekankan urgensi integrasi antara pendidikan karakter dan kemajuan sains dalam menghadapi dinamika global serta percepatan transformasi digital.</p>
-                                    <p>Selain membahas pembangunan berkelanjutan dan transformasi pendidikan di era digital, forum ini memperkuat gagasan bahwa kolaborasi antara IWK SPPB UI dan JACOS merupakan bukti nyata dalam membangun sistem pendidikan nasional yang unggul dan bermartabat.</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="px-7 pb-7 sm:px-8 sm:pb-8 pt-2 flex items-center justify-between border-t border-slate-100 mt-2">
-                            <button type="button" onclick="openArticleReader('grid-article-4')" class="font-heading font-extrabold text-xs uppercase tracking-wider text-jacos-blue hover:text-jacos-indigo flex items-center gap-1.5 py-2 transition-colors">
-                                <span>Read More &raquo;</span>
-                            </button>
-                            <a data-article-url href="https://jacos.sch.id/jakarta-education-summit-2026/" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-jacos-gold text-jacos-indigo flex items-center justify-center transition-colors" title="Open Official Article Link">
-                                <i class="ph-bold ph-arrow-up-right"></i>
-                            </a>
-                        </div>
-                    </article>
-
-                    <!-- ARTICLE CARD 05 -->
-                    <article id="grid-article-5" data-category="leadership" class="news-card-item reveal-on-scroll reveal-delay-200 bg-white rounded-[2rem] shadow-editorial border border-slate-100 hover:border-jacos-blue/50 overflow-hidden flex flex-col justify-between group transition-all duration-500 hover:-translate-y-2">
-                        <div>
-                            <div class="relative h-60 overflow-hidden bg-slate-900">
-                                <img data-article-image src="https://jacos.sch.id/wp-content/uploads/2026/02/jakarta-summit.jpg" 
-                                     alt="Jakarta Leadership Summit & Innovation 2026" 
-                                     class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-110"
-                                     onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=80'">
-                                <div class="absolute inset-0 bg-gradient-to-t from-jacos-indigo/85 via-transparent to-black/20"></div>
-                                <div class="absolute top-4 left-4">
-                                    <span data-article-badge class="px-3.5 py-1 rounded-full bg-jacos-indigo text-jacos-gold border border-jacos-gold/40 font-heading font-extrabold text-[11px] uppercase tracking-wider shadow">
-                                        Summit &amp; Innovation
-                                    </span>
-                                </div>
-                                <div class="absolute bottom-3.5 left-5 flex items-center gap-2 text-white text-xs font-heading font-semibold">
-                                    <i class="ph-fill ph-calendar-blank text-jacos-gold"></i>
-                                    <time data-article-date datetime="2026-02-16">February 16, 2026</time>
-                                </div>
-                            </div>
-
-                            <div class="p-7 sm:p-8">
-                                <h3 data-article-title class="font-heading font-extrabold text-xl text-jacos-indigo leading-snug group-hover:text-jacos-blue transition-colors line-clamp-3">
-                                    Jakarta Leadership Summit &amp; Innovation 2026
-                                </h3>
-                                <p data-article-excerpt class="font-body text-slate-600 text-sm leading-relaxed mt-3.5 line-clamp-3">
-                                    Proud to see JACOS represented by our founder, Assoc. Prof. Dr. K.H. Didi Supandi, Lc., M.A. at the Jakarta Leadership &amp; Innovation Summit 2026, hosted by IWK SPPB Universitas Indonesia.
-                                </p>
-                                <div data-article-body class="hidden">
-                                    <p>Proud to see JACOS represented by our founder, <strong>Assoc. Prof. Dr. K.H. Didi Supandi, Lc., M.A.</strong> at the <strong>Jakarta Leadership &amp; Innovation Summit 2026</strong>, hosted by IWK SPPB Universitas Indonesia at the IASTH Building, UI Salemba Campus.</p>
-                                    <p>Together with national figures across leadership, public policy, and academic innovation, JACOS continues to champion a holistic educational ecosystem rooted in noble Islamic character (Akhlaqul Karimah), national identity, and global scientific excellence.</p>
-                                    <div class="grid grid-cols-2 gap-3 mt-4">
-                                        <img src="https://jacos.sch.id/wp-content/uploads/2026/02/Screenshot_2026-02-15_11-16-59-1024x576.jpg" alt="Summit Documentation 1" class="rounded-xl w-full h-36 object-cover" onerror="this.style.display='none'">
-                                        <img src="https://jacos.sch.id/wp-content/uploads/2026/02/Screenshot_2026-02-15_10-56-40-1024x576.jpg" alt="Summit Documentation 2" class="rounded-xl w-full h-36 object-cover" onerror="this.style.display='none'">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="px-7 pb-7 sm:px-8 sm:pb-8 pt-2 flex items-center justify-between border-t border-slate-100 mt-2">
-                            <button type="button" onclick="openArticleReader('grid-article-5')" class="font-heading font-extrabold text-xs uppercase tracking-wider text-jacos-blue hover:text-jacos-indigo flex items-center gap-1.5 py-2 transition-colors">
-                                <span>Read More &raquo;</span>
-                            </button>
-                            <a data-article-url href="https://jacos.sch.id/jakarta-leadership-summit-innovation-2026/" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-jacos-gold text-jacos-indigo flex items-center justify-center transition-colors" title="Open Official Article Link">
-                                <i class="ph-bold ph-arrow-up-right"></i>
-                            </a>
-                        </div>
-                    </article>
+                        <h3 class="font-heading font-extrabold text-2xl text-jacos-indigo">Belum Ada Berita Terbaru</h3>
+                        <p class="font-body text-slate-500 text-sm sm:text-base mt-2 max-w-lg mx-auto">
+                            Saat ini belum ada artikel atau berita yang ditambahkan. Informasi dan pembaruan terbaru akan otomatis muncul di sini setelah dipublikasikan oleh Administrator.
+                        </p>
+                    </div>
                 @endif
 
                 <!-- ==============================================================

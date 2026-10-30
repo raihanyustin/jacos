@@ -64,10 +64,7 @@ class ProgramResource extends Resource
                     ->helperText('Ukuran rekomendasi: 800x500 px')
                     ->columnSpanFull(),
                 Forms\Components\Toggle::make('is_featured_dark')
-                    ->label('Gunakan Tema Kartu Indigo/Emas (Seperti Kartu Primary School)'),
-                Forms\Components\TextInput::make('sort_order')
-                    ->numeric()
-                    ->default(1),
+                    ->label('Gunakan Tema Kartu Indigo/Emas'),
             ]);
     }
 
@@ -79,12 +76,10 @@ class ProgramResource extends Resource
                 Tables\Columns\TextColumn::make('title')->searchable()->sortable(),
                 Tables\Columns\TextColumn::make('age_badge')->badge()->color('warning'),
                 Tables\Columns\TextColumn::make('status_badge')->badge()->color('success'),
-                Tables\Columns\TextColumn::make('sort_order')->sortable(),
             ])
             ->defaultSort('sort_order')
             ->actions([
                 Tables\Actions\EditAction::make(),
-                Tables\Actions\DeleteAction::make(),
             ]);
     }
 
@@ -102,10 +97,5 @@ class ProgramResource extends Resource
             'create' => Pages\CreateProgram::route('/create'),
             'edit' => Pages\EditProgram::route('/{record}/edit'),
         ];
-    }
-    
-        public static function getNavigationBadge(): ?string
-    {
-        return (string) static::getModel()::count();
     }
 }

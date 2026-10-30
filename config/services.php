@@ -35,4 +35,7 @@ return [
         ],
     ],
 
+    'gtm' => [
+    'id' => env('GTM_CONTAINER_ID'),
+    ],
 ];

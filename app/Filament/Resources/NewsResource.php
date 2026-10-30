@@ -43,22 +43,13 @@ class NewsResource extends Resource
                 Forms\Components\TextInput::make('publisher')
                     ->label('Publisher (Admin / Nama Media)')
                     ->default(fn () => auth()->user()?->name)
-                    ->placeholder('Contoh: Admin JACOS / Kompas Edukasi')
+                    ->placeholder('Contoh: Admin JACOS / Media Edukasi')
                     ->required(),
-
-                
-                Forms\Components\DateTimePicker::make('published_at')
-                    ->label('Published At (Tanggal & Waktu)')
-                    ->seconds(false)
-                    ->default(now())
-                    ->disabled()
-                    ->dehydrated()
-                    ->required(),
-
 
                 Forms\Components\Toggle::make('is_featured')
                     ->label('Set as Featured Headline (Hanya 1 Berita Utama)')
-                    ->helperText('Jika diaktifkan, berita Featured sebelumnya akan otomatis dinonaktifkan.'),
+                    ->helperText('Jika diaktifkan, berita Featured sebelumnya akan otomatis dinonaktifkan.')
+                    ->columnSpanFull(),
 
                 Forms\Components\FileUpload::make('image')
                     ->label('Gambar Utama Berita')
@@ -108,14 +99,8 @@ class NewsResource extends Resource
                         if ($state) {
                             News::where('id', '!=', $record->id)->update(['is_featured' => false]);
                         }
-                        // Refresh tabel agar toggle yang sebelumnya aktif langsung berubah menjadi nonaktif
                         $livewire->dispatch('$refresh');
                     }),
-
-                Tables\Columns\TextColumn::make('published_at')
-                    ->label('Published At')
-                    ->formatStateUsing(fn ($state) => $state ? Carbon::parse($state)->translatedFormat('l, d M Y • H:i') : '-')
-                    ->sortable(),
 
                 Tables\Columns\TextColumn::make('created_at')
                     ->label('Created At')
@@ -134,7 +119,7 @@ class NewsResource extends Resource
                     ->color(fn (string $state): string => $state === 'No Updates Yet' ? 'gray' : 'info')
                     ->sortable(),
             ])
-            ->defaultSort('published_at', 'desc')
+            ->defaultSort('created_at', 'desc')
             ->actions([
                 Tables\Actions\EditAction::make(),
                 Tables\Actions\DeleteAction::make(),

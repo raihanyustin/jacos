@@ -138,3 +138,9 @@ Route::get('/admission', function () {
     return view('admission', compact('admission'));
 })->name('admission');
 Route::get('/Admission', fn () => redirect()->route('admission'));
+
+Route::get('/news/all', function () {
+    // Menampilkan semua berita diurutkan dari yang terbaru
+    $articles = \App\Models\News::latest('created_at')->get();
+    return view('news-all', compact('articles'));
+})->name('news.all');

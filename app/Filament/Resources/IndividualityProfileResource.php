@@ -50,6 +50,7 @@ class IndividualityProfileResource extends Resource
 
                 Forms\Components\FileUpload::make('image')
                     ->label('Photo 1:1 (Square)')
+                    ->required()
                     ->image()
                     ->imageEditor()
                     ->imageEditorAspectRatios(['1:1'])
@@ -59,14 +60,9 @@ class IndividualityProfileResource extends Resource
                     ->columnSpanFull(),
 
                 Forms\Components\Textarea::make('story')
-                    ->label('Achievement Story (Displayed in Pop-up Modal)')
+                    ->label('Achievement Story')
                     ->required()
                     ->rows(4)
-                    ->columnSpanFull(),
-
-                Forms\Components\Placeholder::make('queue_info')
-                    ->label('Info Antrean Otomatis Homepage (Min 6 - Max 10)')
-                    ->content('Data baru akan otomatis menjadi No. Urut 1 (Aktif di Homepage). Maksimal 10 data teratas akan aktif di Homepage, dan urutan ke-11 otomatis menjadi Nonaktif di Homepage.')
                     ->columnSpanFull(),
             ]);
     }
@@ -96,9 +92,6 @@ class IndividualityProfileResource extends Resource
                     ->color(fn (string $state): string => $state === 'Teacher' ? 'warning' : 'info'),
 
                 Tables\Columns\TextColumn::make('tag')->badge(),
-
-                Tables\Columns\ToggleColumn::make('is_active')
-                    ->label('Active on Homepage (Top 10)'),
 
                 Tables\Columns\TextColumn::make('created_at')
                     ->label('Created At')

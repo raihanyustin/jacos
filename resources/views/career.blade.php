@@ -216,16 +216,59 @@
 
             <!-- 1.2 Center: Main Navigation Menu (Centered) -->
             <nav class="hidden lg:flex flex-1 items-center justify-center px-8 space-x-8 xl:space-x-10" aria-label="Primary Navigation">
-                <a href="/" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+                <a href="/" class="nav-item nav-link-underlined active-nav text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
                     Home
                 </a>
-                <a href="/programs" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
-                    Programs
-                </a>
+
+                <!-- Programs Menu with Hover Dropdown -->
+                <div class="relative group">
+                    <a href="#" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors inline-flex items-center gap-1.5">
+                        <span>Programs</span>
+                        <i class="ph-bold ph-caret-down text-xs transition-transform duration-300 group-hover:rotate-180"></i>
+                    </a>
+
+                    <!-- Dropdown Panel (Muncul saat Hover) -->
+                    <div class="absolute left-1/2 -translate-x-1/2 top-full pt-4 w-72 opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-300 z-50">
+                        <div class="bg-white rounded-2xl shadow-editorial border border-slate-100 border-t-4 border-t-jacos-gold p-2.5 space-y-1">
+                            
+                            <!-- Option 1: Preschool & Kindergarten -->
+                            <a href="/preschool-kindergarten" class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 transition-colors group/item">
+                                <div class="w-9 h-9 rounded-xl bg-jacos-blue/10 text-jacos-blue group-hover/item:bg-jacos-blue group-hover/item:text-white flex items-center justify-center shrink-0 transition-colors mt-0.5">
+                                    <i class="ph-fill ph-backpack text-lg"></i>
+                                </div>
+                                <div>
+                                    <span class="block font-heading font-extrabold text-xs text-jacos-indigo group-hover/item:text-jacos-blue transition-colors">
+                                        1. Preschool &amp; Kindergarten
+                                    </span>
+                                    <span class="block font-body text-[11px] text-slate-500 mt-0.5">
+                                        Ages 2.5 – 6 Years (P1–P2 &amp; K1–K2)
+                                    </span>
+                                </div>
+                            </a>
+
+                            <!-- Option 2: Primary School -->
+                            <a href="/primary-school" class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 transition-colors group/item">
+                                <div class="w-9 h-9 rounded-xl bg-jacos-indigo/10 text-jacos-indigo group-hover/item:bg-jacos-indigo group-hover/item:text-jacos-gold flex items-center justify-center shrink-0 transition-colors mt-0.5">
+                                    <i class="ph-fill ph-graduation-cap text-lg"></i>
+                                </div>
+                                <div>
+                                    <span class="block font-heading font-extrabold text-xs text-jacos-indigo group-hover/item:text-jacos-blue transition-colors">
+                                        2. Primary School
+                                    </span>
+                                    <span class="block font-body text-[11px] text-slate-500 mt-0.5">
+                                        Ages 6 – 12 Years (Grades 1 – 6)
+                                    </span>
+                                </div>
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+
                 <a href="/news" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
                     News
                 </a>
-                <a href="/career" class="nav-item nav-link-underlined active-nav text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+                <a href="/career" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
                     Career
                 </a>
                 <a href="/admission" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
@@ -249,10 +292,25 @@
         <!-- 1.4 Responsive Mobile Dropdown Menu -->
         <div id="mobile-menu-drawer" class="hidden lg:hidden bg-white border-t border-slate-100 shadow-2xl px-6 py-6 mt-3">
             <div class="flex flex-col space-y-4 font-heading font-bold text-sm text-jacos-indigo">
-                <a href="/" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Home</a>
-                <a href="/programs" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Programs</a>
+                <a href="/" class="mobile-nav-link py-2 border-b border-slate-100 text-jacos-blue">Home</a>
+                
+                <!-- Mobile Programs Accordion / Sub-links -->
+                <div class="border-b border-slate-100 pb-3">
+                    <a href="/programs" class="mobile-nav-link py-2 flex items-center justify-between hover:text-jacos-blue">
+                        <span>Programs</span>
+                    </a>
+                    <div class="pl-4 mt-1 space-y-2 border-l-2 border-jacos-gold">
+                        <a href="/programs#preschool-kindergarten" class="mobile-nav-link block py-1 text-xs font-semibold text-slate-600 hover:text-jacos-blue">
+                            1. Preschool &amp; Kindergarten
+                        </a>
+                        <a href="/programs#primary-school" class="mobile-nav-link block py-1 text-xs font-semibold text-slate-600 hover:text-jacos-blue">
+                            2. Primary School
+                        </a>
+                    </div>
+                </div>
+
                 <a href="/news" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">News</a>
-                <a href="/career" class="mobile-nav-link py-2 border-b border-slate-100 text-jacos-blue">Career</a>
+                <a href="/career" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Career</a>
                 <a href="/admission" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Admission</a>
                 <a href="https://wa.me/6282140000477" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Contact Us</a>
             </div>
@@ -360,147 +418,81 @@
             </div>
 
             <!-- ==============================================================
-                 3.3 ACTIVE JOB VACANCY CARDS LIST (FROM FILAMENT)
+                 3.3 ACTIVE JOB VACANCY CARDS LIST (3 CARDS PER ROW + CLICK POP-UP)
                  ============================================================== -->
-            <div id="active-vacancies-list" class="space-y-8 max-w-5xl mx-auto">
+            <div id="active-vacancies-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 @foreach($vacancyList as $job)
                     @php
                         $jobEmail = $job->recruitment_email ?? 'career@jacos.sch.id';
                         $reqs = is_array($job->requirements) ? $job->requirements : [];
+
+                        $departmentLabels = [
+                            'preschool' => 'Preschool & Kindergarten',
+                            'primary'   => 'Primary School',
+                            'islamic'   => "Islamic & Qur'anic Studies",
+                            'admin'     => 'Administration & Support',
+                        ];
+
+                        $departmentLabel = $departmentLabels[$job->department ?? '']
+                            ?? ($job->department ?? 'Other Department');
                     @endphp
-                    <article id="job-{{ $job->id }}" data-dept="{{ $job->department ?? 'primary' }}" class="vacancy-card-item reveal-on-scroll reveal-delay-200 rounded-[2.25rem] bg-white border-2 border-jacos-blue/30 hover:border-jacos-blue shadow-editorial overflow-hidden transition-all duration-500">
-                        
-                        <!-- Top Banner Strip Inside Job Card -->
-                        <div class="bg-gradient-to-r from-jacos-indigo via-jacos-indigo to-jacos-blue px-7 py-6 sm:px-10 sm:py-8 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b-4 border-jacos-gold">
-                            <div>
-                                <div class="flex flex-wrap items-center gap-2.5 mb-3">
-                                    <span class="px-3.5 py-1 rounded-full bg-emerald-500 text-white font-heading font-extrabold text-[11px] uppercase tracking-wider flex items-center gap-1.5 shadow">
+
+                    <!-- COMPACT VACANCY CARD (1 OF 3 PER ROW) -->
+                    <article id="job-{{ $job->id }}"
+                             data-dept="{{ $job->department ?? 'primary' }}"
+                             onclick="openVacancyModal({{ $job->id }})"
+                             class="vacancy-card-item reveal-on-scroll reveal-delay-200 rounded-[2rem] bg-white border-2 border-jacos-blue/25 hover:border-jacos-blue shadow-editorial overflow-hidden transition-all duration-500 flex flex-col justify-between cursor-pointer group hover:-translate-y-2">
+
+                        <div>
+                            <!-- Top Card Strip -->
+                            <div class="bg-gradient-to-r from-jacos-indigo via-jacos-indigo to-jacos-blue p-6 text-white border-b-4 border-jacos-gold">
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                    <span class="px-3 py-1 rounded-full bg-emerald-500 text-white font-heading font-extrabold text-[10px] uppercase tracking-wider flex items-center gap-1.5 shadow">
                                         <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>
                                         <span>Open Vacancy</span>
                                     </span>
-                                    <span class="px-3.5 py-1 rounded-full bg-jacos-gold text-jacos-indigo font-heading font-extrabold text-[11px] uppercase tracking-wider">
-                                        {{ $job->department_label ?? 'Primary School Department' }}
-                                    </span>
-                                    <span class="px-3.5 py-1 rounded-full bg-white/15 text-white font-heading font-semibold text-[11px] uppercase tracking-wider">
-                                        {{ $job->location ?? 'Duren Sawit, East Jakarta' }}
+                                    <span class="px-3 py-1 rounded-full bg-jacos-gold text-jacos-indigo font-heading font-extrabold text-[10px] uppercase tracking-wider">
+                                        {{ $departmentLabel }}
                                     </span>
                                 </div>
 
-                                <h3 class="font-heading font-extrabold text-2xl sm:text-3xl lg:text-4xl text-white leading-tight">
+                                <h3 class="font-heading font-extrabold text-xl sm:text-2xl text-white leading-snug group-hover:text-jacos-gold transition-colors line-clamp-2">
                                     {{ $job->title }}
                                 </h3>
-                                <p class="font-body text-white/90 text-sm sm:text-base mt-2 max-w-2xl leading-relaxed">
-                                    {{ $job->intro_description }}
+
+                                <div class="flex items-center gap-1.5 text-white/80 text-xs mt-2.5">
+                                    <i class="ph-fill ph-map-pin text-jacos-gold"></i>
+                                    <span>{{ $job->location ?? 'Duren Sawit, East Jakarta' }}</span>
+                                </div>
+                            </div>
+
+                            <!-- Card Body Summary -->
+                            <div class="p-6">
+                                <p class="font-body text-slate-600 text-sm leading-relaxed line-clamp-3">
+                                    {{ $job->intro_description ?? $job->description }}
                                 </p>
-                            </div>
 
-                            <!-- Quick Apply CTA in Header -->
-                            <div class="shrink-0 flex flex-wrap gap-3">
-                                <a href="mailto:{{ $jobEmail }}?subject={{ rawurlencode('Application for ' . $job->title . ' - [Your Full Name]') }}" 
-                                   class="px-6 py-3.5 rounded-xl bg-jacos-gold hover:bg-jacos-goldLight1 text-jacos-indigo font-heading font-extrabold text-xs uppercase tracking-wider shadow-gold-glow transition-all flex items-center gap-2">
-                                    <i class="ph-bold ph-paper-plane-tilt text-base"></i>
-                                    <span>Apply Now via Email</span>
-                                </a>
+                                @if(count($reqs) > 0)
+                                    <div class="mt-4 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-heading font-bold text-jacos-indigo">
+                                        <i class="ph-fill ph-check-circle text-jacos-blue text-base"></i>
+                                        <span>{{ count($reqs) }} Qualifications &amp; Requirements</span>
+                                    </div>
+                                @endif
                             </div>
                         </div>
 
-                        <!-- Main Body of Job Card: Qualifications & How to Apply -->
-                        <div class="p-7 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-                            
-                            <!-- Left Column: Qualifications & Requirements (7 cols) -->
-                            <div class="lg:col-span-7 space-y-5">
-                                <div class="flex items-center gap-3">
-                                    <div class="w-10 h-10 rounded-xl bg-jacos-blue/10 text-jacos-blue flex items-center justify-center shrink-0">
-                                        <i class="ph-fill ph-student text-2xl"></i>
-                                    </div>
-                                    <div>
-                                        <span class="block text-[11px] font-heading font-bold uppercase tracking-widest text-jacos-blue">Candidate Profile</span>
-                                        <h4 class="font-heading font-extrabold text-xl text-jacos-indigo">
-                                            Qualifications &amp; Requirements:
-                                        </h4>
-                                    </div>
-                                </div>
-
-                                <ul class="space-y-3.5 pt-2 text-sm sm:text-[15px] text-slate-700 leading-relaxed">
-                                    @foreach($reqs as $reqItem)
-                                        @php
-                                            $reqText = is_array($reqItem) ? ($reqItem['item'] ?? '') : $reqItem;
-                                            $isVideoReq = stripos($reqText, 'video') !== false;
-                                        @endphp
-                                        <li class="flex items-start gap-3 p-3.5 rounded-2xl {{ $isVideoReq ? 'bg-jacos-blue/5 border border-jacos-blue/20' : 'bg-slate-50 border border-slate-100' }}">
-                                            <i class="ph-fill {{ $isVideoReq ? 'ph-video-camera text-jacos-indigo' : 'ph-check-circle text-jacos-blue' }} text-xl shrink-0 mt-0.5"></i>
-                                            <span>{{ $reqText }}</span>
-                                        </li>
-                                    @endforeach
-                                </ul>
-                            </div>
-
-                            <!-- Right Column: How to Apply Box (5 cols) -->
-                            <div class="lg:col-span-5 bg-gradient-to-b from-slate-50 to-jacos-blue/5 rounded-3xl p-6 sm:p-8 border-2 border-jacos-blue/20 flex flex-col justify-between space-y-6">
-                                <div class="space-y-4">
-                                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-jacos-indigo text-jacos-gold font-heading font-extrabold text-[11px] uppercase tracking-wider">
-                                        <i class="ph-fill ph-envelope-open"></i>
-                                        <span>Application Submission</span>
-                                    </div>
-
-                                    <h4 class="font-heading font-extrabold text-xl sm:text-2xl text-jacos-indigo">
-                                        How to Apply:
-                                    </h4>
-
-                                    <p class="font-body text-slate-600 text-sm sm:text-[15px] leading-relaxed">
-                                        Send your <strong>CV</strong>, <strong>supporting documents</strong>, <strong>teaching portfolio</strong>, and <strong>teaching demonstration video</strong> to:
-                                    </p>
-
-                                    <!-- Official Career Email Highlight Box -->
-                                    <div class="p-4 rounded-2xl bg-white border-2 border-jacos-blue/30 shadow-sm flex items-center justify-between gap-3">
-                                        <div class="flex items-center gap-3 overflow-hidden">
-                                            <div class="w-10 h-10 rounded-xl bg-jacos-gold text-jacos-indigo flex items-center justify-center shrink-0">
-                                                <i class="ph-bold ph-at text-xl"></i>
-                                            </div>
-                                            <div class="truncate">
-                                                <span class="block text-[10px] font-heading font-bold uppercase tracking-widest text-slate-400">Official Recruitment Email</span>
-                                                <a href="mailto:{{ $jobEmail }}?subject={{ rawurlencode('Application for ' . $job->title . ' - [Your Full Name]') }}" class="font-heading font-extrabold text-sm sm:text-base text-jacos-blue hover:text-jacos-indigo underline truncate block">
-                                                    {{ $jobEmail }}
-                                                </a>
-                                            </div>
-                                        </div>
-                                        <button type="button" onclick="copyCareerEmail('{{ $jobEmail }}', this)" class="px-3 py-2 rounded-lg bg-slate-100 hover:bg-jacos-indigo hover:text-white text-slate-700 font-heading font-bold text-[11px] uppercase tracking-wider transition-colors shrink-0" title="Copy Email Address">
-                                            Copy
-                                        </button>
-                                    </div>
-
-                                    <!-- Application Checklist Reminder -->
-                                    <div class="p-4 rounded-2xl bg-amber-50/90 border border-amber-200 text-xs text-slate-700 space-y-1.5">
-                                        <p class="font-heading font-extrabold text-jacos-indigo uppercase tracking-wider flex items-center gap-1.5">
-                                            <i class="ph-fill ph-check-square-offset text-amber-600 text-base"></i>
-                                            <span>Document Checklist Before Sending:</span>
-                                        </p>
-                                        <p class="text-slate-600 leading-relaxed">
-                                            1. Updated CV &amp; Degree Transcript (GPA &ge; 3.25)<br>
-                                            2. TOEFL (&ge; 500) or TOEIC (&ge; 750) Certificate<br>
-                                            3. Teaching Portfolio<br>
-                                            4. 5-Minute English Teaching Demo Video (File/Link)
-                                        </p>
-                                    </div>
-                                </div>
-
-                                <!-- Closing Callout & Action Buttons -->
-                                <div class="pt-4 border-t border-slate-200/80 space-y-4">
-                                    <p class="font-heading font-bold text-xs sm:text-sm text-jacos-indigo italic text-center">
-                                        "Join the JACOS family and be part of an inspiring learning journey!"
-                                    </p>
-
-                                    <a href="mailto:{{ $jobEmail }}?subject={{ rawurlencode('Application for ' . $job->title . ' - [Your Full Name]') }}" 
-                                       class="w-full py-4 px-6 rounded-xl bg-jacos-indigo hover:bg-jacos-blue text-white font-heading font-extrabold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-lg">
-                                        <i class="ph-bold ph-envelope-simple text-jacos-gold text-base"></i>
-                                        <span>Send Application to {{ $jobEmail }}</span>
-                                    </a>
-                                </div>
-                            </div>
-
+                        <!-- Card Footer Action -->
+                        <div class="px-6 pb-6 pt-3 border-t border-slate-100 flex items-center justify-between">
+                            <span class="font-heading font-extrabold text-xs uppercase tracking-wider text-jacos-blue group-hover:text-jacos-indigo transition-colors">
+                                View Details &amp; Apply &rarr;
+                            </span>
+                            <span class="w-9 h-9 rounded-xl bg-jacos-gold/25 group-hover:bg-jacos-gold text-jacos-indigo flex items-center justify-center transition-colors">
+                                <i class="ph-bold ph-arrow-up-right text-base"></i>
+                            </span>
                         </div>
-
                     </article>
+
+                    <!-- POP-UP MODAL DETAIL FOR THIS VACANCY (COMPACT VERSION) -->
                 @endforeach
             </div>
 
@@ -748,8 +740,141 @@
 
 
     <!-- ==========================================================================
-         SECTION 6: OFFICIAL FOOTER (JACOS 2026 BRAND GUIDELINE COMPLIANT)
+         SECTION 6: OFFICIAL FOOTER (JACOS 2026 BRAND GUIDELINE COMPLIANT) VACANCY MODALS (DIPISAH KE ROOT AGAR TAMPIL DI DEPAN NAVBAR)
          ========================================================================== -->
+    @foreach($vacancyList as $job)
+        @php
+            $jobEmail = $job->recruitment_email ?? 'career@jacos.sch.id';
+            $reqs = is_array($job->requirements) ? $job->requirements : [];
+            $departmentLabels = [
+                'preschool' => 'Preschool & Kindergarten',
+                'primary'   => 'Primary School',
+                'islamic'   => "Islamic & Qur'anic Studies",
+                'admin'     => 'Administration & Support',
+            ];
+            $departmentLabel = $departmentLabels[$job->department ?? ''] ?? ($job->department ?? 'Other Department');
+        @endphp
+
+        <!-- POP-UP MODAL DETAIL FOR THIS VACANCY (COMPACT & FIXED OVERFLOW) -->
+        <div id="vacancy-modal-{{ $job->id }}"
+             onclick="if(event.target === this) closeVacancyModal({{ $job->id }})"
+             class="fixed inset-0 z-[9999] hidden items-center justify-center bg-jacos-indigo/80 backdrop-blur-sm p-4 sm:p-6">
+
+            <!-- Inner Modal Container (Strict Max Height) -->
+            <div class="relative w-full max-w-2xl bg-white rounded-3xl border-2 border-jacos-gold shadow-2xl flex flex-col overflow-hidden max-h-[90vh] sm:max-h-[85vh]">
+
+                <!-- Top Banner Strip Inside Modal (Compact & Fixed at Top) -->
+                <div class="shrink-0 bg-gradient-to-r from-jacos-indigo via-jacos-indigo to-jacos-blue px-5 py-4 sm:px-6 sm:py-5 text-white flex items-start justify-between gap-4 border-b-4 border-jacos-gold">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-1.5 mb-2">
+                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-500 text-white font-heading font-extrabold text-[10px] uppercase tracking-wider flex items-center gap-1 shadow">
+                                <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>
+                                <span>Open Vacancy</span>
+                            </span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-jacos-gold text-jacos-indigo font-heading font-extrabold text-[10px] uppercase tracking-wider">
+                                {{ $departmentLabel }}
+                            </span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-white/15 text-white font-heading font-semibold text-[10px] uppercase tracking-wider">
+                                {{ $job->location ?? 'Duren Sawit, East Jakarta' }}
+                            </span>
+                        </div>
+
+                        <h3 class="font-heading font-extrabold text-lg sm:text-2xl text-white leading-snug">
+                            {{ $job->title }}
+                        </h3>
+                        <p class="font-body text-white/85 text-xs sm:text-sm mt-1 leading-relaxed">
+                            {{ $job->intro_description ?? $job->description }}
+                        </p>
+                    </div>
+
+                    <!-- Close Button -->
+                    <button type="button"
+                            onclick="closeVacancyModal({{ $job->id }})"
+                            class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/30 text-white flex items-center justify-center transition-colors shrink-0"
+                            aria-label="Close Modal">
+                        <i class="ph-bold ph-x text-lg"></i>
+                    </button>
+                </div>
+
+                <!-- Scrollable Main Body of Modal (Scroll only happens here) -->
+                <div class="flex-1 overflow-y-auto p-5 sm:p-6 space-y-6 bg-white">
+                    
+                    <!-- 1. Qualifications & Requirements -->
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-lg bg-jacos-blue/10 text-jacos-blue flex items-center justify-center shrink-0">
+                                <i class="ph-fill ph-student text-lg"></i>
+                            </div>
+                            <div>
+                                <span class="block text-[10px] font-heading font-bold uppercase tracking-widest text-jacos-blue">Candidate Profile</span>
+                                <h4 class="font-heading font-extrabold text-base sm:text-lg text-jacos-indigo">
+                                    Qualifications &amp; Requirements:
+                                </h4>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            @foreach($reqs as $reqItem)
+                                @php
+                                    $reqText = is_array($reqItem) ? ($reqItem['item'] ?? '') : $reqItem;
+                                    $isVideoReq = stripos($reqText, 'video') !== false;
+                                @endphp
+                                <li class="flex items-start gap-2.5 p-2.5 rounded-xl {{ $isVideoReq ? 'bg-jacos-blue/5 border border-jacos-blue/20' : 'bg-slate-50 border border-slate-100' }}">
+                                    <i class="ph-fill {{ $isVideoReq ? 'ph-video-camera text-jacos-indigo' : 'ph-check-circle text-jacos-blue' }} text-base shrink-0 mt-0.5"></i>
+                                    <span>{{ $reqText }}</span>
+                                </li>
+                            @endforeach
+                        </ul>
+                    </div>
+
+                    <!-- 2. How to Apply Box -->
+                        <div class="bg-gradient-to-b from-slate-50 to-jacos-blue/5 rounded-2xl p-4 sm:p-5 border border-jacos-blue/20 space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h4 class="font-heading font-extrabold text-base sm:text-lg text-jacos-indigo">
+                                    How to Apply:
+                                </h4>
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-jacos-indigo text-jacos-gold font-heading font-extrabold text-[10px] uppercase tracking-wider">
+                                    <i class="ph-fill ph-envelope-open"></i>
+                                    <span>Application Submission</span>
+                                </span>
+                            </div>
+
+                            <p class="font-body text-slate-600 text-xs sm:text-sm leading-relaxed">
+                                Send your <strong>CV</strong> and <strong>supporting documents</strong> (as requested in the qualifications) to:
+                            </p>
+
+                            <!-- Official Career Email Highlight Box -->
+                            <div class="p-3 rounded-xl bg-white border border-jacos-blue/30 shadow-sm flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2.5 overflow-hidden">
+                                    <div class="w-8 h-8 rounded-lg bg-jacos-gold text-jacos-indigo flex items-center justify-center shrink-0">
+                                        <i class="ph-bold ph-at text-base"></i>
+                                    </div>
+                                    <div class="truncate">
+                                        <span class="block text-[9px] font-heading font-bold uppercase tracking-widest text-slate-400">Official Recruitment Email</span>
+                                        <a href="mailto:{{ $jobEmail }}?subject={{ rawurlencode('Application for ' . $job->title . ' - [Your Full Name]') }}" class="font-heading font-extrabold text-xs sm:text-sm text-jacos-blue hover:text-jacos-indigo underline truncate block">
+                                            {{ $jobEmail }}
+                                        </a>
+                                    </div>
+                                </div>
+                                <button type="button" onclick="copyCareerEmail('{{ $jobEmail }}', this)" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-jacos-indigo hover:text-white text-slate-700 font-heading font-bold text-[10px] uppercase tracking-wider transition-colors shrink-0">
+                                    Copy
+                                </button>
+                            </div>
+
+                            <!-- Action Button -->
+                            <div class="pt-2 flex flex-col sm:flex-row gap-2.5">
+                                <a href="mailto:{{ $jobEmail }}?subject={{ rawurlencode('Application for ' . $job->title . ' - [Your Full Name]') }}" 
+                                   class="w-full py-3 px-5 rounded-xl bg-jacos-indigo hover:bg-jacos-blue text-white font-heading font-extrabold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-md">
+                                    <i class="ph-bold ph-envelope-simple text-jacos-gold text-base"></i>
+                                    <span>Send Application to {{ $jobEmail }}</span>
+                                </a>
+                            </div>
+                        </div>
+                </div>
+                
+            </div>
+        </div>
+    @endforeach
     <footer id="footer-contact" class="bg-[#1E205E] text-white pt-20 pb-12 border-t-4 border-jacos-gold">
         <div class="max-w-[1360px] mx-auto px-6 sm:px-10 lg:px-16">
             
@@ -966,6 +1091,35 @@
             const firstFilterBtn = document.querySelector('.dept-filter-btn');
             selectDepartmentFilter(firstFilterBtn, 'all', 'All Departments');
         }
+
+        // ----------------------------------------------------------------------
+        // 2B. VACANCY DETAIL POP-UP MODAL HANDLERS
+        // ----------------------------------------------------------------------
+        function openVacancyModal(jobId) {
+            const modal = document.getElementById('vacancy-modal-' + jobId);
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeVacancyModal(jobId) {
+            const modal = document.getElementById('vacancy-modal-' + jobId);
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('[id^="vacancy-modal-"]').forEach(modal => {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                });
+                document.body.style.overflow = '';
+            }
+        });
 
         // ----------------------------------------------------------------------
         // 3. COPY RECRUITMENT EMAIL HELPER

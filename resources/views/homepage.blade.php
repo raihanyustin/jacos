@@ -167,6 +167,51 @@
         }
 
         /* ----------------------------------------------------------------------
+           D. EDUCATION LEVEL CARDS (LEARN MORE BUTTON CONTROLS THE FLIP)
+           ---------------------------------------------------------------------- */
+        .jacos-stage-perspective {
+            perspective: 1400px;
+        }
+        .jacos-stage-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.75s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .jacos-stage-card.is-flipped .jacos-stage-inner {
+            transform: rotateY(180deg);
+        }
+        .jacos-stage-face {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 2.25rem;
+            overflow: hidden;
+        }
+        .jacos-stage-front {
+            z-index: 2;
+            pointer-events: auto;
+        }
+        .jacos-stage-back {
+            transform: rotateY(180deg);
+            z-index: 1;
+            pointer-events: none;
+        }
+        .jacos-stage-card.is-flipped .jacos-stage-front {
+            pointer-events: none !important;
+            z-index: 1;
+        }
+        .jacos-stage-card.is-flipped .jacos-stage-back {
+            pointer-events: auto !important;
+            z-index: 30;
+        }
+
+
+        /* ----------------------------------------------------------------------
            C. 5 HORIZONTAL EXPANDING ACCORDION CARDS (OUTSTANDING GENERATIONS)
            - Fixed so collapsed cards never have overlapping or messy text
            ---------------------------------------------------------------------- */
@@ -273,7 +318,7 @@
         }
 
         /* ----------------------------------------------------------------------
-           D. CELEBRATING INDIVIDUALITY (NOTTINGHAM HIGH SCHOOL EXACT LAYOUT)
+           D. CELEBRATING INDIVIDUALITY (STEPPED PORTRAIT CAROUSEL LAYOUT)
            ---------------------------------------------------------------------- */
         .nhs-watermark-bg {
             background-color: #F4F5F8;
@@ -286,9 +331,36 @@
             white-space: nowrap;
         }
 
-        .indiv-carousel-track {
-            transition: transform 0.5s cubic-bezier(0.25, 1, 0.35, 1);
-            will-change: transform;
+        #indiv-carousel-Viewport {
+            position: relative;
+            width: 100%;
+            height: 410px;
+            overflow: hidden;
+        }
+
+        #indiv-cards-track {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .indiv-portrait-card {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            border-radius: 2rem;
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                        width 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                        height 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                        filter 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform, width, height, opacity, filter;
+        }
+
+        @media (max-width: 767px) {
+            #indiv-carousel-Viewport {
+                height: 310px;
+            }
         }
 
         /* ----------------------------------------------------------------------
@@ -352,9 +424,52 @@
                 <a href="/" class="nav-item nav-link-underlined active-nav text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
                     Home
                 </a>
-                <a href="/programs" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
-                    Programs
-                </a>
+
+                <!-- Programs Menu with Hover Dropdown -->
+                <div class="relative group">
+                    <a href="#" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors inline-flex items-center gap-1.5">
+                        <span>Programs</span>
+                        <i class="ph-bold ph-caret-down text-xs transition-transform duration-300 group-hover:rotate-180"></i>
+                    </a>
+
+                    <!-- Dropdown Panel (Muncul saat Hover) -->
+                    <div class="absolute left-1/2 -translate-x-1/2 top-full pt-4 w-72 opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-300 z-50">
+                        <div class="bg-white rounded-2xl shadow-editorial border border-slate-100 border-t-4 border-t-jacos-gold p-2.5 space-y-1">
+                            
+                            <!-- Option 1: Preschool & Kindergarten -->
+                            <a href="/preschool-kindergarten" class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 transition-colors group/item">
+                                <div class="w-9 h-9 rounded-xl bg-jacos-blue/10 text-jacos-blue group-hover/item:bg-jacos-blue group-hover/item:text-white flex items-center justify-center shrink-0 transition-colors mt-0.5">
+                                    <i class="ph-fill ph-backpack text-lg"></i>
+                                </div>
+                                <div>
+                                    <span class="block font-heading font-extrabold text-xs text-jacos-indigo group-hover/item:text-jacos-blue transition-colors">
+                                        1. Preschool &amp; Kindergarten
+                                    </span>
+                                    <span class="block font-body text-[11px] text-slate-500 mt-0.5">
+                                        Ages 2.5 – 6 Years (P1–P2 &amp; K1–K2)
+                                    </span>
+                                </div>
+                            </a>
+
+                            <!-- Option 2: Primary School -->
+                            <a href="/primary-school" class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 transition-colors group/item">
+                                <div class="w-9 h-9 rounded-xl bg-jacos-indigo/10 text-jacos-indigo group-hover/item:bg-jacos-indigo group-hover/item:text-jacos-gold flex items-center justify-center shrink-0 transition-colors mt-0.5">
+                                    <i class="ph-fill ph-graduation-cap text-lg"></i>
+                                </div>
+                                <div>
+                                    <span class="block font-heading font-extrabold text-xs text-jacos-indigo group-hover/item:text-jacos-blue transition-colors">
+                                        2. Primary School
+                                    </span>
+                                    <span class="block font-body text-[11px] text-slate-500 mt-0.5">
+                                        Ages 6 – 12 Years (Grades 1 – 6)
+                                    </span>
+                                </div>
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+
                 <a href="/news" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
                     News
                 </a>
@@ -383,7 +498,22 @@
         <div id="mobile-menu-drawer" class="hidden lg:hidden bg-white border-t border-slate-100 shadow-2xl px-6 py-6 mt-3">
             <div class="flex flex-col space-y-4 font-heading font-bold text-sm text-jacos-indigo">
                 <a href="/" class="mobile-nav-link py-2 border-b border-slate-100 text-jacos-blue">Home</a>
-                <a href="/programs" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Programs</a>
+                
+                <!-- Mobile Programs Accordion / Sub-links -->
+                <div class="border-b border-slate-100 pb-3">
+                    <a href="/programs" class="mobile-nav-link py-2 flex items-center justify-between hover:text-jacos-blue">
+                        <span>Programs</span>
+                    </a>
+                    <div class="pl-4 mt-1 space-y-2 border-l-2 border-jacos-gold">
+                        <a href="/programs#preschool-kindergarten" class="mobile-nav-link block py-1 text-xs font-semibold text-slate-600 hover:text-jacos-blue">
+                            1. Preschool &amp; Kindergarten
+                        </a>
+                        <a href="/programs#primary-school" class="mobile-nav-link block py-1 text-xs font-semibold text-slate-600 hover:text-jacos-blue">
+                            2. Primary School
+                        </a>
+                    </div>
+                </div>
+
                 <a href="/news" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">News</a>
                 <a href="/career" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Career</a>
                 <a href="/admission" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Admission</a>
@@ -417,11 +547,11 @@
         <!-- 2.2 Bottom Pathway Quick Links (Preschool & Kindergarten | Primary School) -->
         <div class="relative z-10 w-full pb-9 pt-12 bg-gradient-to-t from-black/95 via-black/65 to-transparent">
             <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-center gap-8 sm:gap-16">
-                <a href="#welcome-jacos" onclick="triggerPathwayFlip('preschool-flip-card', false)" class="hero-bottom-link text-white hover:text-jacos-gold font-heading font-semibold text-base sm:text-lg tracking-wide transition-colors flex items-center gap-2 group">
+                <a href="#welcome-jacos" class="hero-bottom-link text-white hover:text-jacos-gold font-heading font-semibold text-base sm:text-lg tracking-wide transition-colors flex items-center gap-2 group">
                     <span>Preschool &amp; Kindergarten</span>
                     <i class="ph-bold ph-arrow-down-right text-sm text-jacos-gold opacity-80 group-hover:translate-x-0.5 group-hover:translate-y-0.5 transition-transform"></i>
                 </a>
-                <a href="#welcome-jacos" onclick="triggerPathwayFlip('primary-flip-card', false)" class="hero-bottom-link text-white hover:text-jacos-gold font-heading font-semibold text-base sm:text-lg tracking-wide transition-colors flex items-center gap-2 group">
+                <a href="#welcome-jacos" class="hero-bottom-link text-white hover:text-jacos-gold font-heading font-semibold text-base sm:text-lg tracking-wide transition-colors flex items-center gap-2 group">
                     <span>Primary School</span>
                     <i class="ph-bold ph-arrow-down-right text-sm text-jacos-gold opacity-80 group-hover:translate-x-0.5 group-hover:translate-y-0.5 transition-transform"></i>
                 </a>
@@ -464,208 +594,199 @@
             </div>
 
             <!-- 3.2 Two Interactive 3D Flip Cards Grid -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
 
-                <!-- LEFT CARD: PRESCHOOL & KINDERGARTEN -->
-                <div id="preschool-flip-card" class="reveal-on-scroll reveal-delay-100 flip-card-perspective h-[560px] sm:h-[580px] cursor-pointer group" onclick="toggleFlipCard('preschool-flip-card')">
-                    <div class="flip-card-inner shadow-editorial">
-                        
-                        <!-- FRONT OF LEFT CARD -->
-                        <div class="flip-card-front bg-slate-900 border border-slate-200 flex flex-col justify-between">
-                            <img src="https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=1000&q=85" 
-                                 alt="JACOS Preschool and Kindergarten" 
-                                 class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                                 onerror="this.src='https://placehold.co/800x600/0D72B5/FFFFFF?text=Preschool+%26+Kindergarten'">
-                            <div class="absolute inset-0 bg-gradient-to-t from-jacos-indigo via-jacos-indigo/45 to-black/25"></div>
+    <!-- CARD 1: PRESCHOOL & KINDERGARTEN -->
+    <div id="stage-card-early" class="jacos-stage-card jacos-stage-perspective reveal-on-scroll reveal-delay-100 h-[500px] sm:h-[540px]">
+        <div class="jacos-stage-inner shadow-editorial rounded-[2.25rem]">
 
-                            <div class="relative z-10 p-7 sm:p-9 flex items-center justify-between">
-                                <span class="px-4 py-1.5 rounded-full bg-jacos-gold text-jacos-indigo font-heading font-extrabold text-xs uppercase tracking-wider shadow">
-                                    Ages 2.5 – 6 Years
-                                </span>
-                                <span class="px-3.5 py-1.5 rounded-full bg-white/20 backdrop-blur-md text-white font-heading font-bold text-xs flex items-center gap-1.5 border border-white/30 group-hover:bg-jacos-gold group-hover:text-jacos-indigo transition-colors">
-                                    <i class="ph-bold ph-arrows-clockwise text-sm"></i>
-                                    <span>Learn more</span>
-                                </span>
-                            </div>
+            <!-- SISI DEPAN: hanya tombol Learn More yang membalik kartu -->
+            <div class="jacos-stage-face jacos-stage-front bg-slate-900 flex flex-col justify-between p-7 sm:p-10 text-white">
+                <img src="https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=1000&q=80"
+                     alt="Preschool & Kindergarten"
+                     class="absolute inset-0 w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-jacos-indigo via-jacos-indigo/55 to-black/30"></div>
 
-                            <div class="relative z-10 p-7 sm:p-9 text-white">
-                                <span class="text-xs font-heading font-bold uppercase tracking-[0.2em] text-jacos-gold">
-                                    Early Childhood Education
-                                </span>
-                                <h3 class="font-heading font-extrabold text-3xl sm:text-4xl mt-2 leading-tight">
-                                    Preschool &amp; Kindergarten
-                                </h3>
-                                <p class="text-white/90 text-sm sm:text-base mt-3 leading-relaxed line-clamp-3">
-                                    Building a joyful foundation of Islamic faith, noble manners (Adab), sensory discovery, and trilingual readiness in a warm, play based environment.
-                                </p>
-                                <div class="mt-6 pt-5 border-t border-white/20 flex items-center justify-between">
-                                    <span class="font-heading font-bold text-xs uppercase tracking-widest text-jacos-goldLight1">
-                                        Preschool (P1–P2) &bull; Kindergarten (K1–K2)
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- BACK OF LEFT CARD -->
-                        <div class="flip-card-back bg-gradient-to-br from-jacos-blue via-jacos-blue to-jacos-indigo text-white p-7 sm:p-10 flex flex-col justify-between border-4 border-jacos-gold">
-                            <div>
-                                <div class="flex items-center justify-between border-b border-white/20 pb-4">
-                                    <div>
-                                        <span class="text-xs font-heading font-bold uppercase tracking-widest text-jacos-gold">Program Details</span>
-                                        <h3 class="font-heading font-extrabold text-2xl sm:text-3xl mt-0.5">Preschool &amp; Kindergarten</h3>
-                                    </div>
-                                    <button type="button" class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white font-heading font-bold text-xs flex items-center gap-1.5 transition-colors">
-                                        <i class="ph-bold ph-arrow-u-up-left"></i>
-                                        <span>Back</span>
-                                    </button>
-                                </div>
-
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 my-5">
-                                    <div class="bg-white/10 backdrop-blur-sm p-4 rounded-2xl border border-white/15">
-                                        <span class="inline-block px-2.5 py-0.5 rounded bg-jacos-gold text-jacos-indigo font-heading font-extrabold text-[11px] uppercase">
-                                            Preschool (P1 &amp; P2)
-                                        </span>
-                                        <p class="font-heading font-bold text-sm mt-2">Ages 2.5 – 4 Years</p>
-                                        <p class="text-xs text-white/80 mt-1">Mon–Fri (08:00 – 11:00 WIB). Sensory exploration, motor skills &amp; socialization.</p>
-                                    </div>
-                                    <div class="bg-white/10 backdrop-blur-sm p-4 rounded-2xl border border-white/15">
-                                        <span class="inline-block px-2.5 py-0.5 rounded bg-jacos-gold text-jacos-indigo font-heading font-extrabold text-[11px] uppercase">
-                                            Kindergarten (K1 &amp; K2)
-                                        </span>
-                                        <p class="font-heading font-bold text-sm mt-2">Ages 4 – 6 Years</p>
-                                        <p class="text-xs text-white/80 mt-1">Mon–Fri (07:30 – 12:15 WIB). Phonics, numeracy, Tahfiz &amp; primary readiness.</p>
-                                    </div>
-                                </div>
-
-                                <h4 class="font-heading font-bold text-xs uppercase tracking-widest text-jacos-gold mb-3">What Your Child Will Experience:</h4>
-                                <ul class="space-y-2.5 text-xs sm:text-sm text-white/95">
-                                    <li class="flex items-start gap-2.5">
-                                        <i class="ph-fill ph-check-circle text-jacos-gold text-lg shrink-0 mt-0.5"></i>
-                                        <span><strong>Islamic Habit &amp; Daily Du'a:</strong> Joyful introduction to Juz 30 short Surahs, Prophetic stories, and noble daily etiquette.</span>
-                                    </li>
-                                    <li class="flex items-start gap-2.5">
-                                        <i class="ph-fill ph-check-circle text-jacos-gold text-lg shrink-0 mt-0.5"></i>
-                                        <span><strong>Trilingual Exposure:</strong> Natural daily communication in English, Arabic, and Bahasa Indonesia.</span>
-                                    </li>
-                                    <li class="flex items-start gap-2.5">
-                                        <i class="ph-fill ph-check-circle text-jacos-gold text-lg shrink-0 mt-0.5"></i>
-                                        <span><strong>Play Based &amp; Sensory Spaces:</strong> Smart classrooms, indoor/outdoor playgrounds, and Little Gardeners Green Project.</span>
-                                    </li>
-                                </ul>
-                            </div>
-
-                            <div class="pt-4 border-t border-white/20 flex items-center justify-between">
-                                <span class="text-xs text-white/80">Duren Sawit Campus, East Jakarta</span>
-                                <a href="#footer-contact" onclick="event.stopPropagation();" class="px-5 py-2.5 rounded-xl bg-jacos-gold hover:bg-jacos-goldLight1 text-jacos-indigo font-heading font-extrabold text-xs uppercase tracking-wider shadow-lg transition-all flex items-center gap-1.5">
-                                    <span>Book Trial Class</span>
-                                    <i class="ph-bold ph-arrow-right"></i>
-                                </a>
-                            </div>
-                        </div>
-
-                    </div>
+                <div class="relative z-10 flex items-center justify-between gap-4">
+                    <span class="px-4 py-2 rounded-full bg-jacos-gold text-jacos-indigo font-heading font-extrabold text-xs uppercase tracking-wider shadow">
+                        AGES 2.5 – 6 YEARS
+                    </span>
+                    <button type="button"
+                            onclick="document.getElementById('stage-card-early').classList.add('is-flipped')"
+                            class="px-5 py-2.5 rounded-full bg-white/20 hover:bg-jacos-gold hover:text-jacos-indigo backdrop-blur-md border border-white/40 text-white font-heading font-bold text-xs sm:text-sm inline-flex items-center gap-2 transition-all cursor-pointer shadow-lg">
+                        <i class="ph-bold ph-arrows-clockwise text-base"></i>
+                        <span>Learn more</span>
+                    </button>
                 </div>
 
-                <!-- RIGHT CARD: PRIMARY SCHOOL -->
-                <div id="primary-flip-card" class="reveal-on-scroll reveal-delay-200 flip-card-perspective h-[560px] sm:h-[580px] cursor-pointer group" onclick="toggleFlipCard('primary-flip-card')">
-                    <div class="flip-card-inner shadow-editorial">
-                        
-                        <!-- FRONT OF RIGHT CARD -->
-                        <div class="flip-card-front bg-slate-900 border border-slate-200 flex flex-col justify-between">
-                            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1000&q=85" 
-                                 alt="JACOS Primary School" 
-                                 class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                                 onerror="this.src='https://placehold.co/800x600/2F3181/FFFFFF?text=JACOS+Primary+School'">
-                            <div class="absolute inset-0 bg-gradient-to-t from-jacos-indigo via-jacos-blue/45 to-black/25"></div>
-
-                            <div class="relative z-10 p-7 sm:p-9 flex items-center justify-between">
-                                <span class="px-4 py-1.5 rounded-full bg-jacos-indigo text-jacos-gold border border-jacos-gold/50 font-heading font-extrabold text-xs uppercase tracking-wider shadow">
-                                    Ages 6 – 12 Years (Grades 1–6)
-                                </span>
-                                <span class="px-3.5 py-1.5 rounded-full bg-white/20 backdrop-blur-md text-white font-heading font-bold text-xs flex items-center gap-1.5 border border-white/30 group-hover:bg-jacos-gold group-hover:text-jacos-indigo transition-colors">
-                                    <i class="ph-bold ph-arrows-clockwise text-sm"></i>
-                                    <span>Learn more</span>
-                                </span>
-                            </div>
-
-                            <div class="relative z-10 p-7 sm:p-9 text-white">
-                                <span class="text-xs font-heading font-bold uppercase tracking-[0.2em] text-jacos-gold">
-                                    World Class Islamic Elementary
-                                </span>
-                                <h3 class="font-heading font-extrabold text-3xl sm:text-4xl mt-2 leading-tight">
-                                    Primary School
-                                </h3>
-                                <p class="text-white/90 text-sm sm:text-base mt-3 leading-relaxed line-clamp-3">
-                                    Empowering young Muslim scholars with an Islamic Integrated Curriculum, STEAM innovation, international Olympiad coaching, and confident global communication.
-                                </p>
-                                <div class="mt-6 pt-5 border-t border-white/20 flex items-center justify-between">
-                                    <span class="font-heading font-bold text-xs uppercase tracking-widest text-jacos-goldLight1">
-                                        STEAM &bull; Tahfiz &bull; Global Olympiad
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- BACK OF RIGHT CARD -->
-                        <div class="flip-card-back bg-gradient-to-br from-jacos-indigo via-jacos-indigoLight1 to-jacos-blue text-white p-7 sm:p-10 flex flex-col justify-between border-4 border-jacos-gold">
-                            <div>
-                                <div class="flex items-center justify-between border-b border-white/20 pb-4">
-                                    <div>
-                                        <span class="text-xs font-heading font-bold uppercase tracking-widest text-jacos-gold">Program Details</span>
-                                        <h3 class="font-heading font-extrabold text-2xl sm:text-3xl mt-0.5">JACOS Primary School</h3>
-                                    </div>
-                                    <button type="button" class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white font-heading font-bold text-xs flex items-center gap-1.5 transition-colors">
-                                        <i class="ph-bold ph-arrow-u-up-left"></i>
-                                        <span>Back</span>
-                                    </button>
-                                </div>
-
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 my-5">
-                                    <div class="bg-white/10 backdrop-blur-sm p-4 rounded-2xl border border-white/15">
-                                        <span class="inline-block px-2.5 py-0.5 rounded bg-jacos-gold text-jacos-indigo font-heading font-extrabold text-[11px] uppercase">
-                                            STEAM &amp; Global Partner
-                                        </span>
-                                        <p class="text-xs text-white/80 mt-1">Intensive preparation for International Science, Math &amp; English Olympiads.</p>
-                                    </div>
-                                    <div class="bg-white/10 backdrop-blur-sm p-4 rounded-2xl border border-white/15">
-                                        <span class="inline-block px-2.5 py-0.5 rounded bg-jacos-gold text-jacos-indigo font-heading font-extrabold text-[11px] uppercase">
-                                            Character &amp; Community
-                                        </span>
-                                        <p class="font-heading font-bold text-sm mt-2">JACOS House System</p>
-                                        <p class="text-xs text-white/80 mt-1">Cross-grade mentorship, teamwork, healthy competition &amp; Islamic leadership.</p>
-                                    </div>
-                                </div>
-
-                                <h4 class="font-heading font-bold text-xs uppercase tracking-widest text-jacos-gold mb-3">Primary School Excellence:</h4>
-                                <ul class="space-y-2.5 text-xs sm:text-sm text-white/95">
-                                    <li class="flex items-start gap-2.5">
-                                        <i class="ph-fill ph-check-circle text-jacos-gold text-lg shrink-0 mt-0.5"></i>
-                                        <span><strong>Qur'anic &amp; Akhlaq Foundation:</strong> Structured Tahfiz progression, Fiqh of daily life, and Islamic civilization studies.</span>
-                                    </li>
-                                    <li class="flex items-start gap-2.5">
-                                        <i class="ph-fill ph-check-circle text-jacos-gold text-lg shrink-0 mt-0.5"></i>
-                                        <span><strong>STEAM &amp; Smart Classrooms:</strong> Hands-on Science, Technology, Engineering, Arts, and Mathematics in modern labs.</span>
-                                    </li>
-                                    <li class="flex items-start gap-2.5">
-                                        <i class="ph-fill ph-check-circle text-jacos-gold text-lg shrink-0 mt-0.5"></i>
-                                        <span><strong>Trilingual Proficiency:</strong> Active mastery of English, Arabic, and Bahasa Indonesia for global presentations.</span>
-                                    </li>
-                                </ul>
-                            </div>
-
-                            <div class="pt-4 border-t border-white/20 flex items-center justify-between">
-                                <span class="text-xs text-white/80">Grades 1 – 6 • Full Day Program</span>
-                                <a href="#footer-contact" onclick="event.stopPropagation();" class="px-5 py-2.5 rounded-xl bg-jacos-gold hover:bg-jacos-goldLight1 text-jacos-indigo font-heading font-extrabold text-xs uppercase tracking-wider shadow-lg transition-all flex items-center gap-1.5">
-                                    <span>Enquire Admission</span>
-                                    <i class="ph-bold ph-arrow-right"></i>
-                                </a>
-                            </div>
-                        </div>
-
+                <div class="relative z-10 mt-auto">
+                    <span class="text-jacos-gold font-heading font-extrabold text-xs uppercase tracking-[0.16em]">
+                        EARLY CHILDHOOD EDUCATION
+                    </span>
+                    <h3 class="font-heading font-extrabold text-3xl sm:text-4xl text-white mt-1.5">
+                        Preschool &amp; Kindergarten
+                    </h3>
+                    <p class="text-white/90 text-sm sm:text-base leading-relaxed mt-3">
+                        Building a joyful foundation of Islamic faith, noble manners (Adab), sensory discovery, and trilingual readiness in a warm, play based environment.
+                    </p>
+                    <div class="mt-6 pt-4 border-t border-white/20 text-jacos-gold font-heading font-extrabold text-xs uppercase tracking-widest">
+                        PRESCHOOL (P1–P2) &bull; KINDERGARTEN (K1–K2)
                     </div>
                 </div>
-
             </div>
+
+            <!-- SISI BELAKANG -->
+            <div class="jacos-stage-face jacos-stage-back bg-gradient-to-br from-jacos-indigo via-jacos-indigo to-jacos-blue p-7 sm:p-10 text-white border-2 border-jacos-gold flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between gap-4 pb-4 border-b border-white/15">
+                        <span class="px-3.5 py-1.5 rounded-full bg-jacos-gold text-jacos-indigo font-heading font-extrabold text-xs uppercase tracking-wider">
+                            Preschool &amp; Kindergarten
+                        </span>
+                        <button type="button"
+                                onclick="document.getElementById('stage-card-early').classList.remove('is-flipped')"
+                                class="px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 text-white font-heading font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer">
+                            <i class="ph-bold ph-arrow-u-up-left"></i>
+                            <span>Back</span>
+                        </button>
+                    </div>
+
+                    <h4 class="font-heading font-extrabold text-2xl sm:text-3xl text-jacos-gold mt-5">
+                        Key Learning Pillars
+                    </h4>
+                    <p class="text-white/85 text-sm mt-2 leading-relaxed">
+                        Dirancang khusus untuk menumbuhkan rasa ingin tahu, kemandirian, dan kecintaan anak pada Al-Qur'an sejak usia dini.
+                    </p>
+
+                    <ul class="mt-5 space-y-3 text-sm text-white/95">
+                        <li class="flex items-center gap-3">
+                            <i class="ph-fill ph-check-circle text-jacos-gold text-lg shrink-0"></i>
+                            <span>Islamic Habit, Daily Du'a &amp; Juz 30 Tahfiz Foundation</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="ph-fill ph-check-circle text-jacos-gold text-lg shrink-0"></i>
+                            <span>Montessori-Inspired Sensory &amp; Motoric Play</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="ph-fill ph-check-circle text-jacos-gold text-lg shrink-0"></i>
+                            <span>Trilingual Immersion (English, Arabic &amp; Bahasa Indonesia)</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="pt-5 border-t border-white/15 flex flex-wrap items-center gap-3">
+                    <a href="https://wa.me/6282140000477?text=Assalamu'alaikum%20JACOS,%20saya%20ingin%20mendaftar%20Book%20a%20Trial%20Class%20untuk%20Preschool/Kindergarten."
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="flex-1 py-3.5 px-5 rounded-xl bg-jacos-gold hover:bg-jacos-goldLight1 text-jacos-indigo font-heading font-extrabold text-xs uppercase tracking-wider text-center inline-flex items-center justify-center gap-2 shadow-lg transition-all">
+                        <span>Book a Trial Class</span>
+                        <i class="ph-bold ph-whatsapp-logo text-base"></i>
+                    </a>
+                    <a href="{{ url('/admission') }}"
+                       class="flex-1 py-3.5 px-5 rounded-xl bg-white/15 hover:bg-white hover:text-jacos-indigo text-white border border-white/30 font-heading font-extrabold text-xs uppercase tracking-wider text-center inline-flex items-center justify-center gap-2 transition-all">
+                        <span>Enquire Admission</span>
+                        <i class="ph-bold ph-arrow-right text-base"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARD 2: PRIMARY SCHOOL -->
+    <div id="stage-card-primary" class="jacos-stage-card jacos-stage-perspective reveal-on-scroll reveal-delay-200 h-[500px] sm:h-[540px]">
+        <div class="jacos-stage-inner shadow-editorial rounded-[2.25rem]">
+
+            <!-- SISI DEPAN: hanya tombol Learn More yang membalik kartu -->
+            <div class="jacos-stage-face jacos-stage-front bg-slate-900 flex flex-col justify-between p-7 sm:p-10 text-white">
+                <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1000&q=80"
+                     alt="Primary School"
+                     class="absolute inset-0 w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-jacos-indigo via-jacos-indigo/55 to-black/30"></div>
+
+                <div class="relative z-10 flex items-center justify-between gap-4">
+                    <span class="px-4 py-2 rounded-full bg-jacos-gold text-jacos-indigo font-heading font-extrabold text-xs uppercase tracking-wider shadow">
+                        AGES 6 – 12 YEARS
+                    </span>
+                    <button type="button"
+                            onclick="document.getElementById('stage-card-primary').classList.add('is-flipped')"
+                            class="px-5 py-2.5 rounded-full bg-white/20 hover:bg-jacos-gold hover:text-jacos-indigo backdrop-blur-md border border-white/40 text-white font-heading font-bold text-xs sm:text-sm inline-flex items-center gap-2 transition-all cursor-pointer shadow-lg">
+                        <i class="ph-bold ph-arrows-clockwise text-base"></i>
+                        <span>Learn more</span>
+                    </button>
+                </div>
+
+                <div class="relative z-10 mt-auto">
+                    <span class="text-jacos-gold font-heading font-extrabold text-xs uppercase tracking-[0.16em]">
+                        GLOBAL ELEMENTARY EDUCATION
+                    </span>
+                    <h3 class="font-heading font-extrabold text-3xl sm:text-4xl text-white mt-1.5">
+                        Primary School
+                    </h3>
+                    <p class="text-white/90 text-sm sm:text-base leading-relaxed mt-3">
+                        Empowering future Muslim leaders through rigorous international STEAM academics, Qur'anic Tahfiz, and personalized talent incubation.
+                    </p>
+                    <div class="mt-6 pt-4 border-t border-white/20 text-jacos-gold font-heading font-extrabold text-xs uppercase tracking-widest">
+                        PRIMARY GRADES 1 – 6 &bull; CAMBRIDGE &amp; NATIONAL CURRICULUM
+                    </div>
+                </div>
+            </div>
+
+            <!-- SISI BELAKANG -->
+            <div class="jacos-stage-face jacos-stage-back bg-gradient-to-br from-jacos-indigo via-jacos-indigo to-jacos-blue p-7 sm:p-10 text-white border-2 border-jacos-gold flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between gap-4 pb-4 border-b border-white/15">
+                        <span class="px-3.5 py-1.5 rounded-full bg-jacos-gold text-jacos-indigo font-heading font-extrabold text-xs uppercase tracking-wider">
+                            Primary School (Grades 1–6)
+                        </span>
+                        <button type="button"
+                                onclick="document.getElementById('stage-card-primary').classList.remove('is-flipped')"
+                                class="px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 text-white font-heading font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer">
+                            <i class="ph-bold ph-arrow-u-up-left"></i>
+                            <span>Back</span>
+                        </button>
+                    </div>
+
+                    <h4 class="font-heading font-extrabold text-2xl sm:text-3xl text-jacos-gold mt-5">
+                        Primary Excellence Highlights
+                    </h4>
+                    <p class="text-white/85 text-sm mt-2 leading-relaxed">
+                        Memadukan kurikulum akademik berstandar global dengan pembinaan kepemimpinan Islam dan penguasaan teknologi masa depan.
+                    </p>
+
+                    <ul class="mt-5 space-y-3 text-sm text-white/95">
+                        <li class="flex items-center gap-3">
+                            <i class="ph-fill ph-check-circle text-jacos-gold text-lg shrink-0"></i>
+                            <span>Integrated Global STEAM, Coding &amp; Robotics Lab</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="ph-fill ph-check-circle text-jacos-gold text-lg shrink-0"></i>
+                            <span>Structured Tahfiz Al-Qur'an &amp; Islamic Character Building</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="ph-fill ph-check-circle text-jacos-gold text-lg shrink-0"></i>
+                            <span>Public Speaking, Entrepreneurship &amp; Global Diplomacy</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="pt-5 border-t border-white/15 flex flex-wrap items-center gap-3">
+                    <a href="https://wa.me/6282140000477?text=Assalamu'alaikum%20JACOS,%20saya%20ingin%20mendaftar%20Book%20a%20Trial%20Class%20untuk%20Primary%20School."
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="flex-1 py-3.5 px-5 rounded-xl bg-jacos-gold hover:bg-jacos-goldLight1 text-jacos-indigo font-heading font-extrabold text-xs uppercase tracking-wider text-center inline-flex items-center justify-center gap-2 shadow-lg transition-all">
+                        <span>Book a Trial Class</span>
+                        <i class="ph-bold ph-whatsapp-logo text-base"></i>
+                    </a>
+                    <a href="{{ url('/admission') }}"
+                       class="flex-1 py-3.5 px-5 rounded-xl bg-white/15 hover:bg-white hover:text-jacos-indigo text-white border border-white/30 font-heading font-extrabold text-xs uppercase tracking-wider text-center inline-flex items-center justify-center gap-2 transition-all">
+                        <span>Enquire Admission</span>
+                        <i class="ph-bold ph-arrow-right text-base"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
         </div>
     </section>
 
@@ -970,6 +1091,192 @@
     </section>
 
 
+<!-- ==========================================================================
+     SECTION 4.5: MASCOTS & HOUSES (AFTER VISION & MISSION)
+     ========================================================================== -->
+<section class="py-20 lg:py-28 bg-white relative overflow-hidden">
+    <div class="max-w-[1360px] mx-auto px-6 sm:px-10 lg:px-16">
+
+        <div class="reveal-on-scroll text-center max-w-3xl mx-auto mb-14">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-jacos-gold/30 text-jacos-indigo font-heading font-extrabold text-xs uppercase tracking-widest mb-3">
+                <i class="ph-fill ph-shield-star text-jacos-blue"></i>
+                <span>JACOS Spirit &amp; House Guardians</span>
+            </span>
+            <h2 class="font-heading font-extrabold text-3xl sm:text-5xl text-jacos-indigo">
+                Meet Our <span class="text-jacos-blue">Mascots &amp; Houses</span>
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base mt-3">
+                Setiap karakter mencerminkan nilai keunggulan, keberanian, kebijaksanaan, dan semangat persaudaraan siswa Jakarta Cosmopolite Islamic School.
+            </p>
+        </div>
+
+        <!-- 1. CARD BESAR / LEBAR DI ATAS: JEBEE & JEBOO -->
+        <div class="reveal-on-scroll reveal-delay-100 rounded-[2.5rem] bg-gradient-to-r from-jacos-indigo via-jacos-indigo to-jacos-blue p-8 sm:p-12 lg:p-14 text-white border-2 border-jacos-gold shadow-editorial mb-8 relative overflow-hidden group">
+            <div class="absolute -right-20 -top-20 w-80 h-80 rounded-full bg-jacos-gold/10 blur-2xl pointer-events-none"></div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 relative z-10">
+                <div class="lg:col-span-4 flex justify-center">
+                    <div class="w-48 h-48 sm:w-56 sm:h-56 rounded-full bg-white/10 backdrop-blur-md border-4 border-jacos-gold p-5 flex items-center justify-center shadow-2xl group-hover:scale-105 transition-transform duration-500">
+                        <img src="{{ asset('Asset/Mascot/Jebee&Jeboo.png') }}"
+                             onerror="this.src='{{ asset('Asset/LOGO-JACOS.png') }}'"
+                             alt="Jebee & Jeboo"
+                             class="w-full h-full object-contain drop-shadow-xl">
+                    </div>
+                </div>
+                <div class="lg:col-span-8 text-center lg:text-left">
+                    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-jacos-gold text-jacos-indigo font-heading font-extrabold text-xs uppercase tracking-widest mb-4">
+                        <i class="ph-fill ph-crown"></i>
+                        <span>Official School Mascots</span>
+                    </span>
+                    <h3 class="font-heading font-extrabold text-3xl sm:text-5xl text-white tracking-tight">
+                        Jebee &amp; <span class="text-jacos-gold">Jeboo</span>
+                    </h3>
+                    <p class="text-white/85 text-sm sm:text-base leading-relaxed mt-4 max-w-2xl">
+                        Simbol utama keceriaan, adab Islami, dan semangat eksplorasi tanpa batas di Jakarta Cosmopolite Islamic School. Jebee &amp; Jeboo menyambut setiap siswa untuk tumbuh menjadi pemimpin dunia yang berakhlak mulia.
+                    </p>
+                    <div class="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                        <span class="px-4 py-2 rounded-xl bg-white/10 border border-white/20 font-heading font-bold text-xs text-jacos-gold">
+                            &bull; Noble Adab &amp; Faith
+                        </span>
+                        <span class="px-4 py-2 rounded-xl bg-white/10 border border-white/20 font-heading font-bold text-xs text-jacos-gold">
+                            &bull; Joyful Discovery
+                        </span>
+                        <span class="px-4 py-2 rounded-xl bg-white/10 border border-white/20 font-heading font-bold text-xs text-jacos-gold">
+                            &bull; Global Brotherhood
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. EMPAT CARD DI BAWAHNYA: BEARIE, GLEE, FOPPY, ROARIE -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+
+            <!-- Card 1: Bearie (Jade Grizzly) -->
+            <div class="reveal-on-scroll reveal-delay-200 rounded-[2rem] bg-gradient-to-b from-[#064E3B] to-[#047857] p-7 text-white border-2 border-emerald-400/40 shadow-editorial flex flex-col justify-between group hover:-translate-y-2 transition-all duration-300">
+                <div>
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="px-3.5 py-1 rounded-full bg-emerald-300 text-emerald-950 font-heading font-extrabold text-[10px] uppercase tracking-wider">
+                            Jade Grizzly
+                        </span>
+                        <i class="ph-fill ph-tree-evergreen text-emerald-300 text-2xl"></i>
+                    </div>
+                    <div class="w-28 h-28 mx-auto rounded-full bg-white/10 border-2 border-emerald-300 p-3 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <img src="{{ asset('Asset/Mascot/Bearie.png') }}"
+                             onerror="this.src='{{ asset('Asset/LOGO-JACOS.png') }}'"
+                             alt="Bearie - Jade Grizzly"
+                             class="w-full h-full object-contain">
+                    </div>
+                    <h4 class="font-heading font-extrabold text-2xl text-center text-white">
+                        Bearie
+                    </h4>
+                    <p class="text-center text-emerald-200 font-heading font-bold text-xs uppercase tracking-widest mt-1">
+                        Jade Grizzly
+                    </p>
+                    <p class="text-white/85 text-xs sm:text-sm text-center leading-relaxed mt-3">
+                        Melambangkan ketangguhan, kepedulian terhadap sesama, serta keteguhan hati dalam menjaga nilai-nilai kebaikan.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-white/15 text-center font-heading font-bold text-[11px] uppercase tracking-widest text-emerald-300">
+                    Resilience &amp; Empathy
+                </div>
+            </div>
+
+            <!-- Card 2: Glee (Strom Eagle) -->
+            <div class="reveal-on-scroll reveal-delay-300 rounded-[2rem] bg-gradient-to-b from-[#1E3A8A] to-[#0D72B5] p-7 text-white border-2 border-sky-300/40 shadow-editorial flex flex-col justify-between group hover:-translate-y-2 transition-all duration-300">
+                <div>
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="px-3.5 py-1 rounded-full bg-sky-300 text-slate-950 font-heading font-extrabold text-[10px] uppercase tracking-wider">
+                            Strom Eagle
+                        </span>
+                        <i class="ph-fill ph-wind text-sky-300 text-2xl"></i>
+                    </div>
+                    <div class="w-28 h-28 mx-auto rounded-full bg-white/10 border-2 border-sky-300 p-3 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <img src="{{ asset('Asset/Mascot/Glee.png') }}"
+                             onerror="this.src='{{ asset('Asset/LOGO-JACOS.png') }}'"
+                             alt="Glee - Strom Eagle"
+                             class="w-full h-full object-contain">
+                    </div>
+                    <h4 class="font-heading font-extrabold text-2xl text-center text-white">
+                        Glee
+                    </h4>
+                    <p class="text-center text-sky-200 font-heading font-bold text-xs uppercase tracking-widest mt-1">
+                        Strom Eagle
+                    </p>
+                    <p class="text-white/85 text-xs sm:text-sm text-center leading-relaxed mt-3">
+                        Melambangkan visi jauh ke depan, ketajaman berpikir kritis, dan semangat terbang tinggi meraih ilmu pengetahuan.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-white/15 text-center font-heading font-bold text-[11px] uppercase tracking-widest text-sky-300">
+                    Vision &amp; Wisdom
+                </div>
+            </div>
+
+            <!-- Card 3: Foppy (Cinder Hollow) -->
+            <div class="reveal-on-scroll reveal-delay-400 rounded-[2rem] bg-gradient-to-b from-[#B45309] to-[#D97706] p-7 text-white border-2 border-amber-300/50 shadow-editorial flex flex-col justify-between group hover:-translate-y-2 transition-all duration-300">
+                <div>
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="px-3.5 py-1 rounded-full bg-amber-200 text-amber-950 font-heading font-extrabold text-[10px] uppercase tracking-wider">
+                            Cinder Hollow
+                        </span>
+                        <i class="ph-fill ph-fire text-amber-200 text-2xl"></i>
+                    </div>
+                    <div class="w-28 h-28 mx-auto rounded-full bg-white/10 border-2 border-amber-200 p-3 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <img src="{{ asset('Asset/Mascot/Foppy.png') }}"
+                             onerror="this.src='{{ asset('Asset/LOGO-JACOS.png') }}'"
+                             alt="Foppy - Cinder Hollow"
+                             class="w-full h-full object-contain">
+                    </div>
+                    <h4 class="font-heading font-extrabold text-2xl text-center text-white">
+                        Foppy
+                    </h4>
+                    <p class="text-center text-amber-100 font-heading font-bold text-xs uppercase tracking-widest mt-1">
+                        Cinder Hollow
+                    </p>
+                    <p class="text-white/85 text-xs sm:text-sm text-center leading-relaxed mt-3">
+                        Melambangkan kecerdikan, kreativitas inovatif, serta kemampuan beradaptasi dan memecahkan masalah dengan cerdas.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-white/15 text-center font-heading font-bold text-[11px] uppercase tracking-widest text-amber-200">
+                    Creativity &amp; Agility
+                </div>
+            </div>
+
+            <!-- Card 4: Roarie (Thunder Roar) -->
+            <div class="reveal-on-scroll reveal-delay-500 rounded-[2rem] bg-gradient-to-b from-[#991B1B] to-[#DC2626] p-7 text-white border-2 border-jacos-gold/60 shadow-editorial flex flex-col justify-between group hover:-translate-y-2 transition-all duration-300">
+                <div>
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="px-3.5 py-1 rounded-full bg-jacos-gold text-jacos-indigo font-heading font-extrabold text-[10px] uppercase tracking-wider">
+                            Thunder Roar
+                        </span>
+                        <i class="ph-fill ph-lightning text-jacos-gold text-2xl"></i>
+                    </div>
+                    <div class="w-28 h-28 mx-auto rounded-full bg-white/10 border-2 border-jacos-gold p-3 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <img src="{{ asset('Asset/Mascot/Roarie.png') }}"
+                             onerror="this.src='{{ asset('Asset/LOGO-JACOS.png') }}'"
+                             alt="Roarie - Thunder Roar"
+                             class="w-full h-full object-contain">
+                    </div>
+                    <h4 class="font-heading font-extrabold text-2xl text-center text-white">
+                        Roarie
+                    </h4>
+                    <p class="text-center text-jacos-gold font-heading font-bold text-xs uppercase tracking-widest mt-1">
+                        Thunder Roar
+                    </p>
+                    <p class="text-white/85 text-xs sm:text-sm text-center leading-relaxed mt-3">
+                        Melambangkan keberanian memimpin di garis depan, kepercayaan diri yang kuat, dan semangat membela kebenaran.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-white/15 text-center font-heading font-bold text-[11px] uppercase tracking-widest text-jacos-gold">
+                    Courage &amp; Leadership
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
     <!-- ==========================================================================
          SECTION 5: PROGRAMS FOR OUTSTANDING GENERATIONS (5 EXPANDING CARDS)
          ========================================================================== -->
@@ -1226,31 +1533,29 @@
     <section id="celebrating-individuality" class="py-24 lg:py-28 nhs-watermark-bg relative overflow-hidden select-none border-t border-slate-200/80">
         
         <!-- 6.1 Top Centered Crest, Title & Subtitle -->
-        <div class="reveal-on-scroll max-w-3xl mx-auto px-6 text-center mb-14 lg:mb-16 relative z-10">
+        <div class="reveal-on-scroll max-w-3xl mx-auto px-6 text-center mb-10 relative z-10">
             <div class="inline-flex justify-center mb-4">
                 <img src="{{ asset('Asset/LOGO-JACOS.png') }}" alt="Logo JACOS" class="w-16 h-16 object-contain transition-transform duration-300 group-hover:scale-105">
             </div>
-
             <h2 class="font-heading font-extrabold text-3xl sm:text-5xl text-jacos-indigo tracking-tight">
                 Celebrating Individuality
             </h2>
-
             <p class="font-body text-slate-700 text-sm sm:text-base leading-relaxed mt-4 max-w-2xl mx-auto">
                 We value and celebrate the unique potential of every individual at Jakarta Cosmopolite Islamic School. We are a community that embraces our differences and collectively nurtures each other.
             </p>
         </div>
 
-        <!-- 6.2 Alternating Portrait & Square Framed Cards Carousel -->
-        <div class="reveal-on-scroll reveal-delay-100 relative w-full overflow-hidden py-4">
-            <div id="indiv-carousel-Viewport" class="w-full flex justify-center items-center">
-                <div id="indiv-cards-track" class="indiv-carousel-track flex items-center justify-center gap-5 sm:gap-7 px-4">
-                    <!-- Populated dynamically via JS -->
+        <!-- 6.2 Stepped Portrait Framed Cards Carousel (Connected to CSS & JS) -->
+        <div class="reveal-on-scroll reveal-delay-100 relative w-full overflow-hidden py-4 z-10">
+            <div id="indiv-carousel-Viewport">
+                <div id="indiv-cards-track">
+                    <!-- Populated dynamically via JS renderIndividualityCarousel() -->
                 </div>
             </div>
         </div>
 
         <!-- 6.3 Bottom Bar: Centered "See More" Redirect + Right Arrow Controls -->
-        <div class="reveal-on-scroll reveal-delay-200 max-w-[1280px] mx-auto px-6 sm:px-12 mt-12 relative flex items-center justify-center">
+        <div class="reveal-on-scroll reveal-delay-200 max-w-[1280px] mx-auto px-6 sm:px-12 mt-8 relative flex items-center justify-center z-10">
             <a href="{{ route('individuality') }}" class="group flex flex-col items-center focus:outline-none">
                 <span class="font-heading font-extrabold text-sm sm:text-base text-jacos-indigo group-hover:text-jacos-blue transition-colors pb-3 px-8 flex items-center gap-2">
                     <span>See More</span>
@@ -1259,14 +1564,16 @@
                 <span class="w-44 sm:w-52 h-[2px] bg-jacos-blue group-hover:bg-jacos-gold transition-colors"></span>
             </a>
 
-            <div class="absolute right-6 sm:right-12 flex items-center gap-5">
-                <button type="button" onclick="shiftIndividualityCarousel(-1)" class="p-2 text-jacos-indigo hover:text-jacos-blue transition-transform hover:-translate-x-1 focus:outline-none" aria-label="Previous Profile">
-                    <i class="ph-bold ph-arrow-left text-xl"></i>
-                </button>
-                <button type="button" onclick="shiftIndividualityCarousel(1)" class="p-2 text-jacos-indigo hover:text-jacos-blue transition-transform hover:translate-x-1 focus:outline-none" aria-label="Next Profile">
-                    <i class="ph-bold ph-arrow-right text-xl"></i>
-                </button>
-            </div>
+            @if(!empty($profiles) && count($profiles) > 1)
+                <div class="absolute right-6 sm:right-12 flex items-center gap-5">
+                    <button type="button" onclick="shiftIndividualityCarousel(-1)" class="p-2 text-jacos-indigo hover:text-jacos-blue transition-transform hover:-translate-x-1 focus:outline-none" aria-label="Previous Profile">
+                        <i class="ph-bold ph-arrow-left text-xl"></i>
+                    </button>
+                    <button type="button" onclick="shiftIndividualityCarousel(1)" class="p-2 text-jacos-indigo hover:text-jacos-blue transition-transform hover:translate-x-1 focus:outline-none" aria-label="Next Profile">
+                        <i class="ph-bold ph-arrow-right text-xl"></i>
+                    </button>
+                </div>
+            @endif
         </div>
 
         <!-- 6.4 Student / Teacher Profile Detail Modal -->
@@ -1392,17 +1699,17 @@
                     <h4 class="font-heading font-bold text-xs uppercase tracking-[0.2em] text-jacos-gold">Educational Stages</h4>
                     <ul class="space-y-2.5 text-sm text-white/80">
                         <li>
-                            <a href="#welcome-jacos" onclick="triggerPathwayFlip('preschool-flip-card', true)" class="hover:text-jacos-gold transition-colors">
+                            <a href="#welcome-jacos" class="hover:text-jacos-gold transition-colors">
                                 Preschool P1 &amp; P2 (2.5 – 4 Years)
                             </a>
                         </li>
                         <li>
-                            <a href="#welcome-jacos" onclick="triggerPathwayFlip('preschool-flip-card', true)" class="hover:text-jacos-gold transition-colors">
+                            <a href="#welcome-jacos" class="hover:text-jacos-gold transition-colors">
                                 Kindergarten K1 &amp; K2 (4 – 6 Years)
                             </a>
                         </li>
                         <li>
-                            <a href="#welcome-jacos" onclick="triggerPathwayFlip('primary-flip-card', true)" class="hover:text-jacos-gold transition-colors">
+                            <a href="#welcome-jacos" class="hover:text-jacos-gold transition-colors">
                                 Primary School (Grades 1 – 6)
                             </a>
                         </li>
@@ -1560,100 +1867,165 @@
         // 4. CELEBRATING INDIVIDUALITY CAROUSEL (MURNI DATA DARI ADMIN FILAMENT)
         // ----------------------------------------------------------------------
         const jacosIndividualityProfiles = @json($profiles ?? []);
-        let activeCenterProfileIndex = jacosIndividualityProfiles.length > 0
-            ? Math.floor(jacosIndividualityProfiles.length / 2)
-            : 0;
+        let activeCenterProfileIndex = 0;
         let isAnimating = false;
 
-        function renderIndividualityCarousel(slideDirection = 0) {
+        // Konfigurasi ukuran & posisi berjenjang (Tengah paling besar -> Kanan & Kiri mengecil bertahap)
+        function getSlotGeometry(offset) {
+            const isMobile = window.innerWidth < 768;
+            const abs = Math.abs(offset);
+            const dir = offset < 0 ? -1 : (offset > 0 ? 1 : 0);
+
+            const desktopSlots = {
+                0: { x: 0,   w: 270, h: 390, opacity: 1,    blur: 0,   z: 40 },
+                1: { x: 269, w: 220, h: 330, opacity: 0.92, blur: 0,   z: 30 },
+                2: { x: 485, w: 164, h: 270, opacity: 0.72, blur: 0.5, z: 20 },
+                3: { x: 653, w: 124, h: 210, opacity: 0.42, blur: 1.5, z: 10 },
+            };
+
+            const mobileSlots = {
+                0: { x: 0,   w: 190, h: 280, opacity: 1,    blur: 0,   z: 40 },
+                1: { x: 182, w: 150, h: 235, opacity: 0.90, blur: 0,   z: 30 },
+                2: { x: 326, w: 114, h: 190, opacity: 0.68, blur: 0.5, z: 20 },
+                3: { x: 438, w: 86,  h: 145, opacity: 0.38, blur: 1.5, z: 10 },
+            };
+
+            const table = isMobile ? mobileSlots : desktopSlots;
+            const slot = table[abs] || {
+                x: isMobile ? 540 : 810,
+                w: isMobile ? 70 : 100,
+                h: isMobile ? 120 : 170,
+                opacity: 0,
+                blur: 3,
+                z: 1,
+            };
+
+            return {
+                x: dir * slot.x,
+                w: slot.w,
+                h: slot.h,
+                opacity: slot.opacity,
+                blur: slot.blur,
+                z: slot.z,
+                pointerEvents: abs <= 3 ? 'auto' : 'none',
+            };
+        }
+
+        function applyCardGeometry(card, offset) {
+            const g = getSlotGeometry(offset);
+            card.style.width = `${g.w}px`;
+            card.style.height = `${g.h}px`;
+            card.style.transform = `translate3d(calc(-50% + ${g.x}px), -50%, 0)`;
+            card.style.opacity = String(g.opacity);
+            card.style.filter = g.blur > 0 ? `blur(${g.blur}px)` : 'none';
+            card.style.zIndex = String(g.z);
+            card.style.pointerEvents = g.pointerEvents;
+        }
+
+        function getCircularOffset(itemIndex, activeIndex, total) {
+            if (total <= 1) return 0;
+            let diff = itemIndex - activeIndex;
+            const half = Math.floor(total / 2);
+            while (diff > half) diff -= total;
+            while (diff < -half) diff += total;
+            // Jika jumlah data genap, pastikan sisi kanan-kiri konsisten
+            if (total % 2 === 0 && diff === -half) {
+                diff = half;
+            }
+            return diff;
+        }
+
+        function renderIndividualityCarousel(step = 0) {
             const track = document.getElementById('indiv-cards-track');
             if (!track) return;
 
             const total = jacosIndividualityProfiles.length;
 
-            // Jika belum ada data dari Admin Filament, tampilkan informasi kosong
+            // Jika belum ada data dari Admin, tampilkan pesan kosong
             if (total === 0) {
                 track.innerHTML = `
-                    <div class="py-12 px-8 text-center bg-white/80 rounded-3xl border border-dashed border-jacos-blue/40 max-w-md mx-auto">
-                        <p class="font-heading font-bold text-sm text-jacos-indigo">Belum ada data profil prestasi yang ditambahkan dari Admin.</p>
+                    <div class="h-full flex items-center justify-center px-4">
+                        <div class="py-12 px-8 text-center bg-white/80 rounded-3xl border border-dashed border-jacos-blue/40 max-w-md mx-auto">
+                            <p class="font-heading font-bold text-sm text-jacos-indigo">Belum ada data profil prestasi yang ditambahkan dari Admin.</p>
+                        </div>
                     </div>
                 `;
                 return;
             }
 
-            const offsets = [-3, -2, -1, 0, 1, 2, 3];
+            // Buat elemen kartu hanya sesuai jumlah data asli (tidak diduplikasi)
+            if (track.querySelectorAll('.indiv-portrait-card').length !== total) {
+                track.innerHTML = jacosIndividualityProfiles.map((profile, idx) => `
+                    <article data-card-index="${idx}"
+                             onclick="handleIndividualityCardClick(${idx})"
+                             class="indiv-portrait-card bg-[#0D72B5] border-[#2F3181] p-[6px] sm:p-[7px] border shadow-xl cursor-pointer group">
+                        <div class="relative w-full h-full overflow-hidden rounded-[1.6rem] bg-jacos-indigo">
+                            <img src="${profile.img}"
+                                 alt="${profile.name}"
+                                 class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105">
 
-            if (slideDirection !== 0) {
-                track.style.transition = 'transform 0.2s ease-out, opacity 0.2s ease-out';
-                track.style.transform = `translateX(${slideDirection * -60}px)`;
-                track.style.opacity = '0.4';
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent transition-colors duration-300"></div>
+
+                            <div class="absolute top-0 left-0 bg-[#0D72B5]/95 text-white px-1.5 py-2.5 shadow-md rounded-br-xl">
+                                <span class="indiv-vertical-tag block font-heading font-bold text-[10px] sm:text-[11px] tracking-wider uppercase text-jacos-gold">
+                                    ${profile.tag}
+                                </span>
+                            </div>
+
+                            <div class="absolute bottom-4 left-3 right-3 text-center">
+                                <h3 class="font-heading font-bold text-white text-xs sm:text-base tracking-wide drop-shadow truncate">
+                                    ${profile.name}
+                                </h3>
+                            </div>
+                        </div>
+                    </article>
+                `).join('');
             }
 
+            const cards = track.querySelectorAll('.indiv-portrait-card');
+
+            cards.forEach((card, idx) => {
+                const newOffset = getCircularOffset(idx, activeCenterProfileIndex, total);
+                const prevOffsetAttr = card.getAttribute('data-offset');
+                const prevOffset = prevOffsetAttr !== null ? parseInt(prevOffsetAttr, 10) : newOffset;
+
+                card.setAttribute('data-offset', String(newOffset));
+
+                // Jika kartu berputar dari ujung kiri ke ujung kanan (atau sebaliknya),
+                // masukkan secara halus dari sisi luar agar tidak melintas di depan kartu tengah
+                const isWrapping = (step > 0 && newOffset > prevOffset) || (step < 0 && newOffset < prevOffset);
+
+                if (isWrapping && total > 2) {
+                    const entryOffset = step > 0 ? newOffset + 1 : newOffset - 1;
+                    card.style.transition = 'none';
+                    applyCardGeometry(card, entryOffset);
+                    card.style.opacity = '0';
+                    void card.offsetWidth; // paksa reflow sebelum animasi masuk
+                    card.style.transition = '';
+                    applyCardGeometry(card, newOffset);
+                } else {
+                    card.style.transition = '';
+                    applyCardGeometry(card, newOffset);
+                }
+            });
+
             setTimeout(() => {
-                track.innerHTML = offsets.map(offset => {
-                    const itemIdx = (activeCenterProfileIndex + offset + total * 10) % total;
-                    const profile = jacosIndividualityProfiles[itemIdx];
-
-                    const isPortraitSlot = Math.abs(offset) % 2 === 0;
-                    const isEdgeFaded = Math.abs(offset) >= 3;
-                    const isSubtleDimmed = Math.abs(offset) === 1 && !isPortraitSlot;
-
-                    const sizeClasses = isPortraitSlot
-                        ? "w-[230px] sm:w-[265px] h-[340px] sm:h-[385px]"
-                        : "w-[185px] sm:w-[215px] h-[205px] sm:h-[235px]";
-
-                    const edgeOpacityClass = isEdgeFaded
-                        ? "opacity-35 hover:opacity-75 scale-95"
-                        : "opacity-100 hover:-translate-y-1.5 shadow-xl";
-
-                    const frameBgClass = isEdgeFaded
-                        ? "bg-[#9EC6E1]/60 border-[#6DAAD3]/50"
-                        : "bg-[#0D72B5] border-[#2F3181]";
-
-                    return `
-                        <article onclick="handleIndividualityCardClick(${offset}, ${itemIdx})" 
-                                 class="relative shrink-0 ${sizeClasses} ${edgeOpacityClass} ${frameBgClass} p-[7px] border transition-all duration-500 cursor-pointer group">
-                            
-                            <div class="relative w-full h-full overflow-hidden bg-jacos-indigo">
-                                <img src="${profile.img}" 
-                                     alt="${profile.name}" 
-                                     class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105">
-                                
-                                <div class="absolute inset-0 ${isSubtleDimmed ? 'bg-jacos-indigo/45 group-hover:bg-jacos-indigo/20' : 'bg-gradient-to-t from-black/80 via-black/15 to-transparent'} transition-colors duration-300"></div>
-
-                                <div class="absolute top-0 left-0 bg-[#0D72B5]/95 text-white px-1.5 py-2.5 shadow-md">
-                                    <span class="indiv-vertical-tag block font-heading font-bold text-[10px] sm:text-[11px] tracking-wider uppercase text-jacos-gold">
-                                        ${profile.tag}
-                                    </span>
-                                </div>
-
-                                <div class="absolute bottom-4 left-3 right-3 text-center">
-                                    <h3 class="font-heading font-bold text-white text-sm sm:text-base tracking-wide drop-shadow">
-                                        ${profile.name}
-                                    </h3>
-                                </div>
-                            </div>
-                        </article>
-                    `;
-                }).join('');
-
-                track.style.transition = 'transform 0.35s cubic-bezier(0.25, 1, 0.35, 1), opacity 0.35s ease';
-                track.style.transform = 'translateX(0px)';
-                track.style.opacity = '1';
                 isAnimating = false;
-            }, slideDirection !== 0 ? 180 : 0);
+            }, 450);
         }
 
         function shiftIndividualityCarousel(step) {
             const total = jacosIndividualityProfiles.length;
-            if (total === 0 || isAnimating) return;
+            if (total <= 1 || isAnimating) return;
             isAnimating = true;
 
             activeCenterProfileIndex = (activeCenterProfileIndex + step + total) % total;
             renderIndividualityCarousel(step);
         }
 
-        function handleIndividualityCardClick(offset, itemIdx) {
+        function handleIndividualityCardClick(itemIdx) {
+            const total = jacosIndividualityProfiles.length;
+            const offset = getCircularOffset(itemIdx, activeCenterProfileIndex, total);
             if (offset === 0) {
                 openIndividualityModal(itemIdx);
             } else {
@@ -1691,8 +2063,10 @@
             if (total === 0) return;
             const nextIndex = (activeCenterProfileIndex + step + total) % total;
             openIndividualityModal(nextIndex);
-            renderIndividualityCarousel();
+            renderIndividualityCarousel(step);
         }
+
+        window.addEventListener('resize', () => renderIndividualityCarousel(0));
 
         // ----------------------------------------------------------------------
         // 5. SMOOTH SCROLL-REVEAL ANIMATION CONTROLLER (INTERSECTION OBSERVER)

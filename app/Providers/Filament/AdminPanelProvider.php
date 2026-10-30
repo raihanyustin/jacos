@@ -251,6 +251,203 @@ class AdminPanelProvider extends PanelProvider
                 HTML)
                 
             )
+            ->renderHook(
+                \Filament\View\PanelsRenderHook::BODY_END,
+                fn (): string => \Illuminate\Support\Facades\Blade::render(<<<'HTML'
+                    <style>
+                        #jacos-admin-login-loader {
+                            position: fixed;
+                            inset: 0;
+                            z-index: 999999;
+                            display: none;
+                            align-items: center;
+                            justify-content: center;
+                            overflow: hidden;
+                            pointer-events: all;
+                        }
+                        #jacos-admin-login-loader.is-active {
+                            display: flex;
+                        }
+                        #jacos-admin-login-loader.is-PassThrough {
+                            pointer-events: none;
+                        }
+
+                        /* Tiga Lingkaran Background */
+                        .jacos-auth-circle {
+                            position: absolute;
+                            width: 150vmax;
+                            height: 150vmax;
+                            border-radius: 50%;
+                            transform: scale(0);
+                            transition: transform 0.65s cubic-bezier(0.77, 0, 0.175, 1);
+                            will-change: transform;
+                        }
+                        .jacos-auth-circle.c1 {
+                            background-color: #2F3181;
+                            transition-delay: 0s;
+                        }
+                        .jacos-auth-circle.c2 {
+                            background-color: #0D72B5;
+                            transition-delay: 0.08s;
+                        }
+                        .jacos-auth-circle.c3 {
+                            background: radial-gradient(circle, #1E205E 0%, #2F3181 100%);
+                            border: 6px solid #FFD225;
+                            transition-delay: 0.16s;
+                        }
+
+                        /* Status Lingkaran Membesar (Menutupi Halaman) */
+                        #jacos-admin-login-loader.circles-expanded .jacos-auth-circle {
+                            transform: scale(1);
+                        }
+
+                        /* Status Lingkaran Mengecil Duluan */
+                        #jacos-admin-login-loader.circles-shrinking .jacos-auth-circle.c3 {
+                            transition-delay: 0s;
+                            transform: scale(0);
+                        }
+                        #jacos-admin-login-loader.circles-shrinking .jacos-auth-circle.c2 {
+                            transition-delay: 0.08s;
+                            transform: scale(0);
+                        }
+                        #jacos-admin-login-loader.circles-shrinking .jacos-auth-circle.c1 {
+                            transition-delay: 0.16s;
+                            transform: scale(0);
+                        }
+
+                        /* Kontainer Maskot & Teks Selamat Datang (Tetap Muncul Saat Loading) */
+                        .jacos-auth-mascot-box {
+                            position: relative;
+                            z-index: 20;
+                            display: flex;
+                            flex-direction: column;
+                            align-items: center;
+                            text-align: center;
+                            transform: scale(0);
+                            opacity: 0;
+                            transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease;
+                        }
+
+                        /* Maskot Stay / Muncul Terus Selama Loading */
+                        #jacos-admin-login-loader.mascot-stay .jacos-auth-mascot-box {
+                            transform: scale(1);
+                            opacity: 1;
+                        }
+
+                        /* Animasi Pop Out Maskot SETELAH Background Mengecil */
+                        #jacos-admin-login-loader.mascot-popout .jacos-auth-mascot-box {
+                            animation: jacosMascotPopOutAfterBg 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+                        }
+
+                        @keyframes jacosMascotPopOutAfterBg {
+                            0% {
+                                transform: scale(1);
+                                opacity: 1;
+                            }
+                            45% {
+                                transform: scale(1.28);
+                                opacity: 1;
+                            }
+                            100% {
+                                transform: scale(0);
+                                opacity: 0;
+                            }
+                        }
+                    </style>
+
+                    <div id="jacos-admin-login-loader" aria-hidden="true">
+                        <div class="jacos-auth-circle c1"></div>
+                        <div class="jacos-auth-circle c2"></div>
+                        <div class="jacos-auth-circle c3"></div>
+
+                        <div class="jacos-auth-mascot-box">
+                            <div style="width: 8.5rem; height: 8.5rem; border-radius: 9999px; background: #FFFFFF; border: 4px solid #FFD225; padding: 1rem; display: flex; align-items: center; justify-content: center; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);">
+                                <img src="{{ asset('Asset/LOGO-JACOS.png') }}"
+                                     alt="JACOS Mascot"
+                                     style="width: 100%; height: 100%; object-fit: contain;">
+                            </div>
+
+                            <div style="margin-top: 1.25rem; padding: 0.6rem 1.4rem; border-radius: 9999px; background-color: rgba(47, 49, 129, 0.92); border: 2px solid #FFD225; box-shadow: 0 10px 25px rgba(0,0,0,0.25);">
+                                <p id="jacos-auth-greeting" style="margin: 0; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1.05rem; color: #FFFFFF; letter-spacing: 0.03em;">
+                                    @auth
+                                        Selamat datang, <span style="color: #FFD225;">{{ auth()->user()->name }}</span>!
+                                    @else
+                                        Selamat datang di Portal Admin JACOS...
+                                    @endauth
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <script>
+                        (function () {
+                            const loader = document.getElementById('jacos-admin-login-loader');
+                            if (!loader) return;
+
+                            const isLoginPage = window.location.pathname.includes('/login');
+                            const isAuthenticated = {{ auth()->check() ? 'true' : 'false' }};
+
+                            // 1. SAAT DI HALAMAN LOGIN: Aktifkan Loader ketika tombol Login diklik / disubmit
+                            if (isLoginPage) {
+                                document.addEventListener('submit', function (e) {
+                                    sessionStorage.setItem('jacos_admin_just_logged_in', '1');
+                                    loader.classList.remove('circles-shrinking', 'mascot-popout', 'is-PassThrough');
+                                    loader.classList.add('is-active');
+
+                                    requestAnimationFrame(() => {
+                                        loader.classList.add('circles-expanded', 'mascot-stay');
+                                    });
+
+                                    // Jika login gagal (muncul pesan error validasi), tutup kembali loader
+                                    setTimeout(() => {
+                                        const hasError = document.querySelector('.fi-fo-field-wrp-error-message, [data-validation-error]');
+                                        if (hasError && window.location.pathname.includes('/login')) {
+                                            sessionStorage.removeItem('jacos_admin_just_logged_in');
+                                            loader.classList.remove('circles-expanded');
+                                            loader.classList.add('circles-shrinking');
+                                            setTimeout(() => {
+                                                loader.classList.remove('mascot-stay');
+                                                loader.classList.add('mascot-popout');
+                                            }, 600);
+                                            setTimeout(() => {
+                                                loader.classList.remove('is-active', 'circles-shrinking', 'mascot-popout');
+                                            }, 1150);
+                                        }
+                                    }, 1600);
+                                });
+                            }
+
+                            // 2. SAAT BARU MASUK DASHBOARD SETELAH LOGIN:
+                            // Tampilkan "Selamat datang, (Nama Admin)", kecilkan background dulu, baru maskot pop-out
+                            if (isAuthenticated && sessionStorage.getItem('jacos_admin_just_logged_in') === '1') {
+                                sessionStorage.removeItem('jacos_admin_just_logged_in');
+
+                                // Langsung tampil penuh dengan maskot tetap menyala (stay)
+                                loader.style.transition = 'none';
+                                loader.classList.add('is-active', 'circles-expanded', 'mascot-stay');
+
+                                // Tahap 1: Tahan sebentar agar sapaan "Selamat datang, (Nama Admin)" terbaca jelas
+                                setTimeout(() => {
+                                    // Tahap 2: Background lingkaran mengecil terlebih dahulu (Maskot MASIH MUNCUL)
+                                    loader.classList.remove('circles-expanded');
+                                    loader.classList.add('circles-shrinking', 'is-PassThrough');
+
+                                    // Tahap 3: Setelah background selesai mengecil (650ms), barulah Maskot Pop-Out!
+                                    setTimeout(() => {
+                                        loader.classList.remove('mascot-stay');
+                                        loader.classList.add('mascot-popout');
+
+                                        // Tahap 4: Sembunyikan elemen loader sepenuhnya setelah pop-out selesai
+                                        setTimeout(() => {
+                                            loader.classList.remove('is-active', 'circles-shrinking', 'mascot-popout', 'is-PassThrough');
+                                        }, 580);
+                                    }, 650);
+                                }, 1100);
+                            }
+                        })();
+                    </script>
+                HTML)
+            )
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')
             ->pages([

@@ -33,53 +33,15 @@ class AdmissionSettingResource extends Resource
                     ->schema([
                         Forms\Components\TextInput::make('eyebrow')
                             ->required()
-                            ->default('JACOS Admission 2027'),
+                            ->default('JACOS Admission'),
                         Forms\Components\TextInput::make('heading')
                             ->required()
-                            ->default('ONLINE SCHOOL ADMISSION 2026/2027'),
-                        Forms\Components\TextInput::make('apply_url')
-                            ->label('"Apply Now" Button Link')
-                            ->required()
-                            ->default('https://jacos.sch.id/connect/'),
-                        Forms\Components\TextInput::make('contact_whatsapp')
-                            ->label('WhatsApp Number')
-                            ->required()
-                            ->default('6282140000477'),
+                            ->default('ONLINE SCHOOL ADMISSION'),
                         Forms\Components\Textarea::make('description')
                             ->required()
                             ->rows(4)
                             ->columnSpanFull(),
-                        Forms\Components\FileUpload::make('brochure_file')
-                            ->label('Upload School Brochure (PDF)')
-                            ->acceptedFileTypes(['application/pdf'])
-                            ->directory('brochures')
-                            ->helperText('Kosongkan jika tetap menggunakan Asset/Brosur-SD-TK.pdf bawaan.')
-                            ->columnSpanFull(),
-                    ])->columns(2),
-
-                Forms\Components\Section::make('Admission Procedure Stages (Bisa Diubah & Ditambah)')
-                    ->schema([
-                        Forms\Components\Repeater::make('stages')
-                            ->label('Daftar Tahapan Pendaftaran (Stages)')
-                            ->schema([
-                                Forms\Components\TextInput::make('number')
-                                    ->label('Nomor (01, 02, dst)')
-                                    ->required()
-                                    ->placeholder('01'),
-                                Forms\Components\TextInput::make('title')
-                                    ->label('Judul Stage')
-                                    ->required()
-                                    ->placeholder('Stage One: Application & Assessment'),
-                                Forms\Components\Textarea::make('description')
-                                    ->label('Penjelasan Detail Stage (Saat Diklik)')
-                                    ->required()
-                                    ->rows(3)
-                                    ->columnSpanFull(),
-                            ])
-                            ->columns(2)
-                            ->addActionLabel('Tambah Informasi / Stage Baru')
-                            ->columnSpanFull(),
-                    ]),
+                    ])->columns(2)
             ]);
     }
 

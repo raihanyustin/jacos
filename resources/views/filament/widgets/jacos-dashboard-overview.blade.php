@@ -203,9 +203,6 @@
                     <div style="width: 2.75rem; height: 2.75rem; border-radius: 0.85rem; background-color: rgba(255, 210, 37, 0.28); color: #2F3181; display: flex; align-items: center; justify-content: center;">
                         <i class="ph-fill ph-user-plus" style="font-size: 1.4rem;"></i>
                     </div>
-                    <span style="padding: 0.25rem 0.75rem; border-radius: 9999px; background-color: rgba(13, 114, 181, 0.1); color: #0D72B5; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 11px;">
-                        Intake 2026/2027
-                    </span>
                 </div>
                 <div>
                     <span style="display: block; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #64748B;">
@@ -449,7 +446,7 @@
             </div>
 
             <!-- Kanan: Standard Frame Dimensions Guide (5 Kolom) -->
-            <div class="jacos-col-5 jacos-panel-card">
+            <!-- <div class="jacos-col-5 jacos-panel-card">
                 <div>
                     <div style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 1rem; border-bottom: 1px solid #F1F5F9;">
                         <div>
@@ -486,7 +483,7 @@
                         </div>
                     </div>
                 </div>
-            </div>
+            </div> -->
 
         </div>
 
