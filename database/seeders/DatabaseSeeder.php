@@ -14,62 +14,6 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // 1. SEED HOMEPAGE: CELEBRATING INDIVIDUALITY (STUDENT & TEACHER)
-        $profiles = [
-            [
-                'name' => 'Aisyah Humaira',
-                'role_type' => 'Student',
-                'tag' => '14/08/2026',
-                'shape' => 'square',
-                'grade' => 'Kindergarten K2 • Little Gardener',
-                'image' => 'https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=700&q=80',
-                'story' => 'Aisyah discovered her love for nature and environmental stewardship during the JACOS Green Project Harvest Day, leading her classmates in caring for organic plants.',
-                'sort_order' => 1,
-            ],
-            [
-                'name' => 'Rayyan Al-Fatih',
-                'role_type' => 'Student',
-                'tag' => '18/09/2026',
-                'shape' => 'portrait',
-                'grade' => 'Primary Grade 4 • STEAM Science Gold',
-                'image' => 'https://images.unsplash.com/photo-1544717302-de2939b7ef71?auto=format&fit=crop&w=700&q=80',
-                'story' => 'Guided by JACOS\'s STEAM laboratory, Rayyan represented Indonesia in the Junior Mathematics & Science Olympiad while completing Juz 29.',
-                'sort_order' => 2,
-            ],
-            [
-                'name' => 'Maryam Azzahra',
-                'role_type' => 'Student',
-                'tag' => 'Tahfiz Al-Qur\'an 2026',
-                'shape' => 'square',
-                'grade' => 'Primary Grade 3 • Young Hafizhah',
-                'image' => 'https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=700&q=80',
-                'story' => 'Through joyful, melody-based Tahfiz mentoring, Maryam blossomed from a shy listener into a confident reciter of Juz 30 and daily Prophetic Du\'a.',
-                'sort_order' => 3,
-            ],
-            [
-                'name' => 'Zayd & House Team',
-                'role_type' => 'Student',
-                'tag' => 'JACOS House Cup (JHC)',
-                'shape' => 'portrait',
-                'grade' => 'Primary School • Leadership & Adab',
-                'image' => 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=700&q=80',
-                'story' => 'Our cross-grade House System celebrates collaboration, sportsmanship, and noble Akhlaq—empowering older students to mentor younger peers like brothers and sisters.',
-                'sort_order' => 4,
-            ],
-            [
-                'name' => 'Ustadzah Khansa & Team',
-                'role_type' => 'Teacher',
-                'tag' => '2025 – 2026',
-                'shape' => 'square',
-                'grade' => 'Trilingual Educator • Creative Pedagogy Award',
-                'image' => 'https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=700&q=80',
-                'story' => 'Fluent in English, Arabic, and Bahasa Indonesia, our dedicated teachers inspire students during morning assembly with interactive stories of Islamic civilization.',
-                'sort_order' => 5,
-            ],
-        ];
-        foreach ($profiles as $p) {
-            IndividualityProfile::create($p);
-        }
 
         // 2. SEED PROGRAMS: JACOS EDUCATION LEVELS
         Program::create([
@@ -122,7 +66,7 @@ class DatabaseSeeder extends Seeder
             'is_featured_dark' => true,
             'sort_order' => 3,
         ]);
-        
+
         // 4. SEED CAREER: WE'RE HIRING PRIMARY TEACHER!
         Vacancy::create([
             'title' => 'We’re Hiring Primary Teacher!',
