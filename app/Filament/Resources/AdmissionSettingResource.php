@@ -15,7 +15,7 @@ use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class AdmissionSettingResource extends Resource
 {
-    protected static ?string $navigationIcon = 'heroicon-o-Identification';
+    protected static ?string $navigationIcon = 'heroicon-o-identification';
 
     protected static ?string $navigationLabel = 'Manage Admission Info';
 
