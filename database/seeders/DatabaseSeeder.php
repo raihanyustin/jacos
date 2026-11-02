@@ -125,19 +125,6 @@ class DatabaseSeeder extends Seeder
 
         // 3. SEED NEWS: UPDATED JACOS ARTICLES
         News::create([
-            'title' => 'Jakarta Education Summit 2026 Perkuat Komitmen Indonesia sebagai Pusat Ilmu Pengetahuan, Pendidikan Karakter dan Sains Global',
-            'category' => 'summit',
-            'badge' => 'Education Summit',
-            'published_at' => '2026-02-21',
-            'location' => 'UI Salemba Campus',
-            'is_featured' => true,
-            'image' => 'https://jacos.sch.id/wp-content/uploads/2026/02/DSC9686-1536x864.jpg',
-            'excerpt' => 'Komitmen untuk memperkuat posisi Indonesia sebagai pusat ilmu pengetahuan, pendidikan karakter dan sains global ditegaskan dalam Jakarta Education Summit 2026 di Kampus UI Salemba.',
-            'body' => '<p><strong>Jacos.id –</strong> Komitmen untuk memperkuat posisi Indonesia sebagai pusat ilmu pengetahuan, pendidikan karakter dan sains global ditegaskan dalam Jakarta Education Summit 2026 yang diselenggarakan pada 15 Februari 2026 di Kampus Universitas Indonesia (UI) Salemba.</p>',
-            'external_url' => 'https://jacos.sch.id/jakarta-education-summit-2026-perkuat-komitmen-indonesia-sebagai-pusat-ilmu-pengetahuan-pendidikan-karakter-dan-sains-global/',
-        ]);
-
-        News::create([
             'title' => 'JACOS Resmi Diperkenalkan di UI, Siap Cetak Generasi Berkarakter Global',
             'category' => 'summit',
             'badge' => 'Grand Introduction',
