@@ -258,7 +258,7 @@
 
             <!-- 1.1 Left: Official JACOS Shield Logogram + 3-Line Logotype -->
             <a href="/" class="logo-safe-zone flex items-center gap-3.5 group focus:outline-none shrink-0" aria-label="Jakarta Cosmopolite Islamic School Home">
-                <img src="{{ asset('Asset/LOGO-JACOS.png') }}" alt="" class="w-16 h-16 object-contain transition-transform duration-300 group-hover:scale-105">
+                <img src="Asset/LOGO-JACOS.png" alt="" class="w-16 h-16 object-contain transition-transform duration-300 group-hover:scale-105">
 
                 <div id="navbar-logo-text" class="flex flex-col justify-center leading-[1.12] tracking-wide font-heading font-extrabold text-white transition-colors duration-300 text-xs sm:text-sm md:text-[15px]">
                     <span>JAKARTA</span>
@@ -269,7 +269,7 @@
 
             <!-- 1.2 Center: Main Navigation Menu (Centered) -->
             <nav class="hidden lg:flex flex-1 items-center justify-center px-8 space-x-8 xl:space-x-10" aria-label="Primary Navigation">
-                <a href="/" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+                <a href="/" class="nav-item nav-link-underlined active-nav text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
                     Home
                 </a>
 
@@ -324,7 +324,7 @@
                 <a href="/career" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
                     Career
                 </a>
-                <a href="/admission" class="nav-item nav-link-underlined active-nav text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+                <a href="/admission" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
                     Admission
                 </a>
             </nav>
@@ -345,18 +345,22 @@
         <!-- 1.4 Responsive Mobile Dropdown Menu -->
         <div id="mobile-menu-drawer" class="hidden lg:hidden bg-white border-t border-slate-100 shadow-2xl px-6 py-6 mt-3">
             <div class="flex flex-col space-y-4 font-heading font-bold text-sm text-jacos-indigo">
-                <a href="/" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Home</a>
+                <a href="/" class="mobile-nav-link py-2 border-b border-slate-100 text-jacos-blue">Home</a>
                 
-                <!-- Mobile Programs Accordion / Sub-links -->
-                <div class="border-b border-slate-100 pb-3">
-                    <a href="/programs" class="mobile-nav-link py-2 flex items-center justify-between hover:text-jacos-blue">
+                <!-- Mobile Programs Accordion (Tertutup dulu, muncul saat diklik) -->
+                <div class="border-b border-slate-100 pb-2">
+                    <button type="button" 
+                            onclick="const sub = document.getElementById('mobile-programs-submenu'); const icon = document.getElementById('mobile-programs-icon'); sub.classList.toggle('hidden'); icon.classList.toggle('rotate-180');"
+                            class="w-full py-2 flex items-center justify-between text-left hover:text-jacos-blue focus:outline-none">
                         <span>Programs</span>
-                    </a>
-                    <div class="pl-4 mt-1 space-y-2 border-l-2 border-jacos-gold">
-                        <a href="/preschool-kindergarten" class="mobile-nav-link block py-1 text-xs font-semibold text-slate-600 hover:text-jacos-blue">
+                        <i id="mobile-programs-icon" class="ph-bold ph-caret-down text-xs transition-transform duration-300"></i>
+                    </button>
+
+                    <div id="mobile-programs-submenu" class="hidden pl-4 mt-2 mb-1 space-y-2.5 border-l-2 border-jacos-gold">
+                        <a href="{{ route('programs.preschool') }}" class="mobile-nav-link block py-1 text-xs font-semibold text-slate-600 hover:text-jacos-blue">
                             1. Preschool &amp; Kindergarten
                         </a>
-                        <a href="/primary-school" class="mobile-nav-link block py-1 text-xs font-semibold text-slate-600 hover:text-jacos-blue">
+                        <a href="{{ route('programs.primary') }}" class="mobile-nav-link block py-1 text-xs font-semibold text-slate-600 hover:text-jacos-blue">
                             2. Primary School
                         </a>
                     </div>
@@ -364,7 +368,7 @@
 
                 <a href="/news" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">News</a>
                 <a href="/career" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Career</a>
-                <a href="/admission" class="mobile-nav-link py-2 border-b border-slate-100 text-jacos-blue">Admission</a>
+                <a href="/admission" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Admission</a>
                 <a href="https://wa.me/6282140000477" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Contact Us</a>
             </div>
         </div>

@@ -279,16 +279,20 @@
             <div class="flex flex-col space-y-4 font-heading font-bold text-sm text-jacos-indigo">
                 <a href="/" class="mobile-nav-link py-2 border-b border-slate-100 text-jacos-blue">Home</a>
                 
-                <!-- Mobile Programs Accordion / Sub-links -->
-                <div class="border-b border-slate-100 pb-3">
-                    <a href="/programs" class="mobile-nav-link py-2 flex items-center justify-between hover:text-jacos-blue">
+                <!-- Mobile Programs Accordion (Tertutup dulu, muncul saat diklik) -->
+                <div class="border-b border-slate-100 pb-2">
+                    <button type="button" 
+                            onclick="const sub = document.getElementById('mobile-programs-submenu'); const icon = document.getElementById('mobile-programs-icon'); sub.classList.toggle('hidden'); icon.classList.toggle('rotate-180');"
+                            class="w-full py-2 flex items-center justify-between text-left hover:text-jacos-blue focus:outline-none">
                         <span>Programs</span>
-                    </a>
-                    <div class="pl-4 mt-1 space-y-2 border-l-2 border-jacos-gold">
-                        <a href="/programs#preschool-kindergarten" class="mobile-nav-link block py-1 text-xs font-semibold text-slate-600 hover:text-jacos-blue">
+                        <i id="mobile-programs-icon" class="ph-bold ph-caret-down text-xs transition-transform duration-300"></i>
+                    </button>
+
+                    <div id="mobile-programs-submenu" class="hidden pl-4 mt-2 mb-1 space-y-2.5 border-l-2 border-jacos-gold">
+                        <a href="{{ route('programs.preschool') }}" class="mobile-nav-link block py-1 text-xs font-semibold text-slate-600 hover:text-jacos-blue">
                             1. Preschool &amp; Kindergarten
                         </a>
-                        <a href="/programs#primary-school" class="mobile-nav-link block py-1 text-xs font-semibold text-slate-600 hover:text-jacos-blue">
+                        <a href="{{ route('programs.primary') }}" class="mobile-nav-link block py-1 text-xs font-semibold text-slate-600 hover:text-jacos-blue">
                             2. Primary School
                         </a>
                     </div>
