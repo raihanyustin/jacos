@@ -217,7 +217,7 @@
 
             <!-- 1.2 Center: Main Navigation Menu (Centered) -->
             <nav class="hidden lg:flex flex-1 items-center justify-center px-8 space-x-8 xl:space-x-10" aria-label="Primary Navigation">
-                <a href="/" class="nav-item nav-link-underlined active-nav text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+                <a href="/" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
                     Home
                 </a>
 
@@ -269,7 +269,7 @@
                 <a href="/news" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
                     News
                 </a>
-                <a href="/career" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+                <a href="/career" class="nav-item nav-link-underlined active-nav text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors inline-flex items-center gap-1.5">
                     Career
                 </a>
                 <a href="/admission" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
@@ -293,7 +293,7 @@
         <!-- 1.4 Responsive Mobile Dropdown Menu -->
         <div id="mobile-menu-drawer" class="hidden lg:hidden bg-white border-t border-slate-100 shadow-2xl px-6 py-6 mt-3">
             <div class="flex flex-col space-y-4 font-heading font-bold text-sm text-jacos-indigo">
-                <a href="/" class="mobile-nav-link py-2 border-b border-slate-100 text-jacos-blue">Home</a>
+                <a href="/" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Home</a>
                 
                 <!-- Mobile Programs Accordion (Tertutup dulu, muncul saat diklik) -->
                 <div class="border-b border-slate-100 pb-2">
@@ -315,7 +315,7 @@
                 </div>
 
                 <a href="/news" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">News</a>
-                <a href="/career" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Career</a>
+                <a href="/career" class="mobile-nav-link py-2 border-b border-slate-100 text-jacos-blue">Career</a>
                 <a href="/admission" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Admission</a>
                 <a href="https://wa.me/6282140000477" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Contact Us</a>
             </div>
@@ -880,11 +880,11 @@
             </div>
         </div>
     @endforeach
-    <footer id="footer-contact" class="bg-[#1E205E] text-white pt-20 pb-12 border-t-4 border-jacos-gold">
+    <footer id="footer-contact" class="bg-jacos-blue text-white pt-20 pb-12 border-t-4 border-jacos-gold">
         <div class="max-w-[1360px] mx-auto px-6 sm:px-10 lg:px-16">
             
-            <!-- 6.1 Top CTA Strip Inside Footer -->
-            <div class="reveal-on-scroll rounded-3xl bg-jacos-blue p-8 sm:p-10 mb-16 shadow-xl flex flex-col lg:flex-row items-center justify-between gap-6 border border-jacos-blueLight1">
+            <!-- Top CTA Strip Inside Footer -->
+            <div class="rounded-3xl bg-jacos-indigo p-8 sm:p-10 mb-16 shadow-xl flex flex-col lg:flex-row items-center justify-between gap-6 border border-jacos-indigoLight3">
                 <div>
                     <span class="px-3 py-1 rounded-full bg-jacos-gold text-jacos-indigo font-heading font-extrabold text-xs uppercase tracking-wider">
                         Admissions 2026 / 2027

@@ -475,11 +475,11 @@
     <!-- ==========================================================================
          SECTION 5: OFFICIAL FOOTER (JACOS 2026 BRAND GUIDELINE COMPLIANT)
          ========================================================================== -->
-    <footer id="footer-contact" class="bg-[#1E205E] text-white pt-20 pb-12 border-t-4 border-jacos-gold">
+    <footer id="footer-contact" class="bg-jacos-blue text-white pt-20 pb-12 border-t-4 border-jacos-gold">
         <div class="max-w-[1360px] mx-auto px-6 sm:px-10 lg:px-16">
             
-            <!-- 5.1 Top CTA Strip Inside Footer -->
-            <div class="reveal-on-scroll rounded-3xl bg-jacos-blue p-8 sm:p-10 mb-16 shadow-xl flex flex-col lg:flex-row items-center justify-between gap-6 border border-jacos-blueLight1">
+            <!-- Top CTA Strip Inside Footer -->
+            <div class="rounded-3xl bg-jacos-indigo p-8 sm:p-10 mb-16 shadow-xl flex flex-col lg:flex-row items-center justify-between gap-6 border border-jacos-indigoLight3">
                 <div>
                     <span class="px-3 py-1 rounded-full bg-jacos-gold text-jacos-indigo font-heading font-extrabold text-xs uppercase tracking-wider">
                         Admissions 2026 / 2027

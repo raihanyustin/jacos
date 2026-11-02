@@ -101,7 +101,7 @@
 
             <!-- 1.2 Center: Main Navigation Menu (Centered) -->
             <nav class="hidden lg:flex flex-1 items-center justify-center px-8 space-x-8 xl:space-x-10" aria-label="Primary Navigation">
-                <a href="/" class="nav-item nav-link-underlined active-nav text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+                <a href="/" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
                     Home
                 </a>
 
@@ -150,7 +150,7 @@
                     </div>
                 </div>
 
-                <a href="/news" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+                <a href="/news" class="nav-item nav-link-underlined active-nav text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors inline-flex items-center gap-1.5">
                     News
                 </a>
                 <a href="/career" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
@@ -177,7 +177,7 @@
         <!-- 1.4 Responsive Mobile Dropdown Menu -->
         <div id="mobile-menu-drawer" class="hidden lg:hidden bg-white border-t border-slate-100 shadow-2xl px-6 py-6 mt-3">
             <div class="flex flex-col space-y-4 font-heading font-bold text-sm text-jacos-indigo">
-                <a href="/" class="mobile-nav-link py-2 border-b border-slate-100 text-jacos-blue">Home</a>
+                <a href="/" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Home</a>
                 
                 <!-- Mobile Programs Accordion (Tertutup dulu, muncul saat diklik) -->
                 <div class="border-b border-slate-100 pb-2">
@@ -198,7 +198,7 @@
                     </div>
                 </div>
 
-                <a href="/news" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">News</a>
+                <a href="/news" class="mobile-nav-link py-2 border-b border-slate-100 text-jacos-blue">News</a>
                 <a href="/career" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Career</a>
                 <a href="/admission" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Admission</a>
                 <a href="https://wa.me/6282140000477" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Contact Us</a>
@@ -384,46 +384,137 @@
     <!-- ==========================================================================
          SECTION 5: FOOTER (Identik dengan News)
          ========================================================================== -->
-    <footer class="bg-[#1E205E] text-white pt-16 pb-12 border-t-4 border-jacos-gold">
+    <footer id="footer-contact" class="bg-jacos-blue text-white pt-20 pb-12 border-t-4 border-jacos-gold">
         <div class="max-w-[1360px] mx-auto px-6 sm:px-10 lg:px-16">
+            
+            <!-- Top CTA Strip Inside Footer -->
+            <div class="rounded-3xl bg-jacos-indigo p-8 sm:p-10 mb-16 shadow-xl flex flex-col lg:flex-row items-center justify-between gap-6 border border-jacos-indigoLight3">
+                <div>
+                    <span class="px-3 py-1 rounded-full bg-jacos-gold text-jacos-indigo font-heading font-extrabold text-xs uppercase tracking-wider">
+                        Admissions 2026 / 2027
+                    </span>
+                    <h3 class="font-heading font-extrabold text-2xl sm:text-3xl mt-3">
+                        Ready to Experience JACOS Firsthand?
+                    </h3>
+                    <p class="text-white/90 text-sm sm:text-base mt-1">
+                        Schedule a Private School Tour or Free Trial Class for Preschool, Kindergarten, or Primary School.
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-4 shrink-0">
+                    <a href="https://wa.me/6282140000477" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-xl bg-jacos-gold hover:bg-jacos-goldLight1 text-jacos-indigo font-heading font-extrabold text-sm uppercase tracking-wider shadow-lg transition-all flex items-center gap-2">
+                        <i class="ph-fill ph-whatsapp-logo text-xl"></i>
+                        <span>WhatsApp Admissions</span>
+                    </a>
+                    <a href="{{ url('/programs') }}" class="px-6 py-3.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-heading font-bold text-sm uppercase tracking-wider transition-all">
+                        Explore Programs
+                    </a>
+                </div>
+            </div>
+
+            <!-- 6.2 Main Footer Columns -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-14 border-b border-white/15">
+                
+                <!-- Column 1: Reversed White Logo & Mission (4 cols) -->
                 <div class="lg:col-span-4 space-y-5">
                     <a href="{{ url('/') }}" class="logo-safe-zone inline-flex items-center gap-3.5">
-                        <img src="{{ asset('Asset/LOGO-JACOS.png') }}" alt="Logo JACOS" class="w-16 h-16 object-contain">
+                        <img src="{{ asset('Asset/LOGO-JACOS.png') }}" alt="Logo JACOS" class="w-16 h-16 object-contain transition-transform duration-300 group-hover:scale-105">
                         <div class="flex flex-col justify-center leading-[1.12] font-heading font-extrabold text-white text-sm tracking-wide">
                             <span>JAKARTA</span>
                             <span>COSMOPOLITE</span>
                             <span>ISLAMIC SCHOOL</span>
                         </div>
                     </a>
+
                     <p class="text-white/80 text-sm leading-relaxed">
-                        <strong>World Class Islamic School</strong> — Nurturing Faith, Building Character, and Inspiring Joyful Learning.
+                        <strong>World Class Islamic School</strong> — Nurturing Faith, Building Character, and Inspiring Joyful Learning. Progressive &bull; Islamic &bull; International &bull; Academic &bull; Clean.
                     </p>
+
+                    <div class="flex items-center gap-3 pt-1">
+                        <a href="https://jacos.sch.id" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-jacos-gold hover:text-jacos-indigo flex items-center justify-center transition-colors" title="Official Website jacos.sch.id">
+                            <i class="ph-bold ph-globe text-lg"></i>
+                        </a>
+                        <a href="https://instagram.com/jacos.school" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-jacos-gold hover:text-jacos-indigo flex items-center justify-center transition-colors" title="Instagram @jacos.school">
+                            <i class="ph-bold ph-instagram-logo text-lg"></i>
+                        </a>
+                        <a href="https://www.youtube.com/@jacos_id" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-jacos-gold hover:text-jacos-indigo flex items-center justify-center transition-colors" title="YouTube JACOS">
+                            <i class="ph-bold ph-youtube-logo text-lg"></i>
+                        </a>
+                        <a href="https://www.tiktok.com/@jacos_id" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-jacos-gold hover:text-jacos-indigo flex items-center justify-center transition-colors" title="TikTok @jacos_id">
+                            <i class="ph-bold ph-tiktok-logo text-lg"></i>
+                        </a>
+                    </div>
                 </div>
+
+                <!-- Column 2: Navigation Directory (2 cols) -->
                 <div class="lg:col-span-2 space-y-3">
                     <h4 class="font-heading font-bold text-xs uppercase tracking-[0.2em] text-jacos-gold">Navigation</h4>
                     <ul class="space-y-2.5 text-sm text-white/80">
                         <li><a href="{{ url('/') }}" class="hover:text-jacos-gold transition-colors">Home</a></li>
-                        <li><a href="{{ url('/news') }}" class="hover:text-jacos-gold transition-colors">Back to News</a></li>
+                        <li><a href="{{ url('/programs') }}" class="hover:text-jacos-gold transition-colors">Programs</a></li>
+                        <li><a href="{{ url('/news') }}" class="text-jacos-gold font-semibold">News</a></li>
+                        <li><a href="{{ url('/career') }}" class="hover:text-jacos-gold transition-colors">Career</a></li>
+                        <li><a href="{{ url('/admission') }}" class="hover:text-jacos-gold transition-colors">Admission</a></li>
                     </ul>
                 </div>
-                <div class="lg:col-span-6 space-y-4">
+
+                <!-- Column 3: Latest News Highlights (3 cols) -->
+                <div class="lg:col-span-3 space-y-3">
+                    <h4 class="font-heading font-bold text-xs uppercase tracking-[0.2em] text-jacos-gold">Recent Articles</h4>
+                    <ul class="space-y-2.5 text-sm text-white/80">
+                        @if(isset($articles) && $articles->count() > 0)
+                            @foreach($articles->take(4) as $recent)
+                                <li>
+                                    <a href="#updated-jacos-articles" onclick="openArticleReader('grid-article-{{ $recent->id }}')" class="hover:text-jacos-gold transition-colors line-clamp-1">
+                                        {{ $recent->title }}
+                                    </a>
+                                </li>
+                            @endforeach
+                        @else
+                            <li><a href="#updated-jacos-articles" onclick="openArticleReader('grid-article-1')" class="hover:text-jacos-gold transition-colors line-clamp-1">Jakarta Education Summit 2026</a></li>
+                            <li><a href="#updated-jacos-articles" onclick="openArticleReader('grid-article-2')" class="hover:text-jacos-gold transition-colors line-clamp-1">JACOS Resmi Diperkenalkan di UI</a></li>
+                            <li><a href="#updated-jacos-articles" onclick="openArticleReader('grid-article-3')" class="hover:text-jacos-gold transition-colors line-clamp-1">Dari Panggung Global ke Rumah Bangsa</a></li>
+                            <li><a href="#updated-jacos-articles" onclick="openArticleReader('grid-article-5')" class="hover:text-jacos-gold transition-colors line-clamp-1">Jakarta Leadership Summit 2026</a></li>
+                        @endif
+                    </ul>
+                </div>
+
+                <!-- Column 4: Official JACOS Contact Details (3 cols) -->
+                <div class="lg:col-span-3 space-y-4">
                     <h4 class="font-heading font-bold text-xs uppercase tracking-[0.2em] text-jacos-gold">Contact Us</h4>
                     <ul class="space-y-3 text-sm text-white/85">
                         <li class="flex items-start gap-3">
                             <i class="ph-fill ph-map-pin text-jacos-gold text-lg shrink-0 mt-0.5"></i>
-                            <span>Jl. Swadaya Raya No.2, Duren Sawit, Jakarta Timur</span>
+                            <span>Jl. Swadaya Raya No.2, RT.8/RW.1, Duren Sawit, Kec. Duren Sawit, Kota Jakarta Timur, Daerah Khusus Ibukota Jakarta 13440</span>
                         </li>
                         <li class="flex items-center gap-3">
                             <i class="ph-fill ph-phone-call text-jacos-gold text-lg shrink-0"></i>
-                            <span>+62 821-4000-0477</span>
+                            <span>+62 821-4000-0477 / +62 813-7000-244</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="ph-fill ph-envelope-simple text-jacos-gold text-lg shrink-0"></i>
+                            <span>admission@jacos.id</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="ph-fill ph-globe text-jacos-gold text-lg shrink-0"></i>
+                            <span>jacos.sch.id</span>
                         </li>
                     </ul>
                 </div>
+
             </div>
-            <div class="pt-8 text-xs text-white/60">
+
+            <!-- 6.3 Bottom Copyright & 2026 Color Palette Proportion Indicator -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-white/60 gap-4">
                 <p>© 2026 Jakarta Cosmopolite Islamic School (JACOS). All Rights Reserved.</p>
+                <div class="flex items-center gap-2" title="JACOS 2026 Brand Guideline Color Proportions: 60% Blue, 25% White, 10% Indigo, 5% Gold">
+                    <span>JACOS 2026 Identity System:</span>
+                    <span class="w-8 h-2.5 rounded-full bg-jacos-blue inline-block"></span>
+                    <span class="w-5 h-2.5 rounded-full bg-white inline-block"></span>
+                    <span class="w-3 h-2.5 rounded-full bg-jacos-indigoLight1 border border-white/30 inline-block"></span>
+                    <span class="w-2 h-2.5 rounded-full bg-jacos-gold inline-block"></span>
+                </div>
             </div>
+
         </div>
     </footer>
 
