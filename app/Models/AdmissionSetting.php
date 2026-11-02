@@ -7,7 +7,9 @@ class AdmissionSetting extends Model
 {
     use \App\Traits\LogsAdminActivity;
     protected $guarded = [];
+
     protected $casts = [
-        'stages' => 'array',
+    'stages'    => 'array',
+    'is_active' => 'boolean',
     ];
 }

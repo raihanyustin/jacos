@@ -401,6 +401,7 @@
     </style>
 </head>
 <body class="selection:bg-jacos-gold selection:text-jacos-indigo">
+    @include('partials.gtm-body')
 
     <!-- ==========================================================================
          SECTION 1: NAVBAR (TRANSPARENT AT TOP -> SOLID WHITE ON SCROLL DOWN)
@@ -499,16 +500,20 @@
             <div class="flex flex-col space-y-4 font-heading font-bold text-sm text-jacos-indigo">
                 <a href="/" class="mobile-nav-link py-2 border-b border-slate-100 text-jacos-blue">Home</a>
                 
-                <!-- Mobile Programs Accordion / Sub-links -->
-                <div class="border-b border-slate-100 pb-3">
-                    <a href="/programs" class="mobile-nav-link py-2 flex items-center justify-between hover:text-jacos-blue">
+                <!-- Mobile Programs Accordion (Tertutup dulu, muncul saat diklik) -->
+                <div class="border-b border-slate-100 pb-2">
+                    <button type="button" 
+                            onclick="const sub = document.getElementById('mobile-programs-submenu'); const icon = document.getElementById('mobile-programs-icon'); sub.classList.toggle('hidden'); icon.classList.toggle('rotate-180');"
+                            class="w-full py-2 flex items-center justify-between text-left hover:text-jacos-blue focus:outline-none">
                         <span>Programs</span>
-                    </a>
-                    <div class="pl-4 mt-1 space-y-2 border-l-2 border-jacos-gold">
-                        <a href="/programs#preschool-kindergarten" class="mobile-nav-link block py-1 text-xs font-semibold text-slate-600 hover:text-jacos-blue">
+                        <i id="mobile-programs-icon" class="ph-bold ph-caret-down text-xs transition-transform duration-300"></i>
+                    </button>
+
+                    <div id="mobile-programs-submenu" class="hidden pl-4 mt-2 mb-1 space-y-2.5 border-l-2 border-jacos-gold">
+                        <a href="{{ route('programs.preschool') }}" class="mobile-nav-link block py-1 text-xs font-semibold text-slate-600 hover:text-jacos-blue">
                             1. Preschool &amp; Kindergarten
                         </a>
-                        <a href="/programs#primary-school" class="mobile-nav-link block py-1 text-xs font-semibold text-slate-600 hover:text-jacos-blue">
+                        <a href="{{ route('programs.primary') }}" class="mobile-nav-link block py-1 text-xs font-semibold text-slate-600 hover:text-jacos-blue">
                             2. Primary School
                         </a>
                     </div>
@@ -602,7 +607,7 @@
 
             <!-- SISI DEPAN: hanya tombol Learn More yang membalik kartu -->
             <div class="jacos-stage-face jacos-stage-front bg-slate-900 flex flex-col justify-between p-7 sm:p-10 text-white">
-                <img src="https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=1000&q=80"
+                <img src="Asset/Homepage/Preschool_Kindergarten.png"
                      alt="Preschool & Kindergarten"
                      class="absolute inset-0 w-full h-full object-cover">
                 <div class="absolute inset-0 bg-gradient-to-t from-jacos-indigo via-jacos-indigo/55 to-black/30"></div>
@@ -697,7 +702,7 @@
 
             <!-- SISI DEPAN: hanya tombol Learn More yang membalik kartu -->
             <div class="jacos-stage-face jacos-stage-front bg-slate-900 flex flex-col justify-between p-7 sm:p-10 text-white">
-                <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1000&q=80"
+                <img src="Asset/Homepage/Primary_School.png"
                      alt="Primary School"
                      class="absolute inset-0 w-full h-full object-cover">
                 <div class="absolute inset-0 bg-gradient-to-t from-jacos-indigo via-jacos-indigo/55 to-black/30"></div>
@@ -822,7 +827,7 @@
                     <div>
                         <div class="flex flex-col sm:flex-row sm:items-center gap-5 pb-6 border-b border-slate-100">
                             <div class="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden bg-jacos-indigo shrink-0 border-2 border-jacos-gold shadow-md">
-                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" 
+                                <img src="Asset\Petinggi\Dr. Didi Supandi, M.A.jpg""
                                      alt="Assoc. Prof. Dr. KH. Didi Supandi, Lc., M.A." 
                                      class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                                      onerror="this.src='https://placehold.co/200x200/2F3181/FFD225?text=DS'">
@@ -860,7 +865,7 @@
                     <div>
                         <div class="flex flex-col sm:flex-row sm:items-center gap-5 pb-6 border-b border-slate-100">
                             <div class="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden bg-jacos-blue shrink-0 border-2 border-jacos-gold shadow-md">
-                                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80" 
+                                <img src="Asset/Petinggi/Hj Ida Farida.png" 
                                      alt="Hj. Ida Farida,. S.E,. M.M" 
                                      class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                                      onerror="this.src='https://placehold.co/200x200/0D72B5/FFD225?text=IF'">
@@ -903,7 +908,7 @@
                     <div>
                         <div class="flex items-center gap-4 pb-5 border-b border-slate-100">
                             <div class="w-16 h-16 rounded-2xl overflow-hidden bg-jacos-indigo shrink-0 border-2 border-jacos-blueLight2">
-                                <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=400&q=80" 
+                                <img src="Asset\Petinggi\Dr. Nawar Ariffin.jpg" 
                                      alt="Dr. Nawar Ariffin" 
                                      class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                                      onerror="this.src='https://placehold.co/200x200/2F3181/FFFFFF?text=NA'">
@@ -941,7 +946,7 @@
                     <div>
                         <div class="flex items-center gap-4 pb-5 border-b border-slate-100">
                             <div class="w-16 h-16 rounded-2xl overflow-hidden bg-jacos-blue shrink-0 border-2 border-jacos-gold">
-                                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80" 
+                                <img src="Asset/Petinggi/Prof Beta.png" 
                                      alt="Prof. Madya Dr. Hj. Betania Kartika, B.A.(Hons) M.A.," 
                                      class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                                      onerror="this.src='https://placehold.co/200x200/0D72B5/FFFFFF?text=BK'">
@@ -979,7 +984,7 @@
                     <div>
                         <div class="flex items-center gap-4 pb-5 border-b border-slate-100">
                             <div class="w-16 h-16 rounded-2xl overflow-hidden bg-jacos-indigo shrink-0 border-2 border-jacos-blueLight2">
-                                <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=400&q=80" 
+                                <img src="Asset\Petinggi\Elly Risman.jpg" 
                                      alt="Elly Risman Musa" 
                                      class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                                      onerror="this.src='https://placehold.co/200x200/2F3181/FFD225?text=ER'">
@@ -1305,7 +1310,7 @@
 
                 <!-- CARD 01 -->
                 <div class="program-expand-card active shadow-editorial group" onclick="activateProgramCard(this)">
-                    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1000&q=80" 
+                    <img src="Asset/Homepage/Core_Curriculum.JPG" 
                          alt="Islamic Integrated Curriculum" 
                          class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105">
                     <div class="absolute inset-0 bg-gradient-to-t from-jacos-indigo via-jacos-indigo/80 to-jacos-blue/45"></div>
@@ -1348,7 +1353,7 @@
 
                 <!-- CARD 02 -->
                 <div class="program-expand-card shadow-editorial group" onclick="activateProgramCard(this)">
-                    <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=1000&q=80" 
+                    <img src="Asset/Homepage/Global_Communication.jpg" 
                          alt="Trilingual Mastery at JACOS" 
                          class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105">
                     <div class="absolute inset-0 bg-gradient-to-t from-jacos-blue via-jacos-blue/80 to-jacos-indigo/55"></div>
@@ -1392,7 +1397,7 @@
 
                 <!-- CARD 03 -->
                 <div class="program-expand-card shadow-editorial group" onclick="activateProgramCard(this)">
-                    <img src="https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=1000&q=80" 
+                    <img src="Asset/Homepage/Noble_Akhlaq.jpg" 
                          alt="Character Education and Play-Based Learning" 
                          class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105">
                     <div class="absolute inset-0 bg-gradient-to-t from-jacos-indigo via-jacos-indigo/80 to-jacos-blue/45"></div>
@@ -1436,7 +1441,7 @@
 
                 <!-- CARD 04 -->
                 <div class="program-expand-card shadow-editorial group" onclick="activateProgramCard(this)">
-                    <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=1000&q=80" 
+                    <img src="Asset/Homepage/Well_Being.jpg" 
                          alt="Social-Emotional Intelligent Development" 
                          class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105">
                     <div class="absolute inset-0 bg-gradient-to-t from-jacos-blue via-jacos-blue/80 to-jacos-indigo/55"></div>
@@ -1480,7 +1485,7 @@
 
                 <!-- CARD 05 -->
                 <div class="program-expand-card shadow-editorial group" onclick="activateProgramCard(this)">
-                    <img src="https://images.unsplash.com/photo-1540479859555-17af45c78602?auto=format&fit=crop&w=1000&q=80" 
+                    <img src="Asset/Homepage/Home_Synergy.jpg" 
                          alt="Family Program Enrichment" 
                          class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105">
                     <div class="absolute inset-0 bg-gradient-to-t from-jacos-indigo via-jacos-indigo/80 to-jacos-blue/45"></div>

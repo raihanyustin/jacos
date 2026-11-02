@@ -178,6 +178,7 @@
     </style>
 </head>
 <body class="selection:bg-jacos-gold selection:text-jacos-indigo">
+    @include('partials.gtm-body')
 
     @php
         // 1. Jika variabel $admission belum dikirim dari route, ambil otomatis data terbaru dari Model

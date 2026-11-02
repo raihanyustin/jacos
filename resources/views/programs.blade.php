@@ -179,6 +179,7 @@
     </style>
 </head>
 <body class="selection:bg-jacos-gold selection:text-jacos-indigo">
+    @include('partials.gtm-body')
 
     <!-- ==========================================================================
          SECTION 1: NAVBAR (TRANSPARENT AT TOP -> SOLID WHITE ON SCROLL DOWN)

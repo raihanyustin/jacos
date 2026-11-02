@@ -133,8 +133,12 @@ Route::get('/career', function () {
 Route::get('/Career', fn () => redirect()->route('career'));
 
 Route::get('/admission', function () {
-    jacos_track_page('Admission', '/admission');
-    $admission = AdmissionSetting::first();
+    $modelClass = class_exists(\App\Models\Admission::class)
+        ? \App\Models\Admission::class
+        : \App\Models\AdmissionSetting::class;
+
+    $admission = $modelClass::latest('id')->first();
+
     return view('admission', compact('admission'));
 })->name('admission');
 Route::get('/Admission', fn () => redirect()->route('admission'));
@@ -144,3 +148,23 @@ Route::get('/news/all', function () {
     $articles = \App\Models\News::latest('created_at')->get();
     return view('news-all', compact('articles'));
 })->name('news.all');
+
+// 1. Route untuk Preschool & Kindergarten
+Route::get('/preschool-kindergarten', function () {
+    if (view()->exists('preschool-kindergarten')) {
+        return view('preschool-kindergarten');
+    }
+    return redirect('/preschool-kindergarten');
+})->name('programs.preschool');
+
+// 2. Route untuk Primary School
+Route::get('/primary-school', function () {
+    if (view()->exists('primary-school')) {
+        return view('primary-school');
+    }
+    return redirect('/primary-school');
+})->name('programs.primary');
+
+Route::get('/maintenance-preview', function () {
+    return view('errors.503');
+});

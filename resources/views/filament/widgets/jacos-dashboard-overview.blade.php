@@ -222,66 +222,9 @@
         </div>
 
         <!-- 3. WEBSITE ANALYTICS SECTION (TRAFFIC CHART, POPULAR PAGES & CTA CLICKS) -->
-        <div class="jacos-bottom-grid" x-data="{
-            period: 'daily',
-            chartInstance: null,
-            daily: @js($dailyChart),
-            weekly: @js($weeklyChart),
-            monthly: @js($monthlyChart),
-            initChart() {
-                const loadChartJs = () => {
-                    const ctx = this.$refs.trafficCanvas.getContext('2d');
-                    const activeData = this[this.period];
-                    this.chartInstance = new Chart(ctx, {
-                        type: 'line',
-                        data: {
-                            labels: activeData.labels,
-                            datasets: [{
-                                label: 'Page Views',
-                                data: activeData.values,
-                                borderColor: '#0D72B5',
-                                backgroundColor: 'rgba(13, 114, 181, 0.12)',
-                                borderWidth: 3,
-                                pointBackgroundColor: '#FFD225',
-                                pointBorderColor: '#2F3181',
-                                pointBorderWidth: 2,
-                                pointRadius: 5,
-                                fill: true,
-                                tension: 0.35
-                            }]
-                        },
-                        options: {
-                            responsive: true,
-                            maintainAspectRatio: false,
-                            plugins: { legend: { display: false } },
-                            scales: {
-                                y: { beginAtZero: true, ticks: { precision: 0 } }
-                            }
-                        }
-                    });
-                };
+        <div class="jacos-bottom-grid">
 
-                if (typeof Chart === 'undefined') {
-                    const script = document.createElement('script');
-                    script.src = 'https://cdn.jsdelivr.net/npm/chart.js';
-                    script.onload = loadChartJs;
-                    document.head.appendChild(script);
-                } else {
-                    loadChartJs();
-                }
-            },
-            switchPeriod(newPeriod) {
-                this.period = newPeriod;
-                if (this.chartInstance) {
-                    const activeData = this[newPeriod];
-                    this.chartInstance.data.labels = activeData.labels;
-                    this.chartInstance.data.datasets[0].data = activeData.values;
-                    this.chartInstance.update();
-                }
-            }
-        }" x-init="initChart()">
-
-            <!-- Kiri (7 Kolom): Grafik Traffic Harian, Mingguan, Bulanan + Klik Tombol -->
+            <!-- Kiri (7 Kolom): Grafik Traffic Harian, Mingguan, Bulanan + Tombol Download -->
             <div class="jacos-col-7 jacos-panel-card">
                 <div>
                     <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #F1F5F9;">
@@ -292,25 +235,79 @@
                             <h3 style="font-weight: 800; font-size: 1.15rem; color: #2F3181; font-family: 'Montserrat', sans-serif; margin: 0.15rem 0 0 0;">
                                 Visitor Traffic Overview ({{ number_format($totalPageViews) }} Views)
                             </h3>
-                        </div>
-
-                        <!-- Filter Tab Harian / Mingguan / Bulanan -->
-                        <div style="display: flex; gap: 0.4rem;">
-                            <button type="button" @click="switchPeriod('daily')" :class="period === 'daily' ? 'jacos-tab-btn active' : 'jacos-tab-btn'">
-                                Harian
-                            </button>
-                            <button type="button" @click="switchPeriod('weekly')" :class="period === 'weekly' ? 'jacos-tab-btn active' : 'jacos-tab-btn'">
-                                Mingguan
-                            </button>
-                            <button type="button" @click="switchPeriod('monthly')" :class="period === 'monthly' ? 'jacos-tab-btn active' : 'jacos-tab-btn'">
-                                Bulanan
-                            </button>
+                            <p style="font-size: 11px; color: #64748B; margin-top: 2px;">{{ $periodLabel }}</p>
                         </div>
                     </div>
 
-                    <!-- Canvas Grafik -->
-                    <div style="height: 240px; margin-top: 1.25rem; position: relative;" wire:ignore>
-                        <canvas x-ref="trafficCanvas"></canvas>
+                    <!-- Filter Tab Harian / Mingguan / Bulanan -->
+                    <div style="display: flex; gap: 0.4rem; margin-top: 1rem;">
+                        <button type="button" wire:click="$set('period', 'daily')" class="{{ $period === 'daily' ? 'jacos-tab-btn active' : 'jacos-tab-btn' }}">
+                            Harian
+                        </button>
+                        <button type="button" wire:click="$set('period', 'weekly')" class="{{ $period === 'weekly' ? 'jacos-tab-btn active' : 'jacos-tab-btn' }}">
+                            Mingguan
+                        </button>
+                        <button type="button" wire:click="$set('period', 'monthly')" class="{{ $period === 'monthly' ? 'jacos-tab-btn active' : 'jacos-tab-btn' }}">
+                            Bulanan
+                        </button>
+                    </div>
+
+                    <!-- Canvas Grafik (Dirender semula secara dinamik menggunakan AlpineJS apabila data berubah) -->
+                    <div style="height: 240px; margin-top: 1.25rem; position: relative;" wire:ignore
+                         x-data="{
+                            chartInstance: null,
+                            initChart() {
+                                const canvas = this.$refs.trafficCanvas;
+                                if (!canvas) return;
+                                if (this.chartInstance) { this.chartInstance.destroy(); }
+                                
+                                const ctx = canvas.getContext('2d');
+                                const gradient = ctx.createLinearGradient(0, 0, 0, 240);
+                                gradient.addColorStop(0, 'rgba(13, 114, 181, 0.22)');
+                                gradient.addColorStop(1, 'rgba(13, 114, 181, 0.02)');
+
+                                this.chartInstance = new Chart(ctx, {
+                                    type: 'line',
+                                    data: {
+                                        labels: @js($chartData['labels']),
+                                        datasets: [{
+                                            label: 'Page Views',
+                                            data: @js($chartData['values']),
+                                            borderColor: '#0D72B5',
+                                            backgroundColor: gradient,
+                                            borderWidth: 3,
+                                            pointBackgroundColor: '#FFD225',
+                                            pointBorderColor: '#2F3181',
+                                            pointBorderWidth: 2,
+                                            pointRadius: 5,
+                                            fill: true,
+                                            tension: 0.35
+                                        }]
+                                    },
+                                    options: {
+                                        responsive: true,
+                                        maintainAspectRatio: false,
+                                        plugins: { legend: { display: false } },
+                                        scales: {
+                                            y: { beginAtZero: true, ticks: { precision: 0 } }
+                                        }
+                                    }
+                                });
+                            }
+                         }"
+                         x-init="
+                            if (typeof Chart === 'undefined') {
+                                const script = document.createElement('script');
+                                script.src = 'https://cdn.jsdelivr.net/npm/chart.js';
+                                script.onload = () => initChart();
+                                document.head.appendChild(script);
+                            } else {
+                                initChart();
+                            }
+                         "
+                         @filament-render.window="initChart()"
+                    >
+                        <canvas x-ref="trafficCanvas" wire:key="chart-canvas-{{ $period }}"></canvas>
                     </div>
                 </div>
 
@@ -394,11 +391,11 @@
 
         </div>
 
-        <!-- 4. BOTTOM GRID: RECENT ADMISSIONS & STANDARD FRAME DIMENSIONS -->
+        <!-- 4. BOTTOM GRID: RECENT ADMISSIONS -->
         <div class="jacos-bottom-grid">
 
             <!-- Kiri: Recent Admission Inquiries (7 Kolom) -->
-            <div class="jacos-col-7 jacos-panel-card">
+            <div class="jacos-col-7 jacos-panel-card" style="grid-column: span 12 / span 12;">
                 <div>
                     <div style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 1rem; border-bottom: 1px solid #F1F5F9;">
                         <div>
@@ -444,46 +441,6 @@
                     </span>
                 </div>
             </div>
-
-            <!-- Kanan: Standard Frame Dimensions Guide (5 Kolom) -->
-            <!-- <div class="jacos-col-5 jacos-panel-card">
-                <div>
-                    <div style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 1rem; border-bottom: 1px solid #F1F5F9;">
-                        <div>
-                            <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #0D72B5; font-family: 'Montserrat', sans-serif;">
-                                Asset Guideline
-                            </span>
-                            <h3 style="font-weight: 800; font-size: 1.1rem; color: #2F3181; font-family: 'Montserrat', sans-serif; margin: 0.15rem 0 0 0;">
-                                Standard Frame Dimensions
-                            </h3>
-                        </div>
-                        <i class="ph-fill ph-image-square" style="font-size: 1.5rem; color: #FFD225;"></i>
-                    </div>
-
-                    <div style="display: flex; flex-direction: column; gap: 0.65rem; margin-top: 1rem; font-size: 0.75rem;">
-                        <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.65rem 0.85rem; border-radius: 0.75rem; background-color: #F8FAFC; border: 1px solid #F1F5F9;">
-                            <span style="font-weight: 700; color: #2F3181; font-family: 'Montserrat', sans-serif;">Hero Inner Pages</span>
-                            <span style="padding: 0.2rem 0.55rem; border-radius: 0.375rem; background-color: rgba(13, 114, 181, 0.1); color: #0D72B5; font-family: monospace; font-weight: 700;">1920x900 px</span>
-                        </div>
-                        <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.65rem 0.85rem; border-radius: 0.75rem; background-color: #F8FAFC; border: 1px solid #F1F5F9;">
-                            <span style="font-weight: 700; color: #2F3181; font-family: 'Montserrat', sans-serif;">Education Levels Card</span>
-                            <span style="padding: 0.2rem 0.55rem; border-radius: 0.375rem; background-color: rgba(13, 114, 181, 0.1); color: #0D72B5; font-family: monospace; font-weight: 700;">800x500 px</span>
-                        </div>
-                        <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.65rem 0.85rem; border-radius: 0.75rem; background-color: #F8FAFC; border: 1px solid #F1F5F9;">
-                            <span style="font-weight: 700; color: #2F3181; font-family: 'Montserrat', sans-serif;">Featured Headline News</span>
-                            <span style="padding: 0.2rem 0.55rem; border-radius: 0.375rem; background-color: rgba(13, 114, 181, 0.1); color: #0D72B5; font-family: monospace; font-weight: 700;">1536x864 px</span>
-                        </div>
-                        <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.65rem 0.85rem; border-radius: 0.75rem; background-color: #F8FAFC; border: 1px solid #F1F5F9;">
-                            <span style="font-weight: 700; color: #2F3181; font-family: 'Montserrat', sans-serif;">News Article Grid Card</span>
-                            <span style="padding: 0.2rem 0.55rem; border-radius: 0.375rem; background-color: rgba(13, 114, 181, 0.1); color: #0D72B5; font-family: monospace; font-weight: 700;">1024x576 px</span>
-                        </div>
-                        <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.65rem 0.85rem; border-radius: 0.75rem; background-color: #F8FAFC; border: 1px solid #F1F5F9;">
-                            <span style="font-weight: 700; color: #2F3181; font-family: 'Montserrat', sans-serif;">Individuality Photo (1:1)</span>
-                            <span style="padding: 0.2rem 0.55rem; border-radius: 0.375rem; background-color: rgba(13, 114, 181, 0.1); color: #0D72B5; font-family: monospace; font-weight: 700;">800x800 px</span>
-                        </div>
-                    </div>
-                </div>
-            </div> -->
 
         </div>
 

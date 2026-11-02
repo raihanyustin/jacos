@@ -187,6 +187,7 @@
     </style>
 </head>
 <body class="selection:bg-jacos-gold selection:text-jacos-indigo">
+    @include('partials.gtm-body')
 
     @php
         $vacancyList = isset($vacancies) ? $vacancies : collect();

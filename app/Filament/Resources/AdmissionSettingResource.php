@@ -29,19 +29,24 @@ class AdmissionSettingResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\Section::make('Main Admission Banner Card')
-                    ->schema([
-                        Forms\Components\TextInput::make('eyebrow')
-                            ->required()
-                            ->default('JACOS Admission'),
-                        Forms\Components\TextInput::make('heading')
-                            ->required()
-                            ->default('ONLINE SCHOOL ADMISSION'),
-                        Forms\Components\Textarea::make('description')
-                            ->required()
-                            ->rows(4)
-                            ->columnSpanFull(),
-                    ])->columns(2)
+                Forms\Components\Section::make('Admission Information')
+    ->schema([
+        Forms\Components\TextInput::make('eyebrow')
+            ->label('Subtitle / Eyebrow')
+            ->placeholder('e.g., JACOS Admission 2027')
+            ->default('JACOS Admission 2027'),
+
+        Forms\Components\TextInput::make('heading')
+            ->label('Main Heading')
+            ->placeholder('e.g., ONLINE SCHOOL ADMISSION 2026/2027')
+            ->required(),
+
+        Forms\Components\Textarea::make('description')
+            ->label('Admission Description / Information')
+            ->rows(4)
+            ->required()
+            ->columnSpanFull(),
+    ])->columns(2),
             ]);
     }
 
