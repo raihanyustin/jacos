@@ -1,6 +1,4 @@
 <?php
-
-// Arahkan penyimpanan sementara & cache Laravel ke folder /tmp milik Vercel
 $storagePath = '/tmp/storage';
 $dirs = [
     "$storagePath/app/public",
@@ -16,5 +14,4 @@ foreach ($dirs as $dir) {
     }
 }
 
-// Teruskan request ke entry point utama Laravel
 require __DIR__ . '/../public/index.php';

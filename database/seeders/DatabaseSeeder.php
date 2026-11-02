@@ -122,21 +122,7 @@ class DatabaseSeeder extends Seeder
             'is_featured_dark' => true,
             'sort_order' => 3,
         ]);
-
-        // 3. SEED NEWS: UPDATED JACOS ARTICLES
-        News::create([
-            'title' => 'JACOS Resmi Diperkenalkan di UI, Siap Cetak Generasi Berkarakter Global',
-            'category' => 'summit',
-            'badge' => 'Grand Introduction',
-            'published_at' => '2026-02-21',
-            'location' => 'UI Salemba Campus',
-            'is_featured' => false,
-            'image' => 'https://jacos.sch.id/wp-content/uploads/2026/02/Screenshot_2026-02-15_10-30-41-1024x576.jpg',
-            'excerpt' => 'Mengusung tagline “Nurturing Faith, Building Character, Inspiring Joyful Learning”, JACOS resmi diperkenalkan di Kampus UI Salemba untuk mengembangkan model pendidikan holistik.',
-            'body' => '<p><strong>Jacos.id –</strong> JACOS mengusung tagline “Nurturing Faith, Building Character, Inspiring Joyful Learning”, yang mencerminkan integrasi nilai akhlak, sains, dan pengalaman belajar yang menyenangkan.</p>',
-            'external_url' => 'https://jacos.sch.id/jacos-resmi-diperkenalkan-di-ui-siap-cetak-generasi-berkarakter-global/',
-        ]);
-
+        
         // 4. SEED CAREER: WE'RE HIRING PRIMARY TEACHER!
         Vacancy::create([
             'title' => 'We’re Hiring Primary Teacher!',
