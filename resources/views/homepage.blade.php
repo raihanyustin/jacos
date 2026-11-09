@@ -65,6 +65,7 @@
          03. CUSTOM CSS (NAVBAR STATES, 3D FLIP CARDS, 5 EXPANDING CARDS, NHS STYLE)
          ========================================================================== -->
     <style>
+        
         body {
             font-family: 'Inter', sans-serif;
             color: #1E293B;
@@ -321,8 +322,24 @@
            D. CELEBRATING INDIVIDUALITY (STEPPED PORTRAIT CAROUSEL LAYOUT)
            ---------------------------------------------------------------------- */
         .nhs-watermark-bg {
+            position: relative;
+            isolation: isolate;
             background-color: #F4F5F8;
-            background-image: url("data:image/svg+xml,%3Csvg width='84' height='84' viewBox='0 0 84 84' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%230D72B5' stroke-width='1.2' stroke-opacity='0.07'%3E%3Cpath d='M42 14L22 22v20c0 16 20 26 20 28 0-2 20-12 20-28V22L42 14z'/%3E%3Ccircle cx='42' cy='34' r='6'/%3E%3Cpath d='M30 48c8-6 16-6 24 0'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .nhs-watermark-bg::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+
+            background-image: url("/Asset/watermark-jacos.svg");
+            background-repeat: repeat;
+            background-position: center;
+            background-size: 80px 80px;
+
+            opacity: 0.045;
         }
 
         .indiv-vertical-tag {
@@ -398,134 +415,192 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #2F3181;
         }
+
+        @keyframes jacosMarquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .jacos-marquee-track {
+            display: flex;
+            width: max-content;
+            animation: jacosMarquee 32s linear infinite;
+        }
+        .jacos-marquee-track:hover {
+            animation-play-state: paused;
+        }
     </style>
+    @includeIf('partials.trilingual-support')
 </head>
 <body class="selection:bg-jacos-gold selection:text-jacos-indigo">
     @include('partials.gtm-body')
 
     <!-- ==========================================================================
-         SECTION 1: NAVBAR (TRANSPARENT AT TOP -> SOLID WHITE ON SCROLL DOWN)
-         ========================================================================== -->
-    <header id="main-navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-gradient-to-b from-black/80 via-black/40 to-transparent py-4 lg:py-5">
-        <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 flex items-center justify-between">
+     SECTION 1: NAVBAR (LOGO POJOK KIRI & MENU 100% CENTER)
+     ========================================================================== -->
+<header id="main-navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-gradient-to-b from-black/80 via-black/40 to-transparent py-4 lg:py-5">
+    <div class="relative w-full px-4 sm:px-8 lg:px-10 flex items-center justify-between">
 
-            <!-- 1.1 Left: Official JACOS Shield Logogram + 3-Line Logotype -->
-            <a href="/" class="logo-safe-zone flex items-center gap-3.5 group focus:outline-none shrink-0" aria-label="Jakarta Cosmopolite Islamic School Home">
-                <img src="Asset/LOGO-JACOS.png" alt="" class="w-16 h-16 object-contain transition-transform duration-300 group-hover:scale-105">
+        <!-- 1.1 Pojok Kiri: Official JACOS Shield Logogram + 3-Line Logotype -->
+        <a href="{{ url('/') }}" class="logo-safe-zone flex items-center gap-3.5 group focus:outline-none shrink-0 z-10" aria-label="Jakarta Cosmopolite Islamic School Home">
+            <img src="{{ asset('Asset/LOGO-JACOS.png') }}" alt="Logo JACOS" class="w-14 h-14 sm:w-16 sm:h-16 object-contain transition-transform duration-300 group-hover:scale-105">
 
-                <div id="navbar-logo-text" class="flex flex-col justify-center leading-[1.12] tracking-wide font-heading font-extrabold text-white transition-colors duration-300 text-xs sm:text-sm md:text-[15px]">
-                    <span>JAKARTA</span>
-                    <span>COSMOPOLITE</span>
-                    <span>ISLAMIC SCHOOL</span>
-                </div>
+            <div id="navbar-logo-text" class="flex flex-col justify-center leading-[1.12] tracking-wide font-heading font-extrabold text-white transition-colors duration-300 text-xs sm:text-sm md:text-[15px]">
+                <span>JAKARTA</span>
+                <span>COSMOPOLITE</span>
+                <span>ISLAMIC SCHOOL</span>
+            </div>
+        </a>
+
+        <!-- 1.2 Tepat di Tengah (Center): Main Navigation Menu -->
+        <nav class="hidden lg:flex items-center justify-center space-x-7 xl:space-x-9 lg:absolute lg:left-1/2 lg:-translate-x-1/2 z-10 whitespace-nowrap" aria-label="Primary Navigation">
+            <a href="{{ url('/') }}" data-i18n="nav.home" class="nav-item nav-link-underlined {{ request()->is('/') ? 'active-nav' : '' }} text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+                Home
             </a>
 
-            <!-- 1.2 Center: Main Navigation Menu (Centered) -->
-            <nav class="hidden lg:flex flex-1 items-center justify-center px-8 space-x-8 xl:space-x-10" aria-label="Primary Navigation">
-                <a href="/" class="nav-item nav-link-underlined active-nav text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
-                    Home
+            <!-- Programs Menu with Hover Dropdown -->
+            <div class="relative group">
+                <a href="{{ url('/programs') }}" class="nav-item nav-link-underlined {{ request()->is('programs*') || request()->is('preschool*') || request()->is('primary*') ? 'active-nav' : '' }} text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors inline-flex items-center gap-1.5">
+                    <span data-i18n="nav.programs">Programs</span>
+                    <i class="ph-bold ph-caret-down text-xs transition-transform duration-300 group-hover:rotate-180"></i>
                 </a>
 
-                <!-- Programs Menu with Hover Dropdown -->
-                <div class="relative group">
-                    <a href="#" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors inline-flex items-center gap-1.5">
-                        <span>Programs</span>
-                        <i class="ph-bold ph-caret-down text-xs transition-transform duration-300 group-hover:rotate-180"></i>
-                    </a>
+                <!-- Dropdown Panel -->
+                <div class="absolute left-1/2 -translate-x-1/2 top-full pt-4 w-72 opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-300 z-50 whitespace-normal">
+                    <div class="bg-white rounded-2xl shadow-editorial border border-slate-100 border-t-4 border-t-jacos-gold p-2.5 space-y-1 text-left">
+                        
+                        <!-- Option 1: Preschool & Kindergarten -->
+                        <a href="{{ route('programs.preschool', [], false) }}" class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 transition-colors group/item">
+                            <div class="w-9 h-9 rounded-xl bg-jacos-blue/10 text-jacos-blue group-hover/item:bg-jacos-blue group-hover/item:text-white flex items-center justify-center shrink-0 transition-colors mt-0.5">
+                                <i class="ph-fill ph-backpack text-lg"></i>
+                            </div>
+                            <div>
+                                <span data-i18n="nav.preschool_title" class="block font-heading font-extrabold text-xs text-jacos-indigo group-hover/item:text-jacos-blue transition-colors">
+                                    1. Preschool &amp; Kindergarten
+                                </span>
+                                <span data-i18n="nav.preschool_sub" class="block font-body text-[11px] text-slate-500 mt-0.5">
+                                    Ages 2.5 – 6 Years (P1–P2 &amp; K1–K2)
+                                </span>
+                            </div>
+                        </a>
 
-                    <!-- Dropdown Panel (Muncul saat Hover) -->
-                    <div class="absolute left-1/2 -translate-x-1/2 top-full pt-4 w-72 opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-300 z-50">
-                        <div class="bg-white rounded-2xl shadow-editorial border border-slate-100 border-t-4 border-t-jacos-gold p-2.5 space-y-1">
-                            
-                            <!-- Option 1: Preschool & Kindergarten -->
-                            <a href="/preschool-kindergarten" class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 transition-colors group/item">
-                                <div class="w-9 h-9 rounded-xl bg-jacos-blue/10 text-jacos-blue group-hover/item:bg-jacos-blue group-hover/item:text-white flex items-center justify-center shrink-0 transition-colors mt-0.5">
-                                    <i class="ph-fill ph-backpack text-lg"></i>
-                                </div>
-                                <div>
-                                    <span class="block font-heading font-extrabold text-xs text-jacos-indigo group-hover/item:text-jacos-blue transition-colors">
-                                        1. Preschool &amp; Kindergarten
-                                    </span>
-                                    <span class="block font-body text-[11px] text-slate-500 mt-0.5">
-                                        Ages 2.5 – 6 Years (P1–P2 &amp; K1–K2)
-                                    </span>
-                                </div>
-                            </a>
+                        <!-- Option 2: Primary School -->
+                        <a href="{{ route('programs.primary', [], false) }}" class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 transition-colors group/item">
+                            <div class="w-9 h-9 rounded-xl bg-jacos-indigo text-jacos-gold flex items-center justify-center shrink-0 transition-colors mt-0.5">
+                                <i class="ph-fill ph-graduation-cap text-lg"></i>
+                            </div>
+                            <div>
+                                <span data-i18n="nav.primary_title" class="block font-heading font-extrabold text-xs text-jacos-indigo group-hover/item:text-jacos-blue transition-colors">
+                                    2. Primary School
+                                </span>
+                                <span data-i18n="nav.primary_sub" class="block font-body text-[11px] text-slate-500 mt-0.5">
+                                    Ages 6 – 12 Years (Grades 1 – 6)
+                                </span>
+                            </div>
+                        </a>
 
-                            <!-- Option 2: Primary School -->
-                            <a href="/primary-school" class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 transition-colors group/item">
-                                <div class="w-9 h-9 rounded-xl bg-jacos-indigo/10 text-jacos-indigo group-hover/item:bg-jacos-indigo group-hover/item:text-jacos-gold flex items-center justify-center shrink-0 transition-colors mt-0.5">
-                                    <i class="ph-fill ph-graduation-cap text-lg"></i>
-                                </div>
-                                <div>
-                                    <span class="block font-heading font-extrabold text-xs text-jacos-indigo group-hover/item:text-jacos-blue transition-colors">
-                                        2. Primary School
-                                    </span>
-                                    <span class="block font-body text-[11px] text-slate-500 mt-0.5">
-                                        Ages 6 – 12 Years (Grades 1 – 6)
-                                    </span>
-                                </div>
-                            </a>
-
-                        </div>
                     </div>
                 </div>
-
-                <a href="/news" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
-                    News
-                </a>
-                <a href="/career" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
-                    Career
-                </a>
-                <a href="/admission" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
-                    Admission
-                </a>
-            </nav>
-
-            <!-- 1.3 Right: Contact Us Link & Mobile Menu Button -->
-            <div class="flex items-center justify-end space-x-5 shrink-0">
-                <a href="https://wa.me/6282140000477" class="nav-item nav-link-underlined hidden lg:inline-block text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
-                    Contact Us
-                </a>
-
-                <button id="mobile-menu-btn" type="button" class="lg:hidden text-white p-2.5 rounded-xl hover:bg-white/15 focus:outline-none transition-colors" aria-label="Toggle Menu">
-                    <i class="ph-bold ph-list text-2xl"></i>
-                </button>
             </div>
 
-        </div>
+            <a href="{{ url('/news') }}" data-i18n="nav.news" class="nav-item nav-link-underlined {{ request()->is('news*') ? 'active-nav' : '' }} text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+                News
+            </a>
+            <a href="{{ url('/career') }}" data-i18n="nav.career" class="nav-item nav-link-underlined {{ request()->is('career*') ? 'active-nav' : '' }} text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+                Career
+            </a>
+            <a href="{{ url('/admission') }}" data-i18n="nav.admission" class="nav-item nav-link-underlined {{ request()->is('admission*') ? 'active-nav' : '' }} text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+                Admission
+            </a>
+            <a href="{{ url('/merchandise') }}" data-i18n="nav.merchandise" class="nav-item nav-link-underlined {{ request()->is('merchandise*') ? 'active-nav' : '' }} text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+                Merchandise
+            </a>
+        </nav>
 
-        <!-- 1.4 Responsive Mobile Dropdown Menu -->
-        <div id="mobile-menu-drawer" class="hidden lg:hidden bg-white border-t border-slate-100 shadow-2xl px-6 py-6 mt-3">
-            <div class="flex flex-col space-y-4 font-heading font-bold text-sm text-jacos-indigo">
-                <a href="/" class="mobile-nav-link py-2 border-b border-slate-100 text-jacos-blue">Home</a>
-                
-                <!-- Mobile Programs Accordion (Tertutup dulu, muncul saat diklik) -->
-                <div class="border-b border-slate-100 pb-2">
-                    <button type="button" 
-                            onclick="const sub = document.getElementById('mobile-programs-submenu'); const icon = document.getElementById('mobile-programs-icon'); sub.classList.toggle('hidden'); icon.classList.toggle('rotate-180');"
-                            class="w-full py-2 flex items-center justify-between text-left hover:text-jacos-blue focus:outline-none">
-                        <span>Programs</span>
-                        <i id="mobile-programs-icon" class="ph-bold ph-caret-down text-xs transition-transform duration-300"></i>
+        <!-- 1.3 Pojok Kanan: Contact Us + Trilingual Language Switcher + Mobile Menu Button -->
+        <div class="flex items-center justify-end space-x-4 shrink-0 z-10">
+            <a href="https://wa.me/6282140000477" target="_blank" rel="noopener noreferrer" data-i18n="nav.contact" class="nav-item nav-link-underlined hidden lg:inline-block text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+                Contact Us
+            </a>
+
+            <!-- Trilingual Language Switcher Dropdown -->
+            <div class="relative" id="lang-switcher-container">
+                <button type="button"
+                        id="lang-switcher-btn"
+                        onclick="document.getElementById('lang-dropdown-menu').classList.toggle('hidden')"
+                        class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 text-white font-heading font-bold text-xs uppercase tracking-wider backdrop-blur-md transition-all focus:outline-none shadow-sm"
+                        aria-label="Select Language">
+                    <span id="current-lang-flag" class="w-5 h-3.5 rounded-[3px] overflow-hidden inline-flex shrink-0 shadow-sm"></span>
+                    <span id="current-lang-code">EN</span>
+                    <i class="ph-bold ph-caret-down text-[11px]"></i>
+                </button>
+
+                <!-- Pilihan 3 Bahasa dengan Simbol Bendera -->
+                <div id="lang-dropdown-menu" class="hidden absolute right-0 mt-2.5 w-48 bg-white rounded-2xl shadow-editorial border border-slate-100 border-t-4 border-t-jacos-gold p-2 z-50 space-y-1 text-left">
+                    <button type="button" onclick="setJacosLanguage('en')" class="lang-option w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-slate-50 transition-colors text-xs font-heading font-bold text-jacos-indigo" data-lang-opt="en">
+                        <span class="flex items-center gap-2.5">
+                            <svg class="w-5 h-3.5 rounded-[3px] shadow-sm shrink-0" viewBox="0 0 60 30"><clipPath id="s"><path d="M0,0 v30 h60 v-30 z"/></clipPath><g clip-path="url(#s)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>
+                            <span>English</span>
+                        </span>
+                        <span class="text-[10px] font-extrabold text-jacos-blue">EN</span>
                     </button>
 
-                    <div id="mobile-programs-submenu" class="hidden pl-4 mt-2 mb-1 space-y-2.5 border-l-2 border-jacos-gold">
-                        <a href="{{ route('programs.preschool') }}" class="mobile-nav-link block py-1 text-xs font-semibold text-slate-600 hover:text-jacos-blue">
-                            1. Preschool &amp; Kindergarten
-                        </a>
-                        <a href="{{ route('programs.primary') }}" class="mobile-nav-link block py-1 text-xs font-semibold text-slate-600 hover:text-jacos-blue">
-                            2. Primary School
-                        </a>
-                    </div>
-                </div>
+                    <button type="button" onclick="setJacosLanguage('id')" class="lang-option w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-slate-50 transition-colors text-xs font-heading font-bold text-jacos-indigo" data-lang-opt="id">
+                        <span class="flex items-center gap-2.5">
+                            <svg class="w-5 h-3.5 rounded-[3px] shadow-sm border border-slate-200 shrink-0" viewBox="0 0 3 2"><rect width="3" height="1" fill="#E70011"/><rect y="1" width="3" height="1" fill="#FFFFFF"/></svg>
+                            <span>Indonesia</span>
+                        </span>
+                        <span class="text-[10px] font-extrabold text-jacos-blue">ID</span>
+                    </button>
 
-                <a href="/news" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">News</a>
-                <a href="/career" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Career</a>
-                <a href="/admission" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Admission</a>
-                <a href="https://wa.me/6282140000477" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Contact Us</a>
+                    <button type="button" onclick="setJacosLanguage('ar')" class="lang-option w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-slate-50 transition-colors text-xs font-bold text-jacos-indigo" style="font-family: 'IBM Plex Sans Arabic', sans-serif;" data-lang-opt="ar">
+                        <span class="flex items-center gap-2.5">
+                            <svg class="w-5 h-3.5 rounded-[3px] shadow-sm shrink-0" viewBox="0 0 30 20"><rect width="30" height="20" fill="#006C35"/><rect x="6" y="6" width="18" height="4" rx="1" fill="#FFFFFF" opacity="0.9"/><rect x="8" y="12" width="14" height="1.8" rx="0.9" fill="#FFFFFF"/></svg>
+                            <span>العربية</span>
+                        </span>
+                        <span class="text-[10px] font-heading font-extrabold text-jacos-blue">AR</span>
+                    </button>
+                </div>
             </div>
+
+            <!-- Mobile Hamburger Button -->
+            <button id="mobile-menu-btn" type="button" class="lg:hidden text-white p-2.5 rounded-xl hover:bg-white/15 focus:outline-none transition-colors" aria-label="Toggle Menu">
+                <i class="ph-bold ph-list text-2xl"></i>
+            </button>
         </div>
-    </header>
+
+    </div>
+
+    <!-- 1.4 Responsive Mobile Dropdown Menu -->
+    <div id="mobile-menu-drawer" class="hidden lg:hidden bg-white border-t border-slate-100 shadow-2xl px-6 py-6 mt-3">
+        <div class="flex flex-col space-y-4 font-heading font-bold text-sm text-jacos-indigo">
+            <a href="{{ url('/') }}" data-i18n="nav.home" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Home</a>
+            
+            <div class="border-b border-slate-100 pb-2">
+                <button type="button" 
+                        onclick="const sub = document.getElementById('mobile-programs-submenu'); const icon = document.getElementById('mobile-programs-icon'); sub.classList.toggle('hidden'); icon.classList.toggle('rotate-180');"
+                        class="w-full py-2 flex items-center justify-between text-left hover:text-jacos-blue focus:outline-none">
+                    <span data-i18n="nav.programs">Programs</span>
+                    <i id="mobile-programs-icon" class="ph-bold ph-caret-down text-xs transition-transform duration-300"></i>
+                </button>
+
+                <div id="mobile-programs-submenu" class="hidden pl-4 mt-2 mb-1 space-y-2.5 border-l-2 border-jacos-gold">
+                    <a href="{{ route('programs.preschool', [], false) }}" data-i18n="nav.preschool_title" class="mobile-nav-link block py-1 text-xs font-semibold text-slate-600 hover:text-jacos-blue">
+                        1. Preschool &amp; Kindergarten
+                    </a>
+                    <a href="{{ route('programs.primary', [], false) }}" data-i18n="nav.primary_title" class="mobile-nav-link block py-1 text-xs font-semibold text-slate-600 hover:text-jacos-blue">
+                        2. Primary School
+                    </a>
+                </div>
+            </div>
+
+            <a href="{{ url('/news') }}" data-i18n="nav.news" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">News</a>
+            <a href="{{ url('/career') }}" data-i18n="nav.career" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Career</a>
+            <a href="{{ url('/admission') }}" data-i18n="nav.admission" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Admission</a>
+            <a href="{{ url('/merchandise') }}" data-i18n="nav.merchandise" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Merchandise</a>
+            <a href="https://wa.me/6282140000477" target="_blank" rel="noopener noreferrer" data-i18n="nav.contact" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Contact Us</a>
+        </div>
+    </div>
+</header>
 
 
     <!-- ==========================================================================
@@ -548,21 +623,6 @@
 
         <!-- Top Spacer for Fixed Navbar -->
         <div class="h-24 relative z-10"></div>
-
-        <!-- 2.2 Bottom Pathway Quick Links (Preschool & Kindergarten | Primary School) -->
-        <div class="relative z-10 w-full pb-9 pt-12 bg-gradient-to-t from-black/95 via-black/65 to-transparent">
-            <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-center gap-8 sm:gap-16">
-                <a href="#welcome-jacos" class="hero-bottom-link text-white hover:text-jacos-gold font-heading font-semibold text-base sm:text-lg tracking-wide transition-colors flex items-center gap-2 group">
-                    <span>Preschool &amp; Kindergarten</span>
-                    <i class="ph-bold ph-arrow-down-right text-sm text-jacos-gold opacity-80 group-hover:translate-x-0.5 group-hover:translate-y-0.5 transition-transform"></i>
-                </a>
-                <a href="#welcome-jacos" class="hero-bottom-link text-white hover:text-jacos-gold font-heading font-semibold text-base sm:text-lg tracking-wide transition-colors flex items-center gap-2 group">
-                    <span>Primary School</span>
-                    <i class="ph-bold ph-arrow-down-right text-sm text-jacos-gold opacity-80 group-hover:translate-x-0.5 group-hover:translate-y-0.5 transition-transform"></i>
-                </a>
-            </div>
-        </div>
-
     </section>
 
 
@@ -803,7 +863,7 @@
         <div class="absolute top-0 right-0 w-[28rem] h-[28rem] bg-jacos-blue/5 rounded-full blur-3xl pointer-events-none"></div>
         <div class="absolute bottom-0 left-0 w-[28rem] h-[28rem] bg-jacos-indigo/5 rounded-full blur-3xl pointer-events-none"></div>
 
-        <div class="max-w-[1360px] mx-auto px-6 sm:px-10 lg:px-16 relative z-10">
+        <div class="max-w-[1560px] mx-auto px-6 sm:px-10 lg:px-16 relative z-10">
             
             <!-- 4.1 Section Header -->
             <div class="reveal-on-scroll max-w-3xl mx-auto text-center mb-16 lg:mb-20">
@@ -820,204 +880,182 @@
             </div>
 
             <!-- 4.2 Top Row: Founder & Co-Founder -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 mb-8 lg:mb-10">
-                
-                <!-- 1. Assoc. Prof. Dr. KH. Didi Supandi, Lc., M.A. -->
-                <article class="reveal-on-scroll reveal-delay-100 bg-white rounded-3xl p-7 sm:p-9 shadow-editorial border border-slate-100 hover:border-jacos-blue/40 transition-all duration-500 flex flex-col justify-between group">
-                    <div>
-                        <div class="flex flex-col sm:flex-row sm:items-center gap-5 pb-6 border-b border-slate-100">
-                            <div class="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden bg-jacos-indigo shrink-0 border-2 border-jacos-gold shadow-md">
-                                <img src="Asset\Petinggi\Dr. Didi Supandi, M.A.jpg""
-                                     alt="Assoc. Prof. Dr. KH. Didi Supandi, Lc., M.A." 
-                                     class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                                     onerror="this.src='https://placehold.co/200x200/2F3181/FFD225?text=DS'">
-                            </div>
-                            <div>
-                                <span class="inline-block px-3.5 py-1 rounded-full bg-jacos-gold text-jacos-indigo font-heading font-extrabold text-xs uppercase tracking-wider mb-2">
-                                    Founder
-                                </span>
-                                <h3 class="font-heading font-extrabold text-xl sm:text-2xl text-jacos-indigo leading-snug">
-                                    Assoc. Prof. Dr. KH. Didi Supandi, Lc., M.A.
-                                </h3>
-                            </div>
-                        </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 mb-8 lg:mb-10">
 
-                        <ul class="space-y-4 mt-6 text-slate-600 text-sm sm:text-[15px] leading-relaxed">
-                            <li class="flex items-start gap-3">
-                                <span class="w-2 h-2 rounded-full bg-jacos-blue mt-2 shrink-0"></span>
-                                <span>Jakarta Cosmopolite Islamic School is the realization of Dr. KH. Didi Supandi’s vision. He established this school with a humble and sincere mission to provide the best future for our children.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="w-2 h-2 rounded-full bg-jacos-blue mt-2 shrink-0"></span>
-                                <span>We led by a scholar from Al-Azhar University, Egypt. He also a doctoral mastery at the International Islamic University Malaysia (IIUM), Dr. KH. Didi Supandi embodies the “Cosmopolite” spirit of our school.</span>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-heading font-bold text-jacos-blue uppercase tracking-wider">
-                        <span>Al-Azhar University &bull; IIUM Malaysia</span>
-                        <i class="ph-fill ph-seal-check text-lg text-jacos-gold"></i>
-                    </div>
-                </article>
-
-                <!-- 2. Hj. Ida Farida,. S.E,. M.M -->
-                <article class="reveal-on-scroll reveal-delay-200 bg-white rounded-3xl p-7 sm:p-9 shadow-editorial border border-slate-100 hover:border-jacos-blue/40 transition-all duration-500 flex flex-col justify-between group">
-                    <div>
-                        <div class="flex flex-col sm:flex-row sm:items-center gap-5 pb-6 border-b border-slate-100">
-                            <div class="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden bg-jacos-blue shrink-0 border-2 border-jacos-gold shadow-md">
-                                <img src="Asset/Petinggi/Hj Ida Farida.png" 
-                                     alt="Hj. Ida Farida,. S.E,. M.M" 
-                                     class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                                     onerror="this.src='https://placehold.co/200x200/0D72B5/FFD225?text=IF'">
-                            </div>
-                            <div>
-                                <span class="inline-block px-3.5 py-1 rounded-full bg-jacos-blue text-white font-heading font-extrabold text-xs uppercase tracking-wider mb-2">
-                                    Co-Founder
-                                </span>
-                                <h3 class="font-heading font-extrabold text-xl sm:text-2xl text-jacos-indigo leading-snug">
-                                    Hj. Ida Farida,. S.E,. M.M
-                                </h3>
-                            </div>
-                        </div>
-
-                        <ul class="space-y-4 mt-6 text-slate-600 text-sm sm:text-[15px] leading-relaxed">
-                            <li class="flex items-start gap-3">
-                                <span class="w-2 h-2 rounded-full bg-jacos-blue mt-2 shrink-0"></span>
-                                <span>As an entrepreneur, she stands for the belief that women must be strong, independent, and influential. She masterfully blends professional excellence with Islamic values, dedicating herself to defending women’s rights and helping families across Jakarta achieve financial independence and better education.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="w-2 h-2 rounded-full bg-jacos-blue mt-2 shrink-0"></span>
-                                <span>She personally funds these efforts by dedicating her business profits to help those in need, including providing full educational support for “yatim” and “dhuafa”.</span>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-heading font-bold text-jacos-blue uppercase tracking-wider">
-                        <span>Women Empowerment &bull; Educational Philanthropy</span>
-                        <i class="ph-fill ph-heart text-lg text-jacos-gold"></i>
-                    </div>
-                </article>
-
+    <!-- 1. UJUNG KIRI: Dr. Nawar Ariffin (Executive Advisor) -->
+    <article class="reveal-on-scroll reveal-delay-100 bg-white rounded-3xl p-6 shadow-editorial border border-slate-100 hover:border-jacos-blue/40 transition-all duration-500 flex flex-col h-full group">
+        <div class="flex flex-col items-center text-center pb-5 border-b border-slate-100">
+            <div class="w-20 h-20 rounded-2xl overflow-hidden bg-jacos-indigo shrink-0 border-2 border-jacos-blueLight2 shadow-md mb-4">
+                <img src="Asset/Petinggi/Dr. Nawar Ariffin.jpg" 
+                     alt="Dr. Nawar Ariffin" 
+                     class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                     onerror="this.src='https://placehold.co/200x200/2F3181/FFFFFF?text=NA'">
             </div>
+            <span class="inline-block px-3 py-1 rounded-full bg-jacos-blue/10 text-jacos-blue font-heading font-extrabold text-[9px] uppercase tracking-wider mb-2">
+                Executive Advisor
+            </span>
+            <h3 class="font-heading font-extrabold text-[15px] text-jacos-indigo leading-snug">
+                Dr. Nawar Ariffin
+            </h3>
+        </div>
 
-            <!-- 4.3 Bottom Row: 3 Executive & Academic Advisors -->
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <ul class="space-y-3 mt-5 text-slate-600 text-xs leading-relaxed flex-1">
+            <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-jacos-blue mt-1.5 shrink-0"></span>
+                <span>He is a graduate of the University of Malaya and currently a practicing Consultant Paediatric Orthopaedic Surgeon.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-jacos-blue mt-1.5 shrink-0"></span>
+                <span>He believes that optimal child growth physically, mentally, and spiritually can only be achieved through a holistic learning ecosystem.</span>
+            </li>
+        </ul>
 
-                <!-- 3. Dr. Nawar Ariffin -->
-                <article class="reveal-on-scroll reveal-delay-100 bg-white rounded-3xl p-7 shadow-editorial border border-slate-100 hover:border-jacos-blue/40 transition-all duration-500 flex flex-col justify-between group">
-                    <div>
-                        <div class="flex items-center gap-4 pb-5 border-b border-slate-100">
-                            <div class="w-16 h-16 rounded-2xl overflow-hidden bg-jacos-indigo shrink-0 border-2 border-jacos-blueLight2">
-                                <img src="Asset\Petinggi\Dr. Nawar Ariffin.jpg" 
-                                     alt="Dr. Nawar Ariffin" 
-                                     class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                                     onerror="this.src='https://placehold.co/200x200/2F3181/FFFFFF?text=NA'">
-                            </div>
-                            <div>
-                                <span class="inline-block px-2.5 py-0.5 rounded-full bg-jacos-blue/10 text-jacos-blue font-heading font-extrabold text-[11px] uppercase tracking-wider">
-                                    Executive Advisor for Medical Affairs
-                                </span>
-                                <h3 class="font-heading font-extrabold text-lg sm:text-xl text-jacos-indigo mt-1">
-                                    Dr. Nawar Ariffin
-                                </h3>
-                            </div>
-                        </div>
+        <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-[9px] font-heading font-bold text-jacos-indigoLight1 uppercase tracking-wider">
+            <span>University of Malaya</span>
+            <i class="ph-fill ph-first-aid text-base text-jacos-blue"></i>
+        </div>
+    </article>
 
-                        <ul class="space-y-3.5 mt-5 text-slate-600 text-sm leading-relaxed">
-                            <li class="flex items-start gap-2.5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-jacos-blue mt-2 shrink-0"></span>
-                                <span>He is a graduate of the University of Malaya and currently a practicing Consultant Paediatric Orthopaedic Surgeon.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-jacos-blue mt-2 shrink-0"></span>
-                                <span>He believes that optimal child growth physically, mentally, and spiritually can only be achieved through a holistic learning ecosystem. This vision aligns with our school, where education goes beyond academics to nurture healthy and globally minded children.</span>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-[11px] font-heading font-bold text-jacos-indigoLight1 uppercase tracking-wider">
-                        <span>University of Malaya</span>
-                        <i class="ph-fill ph-first-aid text-base text-jacos-blue"></i>
-                    </div>
-                </article>
-
-                <!-- 4. Prof. Madya Dr. Hj. Betania Kartika -->
-                <article class="reveal-on-scroll reveal-delay-200 bg-white rounded-3xl p-7 shadow-editorial border border-slate-100 hover:border-jacos-blue/40 transition-all duration-500 flex flex-col justify-between group">
-                    <div>
-                        <div class="flex items-center gap-4 pb-5 border-b border-slate-100">
-                            <div class="w-16 h-16 rounded-2xl overflow-hidden bg-jacos-blue shrink-0 border-2 border-jacos-gold">
-                                <img src="Asset/Petinggi/Prof Beta.png" 
-                                     alt="Prof. Madya Dr. Hj. Betania Kartika, B.A.(Hons) M.A.," 
-                                     class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                                     onerror="this.src='https://placehold.co/200x200/0D72B5/FFFFFF?text=BK'">
-                            </div>
-                            <div>
-                                <span class="inline-block px-2.5 py-0.5 rounded-full bg-jacos-gold/30 text-jacos-indigo font-heading font-extrabold text-[11px] uppercase tracking-wider">
-                                    Academic Director
-                                </span>
-                                <h3 class="font-heading font-extrabold text-lg sm:text-xl text-jacos-indigo mt-1 leading-snug">
-                                    Prof. Madya Dr. Hj. Betania Kartika, B.A.(Hons) M.A.,
-                                </h3>
-                            </div>
-                        </div>
-
-                        <ul class="space-y-3.5 mt-5 text-slate-600 text-sm leading-relaxed">
-                            <li class="flex items-start gap-2.5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-jacos-blue mt-2 shrink-0"></span>
-                                <span>From Los Angeles to Kuala Lumpur, Prof. Betania’s journey in education brings a world class perspective to our school. From the Bureau of Islamic and Arabic Education (BIAE) in California, to UM and IIUM in Malaysia, she dedicates her life to enhancing how children learn.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-jacos-blue mt-2 shrink-0"></span>
-                                <span>Her teaching and academic experiences across the continents of America, Australia, Europe, Africa and Asia for the past 32 years, play a pivotal role in designing the curriculum of Jakarta Cosmopolite Islamic School.</span>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-[11px] font-heading font-bold text-jacos-indigoLight1 uppercase tracking-wider">
-                        <span>32+ Years Global Curriculum</span>
-                        <i class="ph-fill ph-graduation-cap text-base text-jacos-blue"></i>
-                    </div>
-                </article>
-
-                <!-- 5. Elly Risman Musa -->
-                <article class="reveal-on-scroll reveal-delay-300 bg-white rounded-3xl p-7 shadow-editorial border border-slate-100 hover:border-jacos-blue/40 transition-all duration-500 flex flex-col justify-between group">
-                    <div>
-                        <div class="flex items-center gap-4 pb-5 border-b border-slate-100">
-                            <div class="w-16 h-16 rounded-2xl overflow-hidden bg-jacos-indigo shrink-0 border-2 border-jacos-blueLight2">
-                                <img src="Asset\Petinggi\Elly Risman.jpg" 
-                                     alt="Elly Risman Musa" 
-                                     class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                                     onerror="this.src='https://placehold.co/200x200/2F3181/FFD225?text=ER'">
-                            </div>
-                            <div>
-                                <span class="inline-block px-2.5 py-0.5 rounded-full bg-jacos-blue/10 text-jacos-blue font-heading font-extrabold text-[11px] uppercase tracking-wider">
-                                    Executive Advisor for Psychology &amp; Parenting
-                                </span>
-                                <h3 class="font-heading font-extrabold text-lg sm:text-xl text-jacos-indigo mt-1">
-                                    Elly Risman Musa
-                                </h3>
-                            </div>
-                        </div>
-
-                        <ul class="space-y-3.5 mt-5 text-slate-600 text-sm leading-relaxed">
-                            <li class="flex items-start gap-2.5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-jacos-blue mt-2 shrink-0"></span>
-                                <span>A graduate of the University of Indonesia with specialized parenting training from Florida State University, USA, Mrs. Elly ensures that our school remains a safe haven for emotional growth. She guides our community in implementing mindful parenting and psychological care, creating a perfect harmony between school and home.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-jacos-blue mt-2 shrink-0"></span>
-                                <span>We believe that a child’s success goes far beyond academics. It is deeply rooted in their mental well being and the support they receive at home.</span>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-[11px] font-heading font-bold text-jacos-indigoLight1 uppercase tracking-wider">
-                        <span>UI &bull; Florida State University</span>
-                        <i class="ph-fill ph-users-three text-base text-jacos-blue"></i>
-                    </div>
-                </article>
-
+    <!-- 2. KIRI: Prof. Madya Dr. Hj. Betania Kartika (Academic Director) -->
+    <article class="reveal-on-scroll reveal-delay-200 bg-white rounded-3xl p-6 shadow-editorial border border-slate-100 hover:border-jacos-blue/40 transition-all duration-500 flex flex-col h-full group">
+        <div class="flex flex-col items-center text-center pb-5 border-b border-slate-100">
+            <div class="w-20 h-20 rounded-2xl overflow-hidden bg-jacos-blue shrink-0 border-2 border-jacos-gold shadow-md mb-4">
+                <img src="Asset/Petinggi/Prof Beta.png" 
+                     alt="Prof. Madya Dr. Hj. Betania Kartika" 
+                     class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                     onerror="this.src='https://placehold.co/200x200/0D72B5/FFFFFF?text=BK'">
             </div>
+            <span class="inline-block px-3 py-1 rounded-full bg-jacos-gold/30 text-jacos-indigo font-heading font-extrabold text-[9px] uppercase tracking-wider mb-2">
+                Academic Director
+            </span>
+            <h3 class="font-heading font-extrabold text-[15px] text-jacos-indigo leading-snug">
+                Prof. Madya Dr. Hj. Betania Kartika, M.A.
+            </h3>
+        </div>
+
+        <ul class="space-y-3 mt-5 text-slate-600 text-xs leading-relaxed flex-1">
+            <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-jacos-blue mt-1.5 shrink-0"></span>
+                <span>From Los Angeles to Kuala Lumpur, Prof. Betania’s journey in education brings a world-class perspective to our school.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-jacos-blue mt-1.5 shrink-0"></span>
+                <span>Her teaching experiences across America, Australia, Europe, Africa, and Asia play a pivotal role in designing the curriculum of JACOS.</span>
+            </li>
+        </ul>
+
+        <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-[9px] font-heading font-bold text-jacos-indigoLight1 uppercase tracking-wider">
+            <span>32+ Yrs Curriculum</span>
+            <i class="ph-fill ph-graduation-cap text-base text-jacos-blue"></i>
+        </div>
+    </article>
+
+    <!-- 3. TENGAH: Assoc. Prof. Dr. KH. Didi Supandi (Founder) -->
+    <article class="reveal-on-scroll reveal-delay-300 bg-white rounded-3xl p-6 shadow-editorial border border-jacos-gold hover:border-jacos-blue transition-all duration-500 flex flex-col h-full group relative overflow-hidden">
+        <!-- Highlight gradient background for Founder -->
+        <div class="absolute inset-0 bg-gradient-to-b from-jacos-gold/5 to-transparent pointer-events-none"></div>
+        
+        <div class="relative z-10 flex flex-col items-center text-center pb-5 border-b border-slate-100">
+            <div class="w-24 h-24 rounded-2xl overflow-hidden bg-jacos-indigo shrink-0 border-2 border-jacos-gold shadow-md mb-4">
+                <img src="Asset/Petinggi/Dr. Didi Supandi, M.A.jpg"
+                     alt="Assoc. Prof. Dr. KH. Didi Supandi" 
+                     class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                     onerror="this.src='https://placehold.co/200x200/2F3181/FFD225?text=DS'">
+            </div>
+            <span class="inline-block px-3 py-1 rounded-full bg-jacos-gold text-jacos-indigo font-heading font-extrabold text-[10px] uppercase tracking-wider mb-2 shadow-sm">
+                Founder
+            </span>
+            <h3 class="font-heading font-extrabold text-base text-jacos-indigo leading-snug">
+                Assoc. Prof. Dr. KH. Didi Supandi, Lc., M.A.
+            </h3>
+        </div>
+
+        <ul class="relative z-10 space-y-3 mt-5 text-slate-600 text-xs leading-relaxed flex-1">
+            <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-jacos-gold mt-1.5 shrink-0"></span>
+                <span>Jakarta Cosmopolite Islamic School is the realization of his vision. He established this school with a humble and sincere mission to provide the best future for our children.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-jacos-gold mt-1.5 shrink-0"></span>
+                <span>Led by a scholar from Al-Azhar University & IIUM Malaysia, he embodies the “Cosmopolite” spirit of our school.</span>
+            </li>
+        </ul>
+
+        <div class="relative z-10 mt-5 pt-4 border-t border-slate-100 flex flex-col items-center gap-1.5 text-[9px] font-heading font-bold text-jacos-blue uppercase tracking-wider text-center">
+            <i class="ph-fill ph-seal-check text-lg text-jacos-gold"></i>
+            <span>Al-Azhar University &bull; IIUM Malaysia</span>
+        </div>
+    </article>
+
+    <!-- 4. KANAN: Hj. Ida Farida (Co-Founder) -->
+    <article class="reveal-on-scroll reveal-delay-400 bg-white rounded-3xl p-6 shadow-editorial border border-slate-100 hover:border-jacos-blue/40 transition-all duration-500 flex flex-col h-full group">
+        <div class="flex flex-col items-center text-center pb-5 border-b border-slate-100">
+            <div class="w-20 h-20 rounded-2xl overflow-hidden bg-jacos-blue shrink-0 border-2 border-jacos-gold shadow-md mb-4">
+                <img src="Asset/Petinggi/Hj Ida Farida.png" 
+                     alt="Hj. Ida Farida" 
+                     class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                     onerror="this.src='https://placehold.co/200x200/0D72B5/FFD225?text=IF'">
+            </div>
+            <span class="inline-block px-3 py-1 rounded-full bg-jacos-blue text-white font-heading font-extrabold text-[9px] uppercase tracking-wider mb-2 shadow-sm">
+                Co-Founder
+            </span>
+            <h3 class="font-heading font-extrabold text-[15px] text-jacos-indigo leading-snug">
+                Hj. Ida Farida, S.E., M.M.
+            </h3>
+        </div>
+
+        <ul class="space-y-3 mt-5 text-slate-600 text-xs leading-relaxed flex-1">
+            <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-jacos-blue mt-1.5 shrink-0"></span>
+                <span>As an entrepreneur, she believes that women must be strong and independent. She masterfully blends professional excellence with Islamic values.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-jacos-blue mt-1.5 shrink-0"></span>
+                <span>She personally dedicates her business profits to help those in need, including providing full educational support for "yatim" and "dhuafa".</span>
+            </li>
+        </ul>
+
+        <div class="mt-5 pt-4 border-t border-slate-100 flex flex-col items-center gap-1.5 text-[9px] font-heading font-bold text-jacos-blue uppercase tracking-wider text-center">
+            <i class="ph-fill ph-heart text-lg text-jacos-gold"></i>
+            <span>Women Empowerment &bull; Philanthropy</span>
+        </div>
+    </article>
+
+    <!-- 5. UJUNG KANAN: Elly Risman Musa (Executive Advisor) -->
+    <article class="reveal-on-scroll reveal-delay-500 bg-white rounded-3xl p-6 shadow-editorial border border-slate-100 hover:border-jacos-blue/40 transition-all duration-500 flex flex-col h-full group">
+        <div class="flex flex-col items-center text-center pb-5 border-b border-slate-100">
+            <div class="w-20 h-20 rounded-2xl overflow-hidden bg-jacos-indigo shrink-0 border-2 border-jacos-blueLight2 shadow-md mb-4">
+                <img src="Asset/Petinggi/Elly Risman.jpg" 
+                     alt="Elly Risman Musa" 
+                     class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                     onerror="this.src='https://placehold.co/200x200/2F3181/FFD225?text=ER'">
+            </div>
+            <span class="inline-block px-3 py-1 rounded-full bg-jacos-blue/10 text-jacos-blue font-heading font-extrabold text-[9px] uppercase tracking-wider mb-2">
+                Executive Advisor
+            </span>
+            <h3 class="font-heading font-extrabold text-[15px] text-jacos-indigo leading-snug">
+                Elly Risman Musa
+            </h3>
+        </div>
+
+        <ul class="space-y-3 mt-5 text-slate-600 text-xs leading-relaxed flex-1">
+            <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-jacos-blue mt-1.5 shrink-0"></span>
+                <span>With specialized parenting training from Florida State University, Mrs. Elly ensures that our school remains a safe haven for emotional growth.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-jacos-blue mt-1.5 shrink-0"></span>
+                <span>We believe that a child’s success goes far beyond academics. It is deeply rooted in their mental well-being and the support they receive at home.</span>
+            </li>
+        </ul>
+
+        <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-[9px] font-heading font-bold text-jacos-indigoLight1 uppercase tracking-wider">
+            <span>UI &bull; Florida State Univ</span>
+            <i class="ph-fill ph-users-three text-base text-jacos-blue"></i>
+        </div>
+    </article>
+
+</div>
 
             <!-- 4.4 VISION & MISSION SUB-SECTION -->
             <div class="reveal-on-scroll mt-16 lg:mt-20 rounded-[2rem] bg-gradient-to-br from-jacos-indigo via-jacos-indigo to-jacos-blue p-8 sm:p-12 lg:p-14 text-white shadow-editorial border-2 border-jacos-gold/60 relative overflow-hidden">
@@ -1121,7 +1159,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 relative z-10">
                 <div class="lg:col-span-4 flex justify-center">
                     <div class="w-48 h-48 sm:w-56 sm:h-56 rounded-full bg-white/10 backdrop-blur-md border-4 border-jacos-gold p-5 flex items-center justify-center shadow-2xl group-hover:scale-105 transition-transform duration-500">
-                        <img src="{{ asset('Asset/Mascot/Jebee&Jeboo.png') }}"
+                        <img src="{{ asset('Asset/Mascot/Jebee&Jeboo.jpeg') }}"
                              onerror="this.src='{{ asset('Asset/LOGO-JACOS.png') }}'"
                              alt="Jebee & Jeboo"
                              class="w-full h-full object-contain drop-shadow-xl">
@@ -1620,6 +1658,121 @@
             </div>
         </div>
 
+    </section>
+
+<!-- ==========================================================================
+         SECTION: JACOS OFFICIAL MERCHANDISE — RUNNING ETALASE (LIFO & 1:1 SQUARE)
+         ========================================================================== -->
+
+    @php
+        $etalaseItems = \Illuminate\Support\Facades\Schema::hasTable('merchandises')
+            ? \App\Models\Merchandise::where('is_active', true)->latest()->orderByDesc('id')->get()
+            : collect();
+    @endphp
+
+    <section id="merchandise-etalase" class="py-20 lg:py-24 bg-gradient-to-b from-white via-[#F4F5F8] to-white border-t border-slate-200/80 overflow-hidden">
+        <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 mb-12">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-jacos-gold/25 text-jacos-indigo font-heading font-extrabold text-xs uppercase tracking-widest mb-3">
+                        <i class="ph-fill ph-shopping-bag-open text-jacos-blue text-sm"></i>
+                        <span>Official School Store</span>
+                    </div>
+                    <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-jacos-indigo tracking-tight">
+                        JACOS Official Merchandise Etalase
+                    </h2>
+                    <p class="text-slate-600 text-sm sm:text-base mt-2 max-w-2xl">
+                        Explore our exclusive collection of T-Shirts, Hoodies, Sweaters, Caps, and Stickers. Click any item to purchase directly via our official E-Commerce store.
+                    </p>
+                </div>
+
+                <a href="{{ url('/merchandise') }}" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-jacos-indigo hover:bg-jacos-blue text-white font-heading font-extrabold text-xs uppercase tracking-wider shadow-lg transition-all shrink-0 self-start md:self-end">
+                    <span>View Full Catalog</span>
+                    <i class="ph-bold ph-arrow-right text-base text-jacos-gold"></i>
+                </a>
+            </div>
+        </div>
+
+        @if ($etalaseItems->isEmpty())
+            <!-- Keterangan Jika Belum Ada Produk yang Dijual -->
+            <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
+                <div class="bg-white rounded-3xl border-2 border-dashed border-slate-200 p-12 text-center shadow-sm">
+                    <div class="w-16 h-16 rounded-2xl bg-jacos-blue/10 text-jacos-blue flex items-center justify-center mx-auto mb-4">
+                        <i class="ph-duotone ph-shopping-bag-open text-3xl"></i>
+                    </div>
+                    <h3 class="font-heading font-extrabold text-xl text-jacos-indigo">
+                        Belum ada yang dijual
+                    </h3>
+                    <p class="text-slate-500 text-sm mt-1">
+                        Katalog merchandise resmi JACOS akan segera hadir.
+                    </p>
+                </div>
+            </div>
+        @else
+            <!-- Running Etalase Container (Infinite Auto-Scrolling) -->
+            <div class="relative w-full">
+                <div class="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-32 bg-gradient-to-r from-white to-transparent z-10"></div>
+                <div class="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-32 bg-gradient-to-l from-white to-transparent z-10"></div>
+
+                <div class="jacos-marquee-track gap-6 px-3 py-4">
+                    @for ($loopSet = 0; $loopSet < 2; $loopSet++)
+                        @foreach ($etalaseItems as $item)
+                            <a href="{{ $item->ecommerce_url }}"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="w-[280px] sm:w-[300px] shrink-0 bg-white rounded-3xl border border-slate-200/90 hover:border-jacos-blue shadow-editorial p-4 flex flex-col justify-between group transition-all duration-300 hover:-translate-y-2">
+                                
+                                <div>
+                                    <!-- Product Image Frame (Wajib 1:1 Square) -->
+                                    <div class="relative w-full aspect-square rounded-2xl overflow-hidden bg-slate-100 mb-4">
+                                        <img src="{{ $item->image_url }}"
+                                             alt="{{ $item->name }}"
+                                             class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                                        
+                                        <!-- Category Pill -->
+                                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-jacos-indigo/90 backdrop-blur-md text-jacos-gold font-heading font-extrabold text-[10px] uppercase tracking-wider">
+                                            {{ $item->category }}
+                                        </span>
+
+                                        <!-- Badge (Hanya tampil jika bukan 'No Label') -->
+                                        @if(!empty($item->badge) && $item->badge !== 'No Label')
+                                            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-jacos-gold text-jacos-indigo font-heading font-extrabold text-[10px] uppercase tracking-wider shadow-sm">
+                                                {{ $item->badge }}
+                                            </span>
+                                        @endif
+                                    </div>
+
+                                    <!-- Product Title & Description -->
+                                    <div class="px-1">
+                                        <h3 class="font-heading font-extrabold text-base text-jacos-indigo group-hover:text-jacos-blue transition-colors line-clamp-1">
+                                            {{ $item->name }}
+                                        </h3>
+                                        <p class="text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed">
+                                            {{ $item->description }}
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <!-- Price & Direct E-Commerce CTA -->
+                                <div class="mt-4 pt-3.5 border-t border-slate-100 px-1 flex items-center justify-between">
+                                    <div>
+                                        <span class="block text-[10px] font-heading font-bold uppercase tracking-wider text-slate-400">Price</span>
+                                        <span class="font-heading font-extrabold text-base text-jacos-indigo">
+                                            Rp {{ number_format($item->price, 0, ',', '.') }}
+                                        </span>
+                                    </div>
+
+                                    <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-jacos-gold group-hover:bg-jacos-blue text-jacos-indigo group-hover:text-white font-heading font-extrabold text-[11px] uppercase tracking-wider transition-colors shadow-sm">
+                                        <span>Buy Now</span>
+                                        <i class="ph-bold ph-arrow-up-right text-xs"></i>
+                                    </span>
+                                </div>
+                            </a>
+                        @endforeach
+                    @endfor
+                </div>
+            </div>
+        @endif
     </section>
 
 
@@ -2125,5 +2278,6 @@
             }
         });
     </script>
+    @include('partials.trilingual')
 </body>
 </html>

@@ -10,6 +10,7 @@ use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
+use RalphJSmit\Filament\SEO\SEO;
 
 class NewsResource extends Resource
 {
@@ -67,6 +68,7 @@ class NewsResource extends Resource
                     ->label('Isi Lengkap Berita')
                     ->required()
                     ->columnSpanFull(),
+                SEO::make(),
             ]);
     }
 

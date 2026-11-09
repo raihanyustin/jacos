@@ -3,12 +3,17 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\OpenHouseTicketMail;
 use App\Models\IndividualityProfile;
 use App\Models\Program;
 use App\Models\News;
 use App\Models\Vacancy;
 use App\Models\AdmissionSetting;
 use App\Models\WebsiteAnalytic;
+use App\Models\Merchandise;
+use App\Models\OpenHouseSession;
+use App\Models\OpenHouseBooking;
 
 if (!function_exists('jacos_img')) {
     function jacos_img($path, $fallback = '') {
@@ -144,9 +149,11 @@ Route::get('/admission', function () {
 Route::get('/Admission', fn () => redirect()->route('admission'));
 
 Route::get('/news/all', function () {
-    // Menampilkan semua berita diurutkan dari yang terbaru
-    $articles = \App\Models\News::latest('created_at')->get();
-    return view('news-all', compact('articles'));
+    $allNews = Schema::hasTable('news')
+        ? News::latest()->get()
+        : collect();
+
+    return view('news-all', compact('allNews'));
 })->name('news.all');
 
 // 1. Route untuk Preschool & Kindergarten
@@ -168,3 +175,105 @@ Route::get('/primary-school', function () {
 Route::get('/maintenance-preview', function () {
     return view('errors.503');
 });
+
+Route::get('/merchandise', function () {
+    $merchandises = Schema::hasTable('merchandises')
+        ? Merchandise::where('is_active', true)->latest()->orderByDesc('id')->get()
+        : collect();
+
+    return view('merchandise', compact('merchandises'));
+})->name('merchandise');
+
+Route::get('/open-house', function () {
+    $sessions = Schema::hasTable('open_house_sessions')
+        ? OpenHouseSession::where('is_active', true)->orderBy('event_date', 'asc')->get()
+        : collect();
+
+    return view('open-house', compact('sessions'));
+})->name('open-house');
+
+// --- 1. ROUTE POST BOOKING (Dengan Auto-Append Excel/CSV) ---
+Route::post('/open-house/book', function (Request $request) {
+    $validated = $request->validate([
+        'open_house_session_id' => 'required|exists:open_house_sessions,id',
+        'parent_name'           => 'required|string|max:255',
+        'whatsapp'              => 'required|string|max:30',
+        'email'                 => 'required|email|max:255',
+        'student_name'          => 'required|string|max:255',
+        'target_level'          => 'required|string|max:100',
+        'seats_count'           => 'required|in:1,2',
+        'notes'                 => 'nullable|string|max:500',
+    ]);
+
+    $session = OpenHouseSession::findOrFail($validated['open_house_session_id']);
+    $seatsCount = (int) $validated['seats_count'];
+
+    if ($session->remaining_seats < $seatsCount) {
+        return back()->withErrors(['seats_count' => "Maaf, sisa kuota tinggal {$session->remaining_seats} orang."])->withInput();
+    }
+
+    $bookingCode = 'OH-JACOS-' . strtoupper(substr(uniqid(), -5));
+
+    $booking = OpenHouseBooking::create([
+        'open_house_session_id' => $session->id,
+        'booking_code'          => $bookingCode,
+        'parent_name'           => $validated['parent_name'],
+        'whatsapp'              => $validated['whatsapp'],
+        'email'                 => $validated['email'],
+        'student_name'          => $validated['student_name'],
+        'target_level'          => $validated['target_level'],
+        'seat_numbers'          => $seatsCount . ' Orang',
+        'seats_count'           => $seatsCount,
+        'status'                => 'Confirmed',
+        'notes'                 => $validated['notes'] ?? null,
+    ]);
+
+    // --- AUTO-APPEND KE FILE EXCEL/CSV ---
+    $csvRow = sprintf(
+        '"%s","%s","%s","%s","%s","%s","%s","%s","%s"',
+        $booking->booking_code,
+        $booking->parent_name,
+        $booking->whatsapp,
+        $booking->email,
+        $booking->student_name,
+        $booking->target_level,
+        $booking->seats_count,
+        $booking->status,
+        $booking->created_at->format('Y-m-d H:i:s')
+    );
+    Storage::disk('local')->append("open_house/rekap_sesi_{$session->id}.csv", $csvRow);
+
+    // Kirim Email
+    $emailSent = false;
+    try {
+        Mail::to($booking->email)->send(new OpenHouseTicketMail($booking));
+        $emailSent = true;
+    } catch (\Throwable $e) {
+        Log::error('Gagal mengirim email: ' . $e->getMessage());
+    }
+
+    return redirect()->route('open-house')->with('booking_success', [
+        'booking_code' => $booking->booking_code,
+        'session_name' => $session->title,
+        'event_date'   => $session->event_date->translatedFormat('l, d F Y'),
+        'event_time'   => $session->event_time,
+        'location'     => $session->location,
+        'parent_name'  => $booking->parent_name,
+        'email'        => $booking->email,
+        'student_name' => $booking->student_name,
+        'target_level' => $booking->target_level,
+        'seats_count'  => $booking->seats_count,
+    ]);
+})->name('open-house.book');
+
+
+// --- 2. ROUTE DOWNLOAD PDF E-TICKET ---
+Route::get('/open-house/ticket/{booking_code}/pdf', function ($booking_code) {
+    $booking = OpenHouseBooking::with('session')->where('booking_code', $booking_code)->firstOrFail();
+    
+    // Generate PDF menggunakan view khusus
+    $pdf = Pdf::loadView('pdf.e-ticket', compact('booking'));
+    
+    // Unduh file langsung
+    return $pdf->download("JACOS_ETicket_{$booking_code}.pdf");
+})->name('open-house.ticket.pdf');

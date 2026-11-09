@@ -4,10 +4,23 @@ namespace App\Models;
 
 use App\Traits\LogsAdminActivity;
 use Illuminate\Database\Eloquent\Model;
+use RalphJSmit\Laravel\SEO\Support\HasSEO;
+use RalphJSmit\Laravel\SEO\Support\SEOData;
 
 class News extends Model
 {
     use LogsAdminActivity;
+    use HasSEO;
+
+    public function getDynamicSEOData(): SEOData
+    {
+        return new SEOData(
+            title: $this->title,
+            description: $this->excerpt ?? \Illuminate\Support\Str::limit(strip_tags($this->body), 160),
+            image: $this->image,
+        );
+    }
+
 
     protected $guarded = [];
 
