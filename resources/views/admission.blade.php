@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Online School Admission 2026/2027 | Jakarta Cosmopolite Islamic School (JACOS)</title>
+    <title>School Admission | Jakarta Cosmopolite Islamic School (JACOS)</title>
     <meta name="description" content="Jakarta Cosmopolite Islamic School (JACOS) is currently welcoming new students through our online portal. Follow our streamlined admission procedure.">
     <link rel="icon" type="image/png" href="{{ asset('Asset/LOGO-JACOS.png') }}">
 
@@ -330,6 +330,9 @@
             <a href="{{ url('/merchandise') }}" data-i18n="nav.merchandise" class="nav-item nav-link-underlined {{ request()->is('merchandise*') ? 'active-nav' : '' }} text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
                 Merchandise
             </a>
+            <a href="{{ url('/open-house') }}" data-i18n="nav.open-house" class="nav-item nav-link-underlined {{ request()->is('open-house*') ? 'active-nav' : '' }} text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+                Open House
+            </a>
         </nav>
 
         <!-- 1.3 Pojok Kanan: Contact Us + Trilingual Language Switcher + Mobile Menu Button -->
@@ -413,6 +416,7 @@
             <a href="{{ url('/career') }}" data-i18n="nav.career" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Career</a>
             <a href="{{ url('/admission') }}" data-i18n="nav.admission" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Admission</a>
             <a href="{{ url('/merchandise') }}" data-i18n="nav.merchandise" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Merchandise</a>
+            <a href="{{ url('/open-house') }}" data-i18n="nav.open-house" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Open-House</a>
             <a href="https://wa.me/6282140000477" target="_blank" rel="noopener noreferrer" data-i18n="nav.contact" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Contact Us</a>
         </div>
     </div>

@@ -47,6 +47,15 @@ class NewsResource extends Resource
                     ->placeholder('Contoh: Admin JACOS / Media Edukasi')
                     ->required(),
 
+                Forms\Components\TextInput::make('external_url')
+                    ->label('Link Redirect ke Artikel Lain (Opsional)')
+                    ->placeholder('https://jacos.sch.id/news/judul-artikel')
+                    ->url()
+                    ->nullable()
+                    ->suffixIcon('heroicon-m-arrow-top-right-on-square')
+                    ->helperText('Opsional: Isi link ini jika artikel ingin langsung di-redirect ke halaman/artikel lain saat diklik. Kosongkan jika artikel ingin ditampilkan lengkap di pop-up baca berita.')
+                    ->columnSpanFull(),
+
                 Forms\Components\Toggle::make('is_featured')
                     ->label('Set as Featured Headline (Hanya 1 Berita Utama)')
                     ->helperText('Jika diaktifkan, berita Featured sebelumnya akan otomatis dinonaktifkan.')

@@ -4,7 +4,7 @@
     @includeIf('partials.gtm-head')
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JACOS Primary — Primary Islamic School with International Curriculum</title>
+    <title>Primary School | Jakarta Cosmopolite Islamic School (JACOS)</title>
     <meta name="description" content="JACOS Primary, Duren Sawit, East Jakarta. Primary Islamic school with an integrated national, Cambridge and Islamic curriculum. Admissions 2027/2028 now open.">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <link rel="icon" type="image/png" href="{{ asset('Asset/LOGO-JACOS.png') }}">
@@ -1093,7 +1093,7 @@
         </defs>
     </svg>
 
-        <!-- ==========================================================================
+    <!-- ==========================================================================
      SECTION 1: NAVBAR (LOGO POJOK KIRI & MENU 100% CENTER)
      ========================================================================== -->
 <header id="main-navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-gradient-to-b from-black/80 via-black/40 to-transparent py-4 lg:py-5">
@@ -1172,6 +1172,9 @@
             </a>
             <a href="{{ url('/merchandise') }}" data-i18n="nav.merchandise" class="nav-item nav-link-underlined {{ request()->is('merchandise*') ? 'active-nav' : '' }} text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
                 Merchandise
+            </a>
+            <a href="{{ url('/open-house') }}" data-i18n="nav.open-house" class="nav-item nav-link-underlined {{ request()->is('open-house*') ? 'active-nav' : '' }} text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+                Open House
             </a>
         </nav>
 
@@ -1256,6 +1259,7 @@
             <a href="{{ url('/career') }}" data-i18n="nav.career" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Career</a>
             <a href="{{ url('/admission') }}" data-i18n="nav.admission" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Admission</a>
             <a href="{{ url('/merchandise') }}" data-i18n="nav.merchandise" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Merchandise</a>
+            <a href="{{ url('/open-house') }}" data-i18n="nav.open-house" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Open-House</a>
             <a href="https://wa.me/6282140000477" target="_blank" rel="noopener noreferrer" data-i18n="nav.contact" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Contact Us</a>
         </div>
     </div>

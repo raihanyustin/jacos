@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Scheduled System Maintenance | Jakarta Cosmopolite Islamic School (JACOS)</title>
+    <title>System Maintenance | Jakarta Cosmopolite Islamic School (JACOS)</title>
     <meta name="description" content="Jakarta Cosmopolite Islamic School (JACOS) official website is currently undergoing scheduled maintenance to serve you better.">
     <link rel="icon" type="image/png" href="{{ asset('Asset/LOGO-JACOS.png') }}">
 
