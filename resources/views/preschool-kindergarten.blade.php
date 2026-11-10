@@ -92,10 +92,51 @@
                 </div>
             </div>
 
-            <span class="hidden sm:inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-jacos-indigo text-jacos-gold font-heading font-extrabold text-[11px] uppercase tracking-wider shadow-sm">
-                <span class="w-2 h-2 rounded-full bg-jacos-gold animate-ping"></span>
-                <span>Maintenance in Progress</span>
-            </span>
+            <div class="flex items-center gap-3">
+                <span class="hidden sm:inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-jacos-indigo text-jacos-gold font-heading font-extrabold text-[11px] uppercase tracking-wider shadow-sm">
+                    <span class="w-2 h-2 rounded-full bg-jacos-gold animate-ping"></span>
+                    <span>Maintenance in Progress</span>
+                </span>
+
+                <!-- Trilingual Language Switcher Dropdown -->
+                <div class="relative" id="lang-switcher-container">
+                    <button type="button"
+                            id="lang-switcher-btn"
+                            onclick="document.getElementById('lang-dropdown-menu').classList.toggle('hidden')"
+                            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-jacos-indigo hover:bg-jacos-blue text-white font-heading font-bold text-xs uppercase tracking-wider transition-all focus:outline-none shadow-sm"
+                            aria-label="Select Language">
+                        <span id="current-lang-flag" class="w-5 h-3.5 rounded-[3px] overflow-hidden inline-flex shrink-0 shadow-sm"></span>
+                        <span id="current-lang-code">EN</span>
+                        <i class="ph-bold ph-caret-down text-[11px]"></i>
+                    </button>
+
+                    <div id="lang-dropdown-menu" class="hidden absolute right-0 mt-2.5 w-48 bg-white rounded-2xl shadow-editorial border border-slate-100 border-t-4 border-t-jacos-gold p-2 z-50 space-y-1 text-left">
+                        <button type="button" onclick="setJacosLanguage('en')" class="lang-option w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-slate-50 transition-colors text-xs font-heading font-bold text-jacos-indigo" data-lang-opt="en">
+                            <span class="flex items-center gap-2.5">
+                                <svg class="w-5 h-3.5 rounded-[3px] shadow-sm shrink-0" viewBox="0 0 60 30"><clipPath id="s"><path d="M0,0 v30 h60 v-30 z"/></clipPath><g clip-path="url(#s)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>
+                                <span>English</span>
+                            </span>
+                            <span class="text-[10px] font-extrabold text-jacos-blue">EN</span>
+                        </button>
+
+                        <button type="button" onclick="setJacosLanguage('id')" class="lang-option w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-slate-50 transition-colors text-xs font-heading font-bold text-jacos-indigo" data-lang-opt="id">
+                            <span class="flex items-center gap-2.5">
+                                <svg class="w-5 h-3.5 rounded-[3px] shadow-sm border border-slate-200 shrink-0" viewBox="0 0 3 2"><rect width="3" height="1" fill="#E70011"/><rect y="1" width="3" height="1" fill="#FFFFFF"/></svg>
+                                <span>Indonesia</span>
+                            </span>
+                            <span class="text-[10px] font-extrabold text-jacos-blue">ID</span>
+                        </button>
+
+                        <button type="button" onclick="setJacosLanguage('ar')" class="lang-option w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-slate-50 transition-colors text-xs font-bold text-jacos-indigo" style="font-family: 'IBM Plex Sans Arabic', sans-serif;" data-lang-opt="ar">
+                            <span class="flex items-center gap-2.5">
+                                <svg class="w-5 h-3.5 rounded-[3px] shadow-sm shrink-0" viewBox="0 0 30 20"><rect width="30" height="20" fill="#006C35"/><rect x="6" y="6" width="18" height="4" rx="1" fill="#FFFFFF" opacity="0.9"/><rect x="8" y="12" width="14" height="1.8" rx="0.9" fill="#FFFFFF"/></svg>
+                                <span>العربية</span>
+                            </span>
+                            <span class="text-[10px] font-heading font-extrabold text-jacos-blue">AR</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
         </div>
     </header>
 
@@ -217,5 +258,6 @@
         <p>© 2026 Jakarta Cosmopolite Islamic School (JACOS). Nurturing Faith &bull; Building Character &bull; Inspiring Joyful Learning.</p>
     </footer>
 
+    @includeIf('partials.trilingual')
 </body>
 </html>

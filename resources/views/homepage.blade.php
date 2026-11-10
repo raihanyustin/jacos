@@ -1159,7 +1159,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 relative z-10">
                 <div class="lg:col-span-4 flex justify-center">
                     <div class="w-48 h-48 sm:w-56 sm:h-56 rounded-full bg-white/10 backdrop-blur-md border-4 border-jacos-gold p-5 flex items-center justify-center shadow-2xl group-hover:scale-105 transition-transform duration-500">
-                        <img src="{{ asset('Asset/Mascot/Jebee&Jeboo.jpeg') }}"
+                        <img src="{{ asset('Asset/Mascot/Jebee&Jeboo.png') }}"
                              onerror="this.src='{{ asset('Asset/LOGO-JACOS.png') }}'"
                              alt="Jebee & Jeboo"
                              class="w-full h-full object-contain drop-shadow-xl">

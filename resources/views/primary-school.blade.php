@@ -2150,5 +2150,6 @@
             }
         });
     </script>
+    @includeIf('partials.trilingual')
 </body>
 </html>
