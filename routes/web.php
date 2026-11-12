@@ -456,3 +456,18 @@ Route::post('/screening/confirm', function (Request $request) {
         'whatsapp_url'      => $whatsappUrl,
     ]);
 })->name('screening.confirm'); 
+
+// 1. Route untuk halaman Connect (Hubungi Kami)
+Route::get('/connect', function () {
+    return view('connect');
+})->name('connect');
+
+// 2. Route untuk halaman Primary Admissions (Pendaftaran SD)
+Route::get('/admission/primary', function () {
+    return view('primary-admissions');
+})->name('admission.primary');
+
+// 3. Route untuk halaman Kindergarten Admissions (Pendaftaran TK)
+Route::get('/admission/kindergarten', function () {
+    return view('kindergarten-admissions');
+})->name('admission.kindergarten');

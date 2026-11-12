@@ -41,6 +41,14 @@
         unicode-bidi: plaintext;
     }
 
+    /* Pastikan font logo tidak ikut berubah saat ganti bahasa */
+    html[lang="ar"] #navbar-logo-text,
+    html[lang="ar"] #navbar-logo-text *,
+    html[lang="ar"] .logo-safe-zone,
+    html[lang="ar"] .logo-safe-zone * {
+        font-family: 'Montserrat', sans-serif !important;
+    }
+
     .lang-option.active-lang {
         background-color: rgba(13, 114, 181, 0.08);
         color: #0D72B5;
@@ -171,7 +179,7 @@
     "\"Kombinasi kurikulum modern dan pembiasaan adab Islami setiap hari terasa nyata hasilnya di rumah. Rayyan sangat senang bersekolah dan antusias belajar setiap paginya.\"": {
         "en": "\"The combination of a modern curriculum and daily Islamic manners brings real results at home. Rayyan loves going to school and is enthusiastic about learning every morning.\"",
         "id": "\"Kombinasi kurikulum modern dan pembiasaan adab Islami setiap hari terasa nyata hasilnya di rumah. Rayyan sangat senang bersekolah dan antusias belajar setiap paginya.\"",
-        "ar": "\"إن الجمع بين المنهج الحديث وممارسة الآداب الإسلامية اليومية يظهر أثره الحقيقي في المنزل. ريان سعيد جداً بالذهاب إلى المدرسة ومتحمس للتعلم كل صباح.\""
+        "ar": "\"إن الجمع بين المنهج الحديث وممارسة الآداب الإسلامية اليومية يظهر أثره الحقيقي في المنزل. Rayyan سعيد جداً بالذهاب إلى المدرسة ومتحمس للتعلم كل صباح.\""
     },
     "\"Pendekatan trilingual (Inggris, Arab, Indonesia) diajarkan secara kontekstual dan natural. Guru-gurunya sangat atentif, komunikatif, dan selalu memeluk keunikan setiap anak.\"": {
         "en": "\"The trilingual approach (English, Arabic, Indonesian) is taught contextually and naturally. The teachers are very attentive, communicative, and always embrace the uniqueness of every child.\"",
@@ -661,7 +669,7 @@
     "Assoc. Prof. Dr. KH. Didi Supandi, Lc., M.A.": {
         "en": "Assoc. Prof. Dr. KH. Didi Supandi, Lc., M.A.",
         "id": "Assoc. Prof. Dr. KH. Didi Supandi, Lc., M.A.",
-        "ar": "الأستاذ المشارك الدكتور كياهي الحاج ديدي سوباندي"
+        "ar": "Assoc. Prof. Dr. KH. Didi Supandi, Lc., M.A."
     },
     "At": {
         "en": "At",
@@ -674,14 +682,14 @@
         "ar": "في جاكوس، التدريس أكثر من مجرد مهنة؛ إنه"
     },
     "Ayah Dimas": {
-        "en": "Mr. Dimas",
+        "en": "Ayah Dimas",
         "id": "Ayah Dimas",
-        "ar": "الأب ديماس"
+        "ar": "Ayah Dimas"
     },
     "Ayah Farhan": {
-        "en": "Mr. Farhan",
+        "en": "Ayah Farhan",
         "id": "Ayah Farhan",
-        "ar": "الأب فرحان"
+        "ar": "Ayah Farhan"
     },
     "Baca Selengkapnya": {
         "en": "Read More",
@@ -716,7 +724,7 @@
     "Bearie": {
         "en": "Bearie",
         "id": "Bearie",
-        "ar": "بيري (Bearie)"
+        "ar": "Bearie"
     },
     "Beli Sekarang di E-Commerce": {
         "en": "Buy Now on Official E-Commerce",
@@ -779,14 +787,14 @@
         "ar": "بناء الشخصية"
     },
     "Bunda Kyora": {
-        "en": "Mrs. Kyora",
+        "en": "Bunda Kyora",
         "id": "Bunda Kyora",
-        "ar": "والدة كيورا"
+        "ar": "Bunda Kyora"
     },
     "Bunda Rania": {
-        "en": "Mrs. Rania",
+        "en": "Bunda Rania",
         "id": "Bunda Rania",
-        "ar": "والدة رانيا"
+        "ar": "Bunda Rania"
     },
     "Buy Now": {
         "en": "Buy Now",
@@ -901,7 +909,7 @@
     "Cinder Hollow": {
         "en": "Cinder Hollow",
         "id": "Cinder Hollow",
-        "ar": "سيندر هولو (Cinder Hollow)"
+        "ar": "Cinder Hollow"
     },
     "Class Schedule:": {
         "en": "Class Schedule:",
@@ -996,7 +1004,7 @@
     "COSMOPOLITE": {
         "en": "COSMOPOLITE",
         "id": "COSMOPOLITE",
-        "ar": "كوزموبوليت"
+        "ar": "COSMOPOLITE"
     },
     "Courage & Leadership": {
         "en": "Courage & Leadership",
@@ -1146,7 +1154,7 @@
     "Dr. Nawar Ariffin": {
         "en": "Dr. Nawar Ariffin",
         "id": "Dr. Nawar Ariffin",
-        "ar": "الدكتور نوار عريفين"
+        "ar": "Dr. Nawar Ariffin"
     },
     "Duren Sawit, East Jakarta": {
         "en": "Duren Sawit, East Jakarta",
@@ -1206,7 +1214,7 @@
     "Elly Risman Musa": {
         "en": "Elly Risman Musa",
         "id": "Elly Risman Musa",
-        "ar": "إيلي ريسمان موسى"
+        "ar": "Elly Risman Musa"
     },
     "Email Address *": {
         "en": "Email Address *",
@@ -1406,7 +1414,7 @@
     "Foppy": {
         "en": "Foppy",
         "id": "Foppy",
-        "ar": "فوبي (Foppy)"
+        "ar": "Foppy"
     },
     "for international science and global discourse,": {
         "en": "for international science and global discourse,",
@@ -1431,7 +1439,7 @@
     "From Los Angeles to Kuala Lumpur, Prof. Betania's journey in education brings a world-class perspective to our school.": {
         "en": "From Los Angeles to Kuala Lumpur, Prof. Betania's journey in education brings a world-class perspective to our school.",
         "id": "Dari Los Angeles hingga Kuala Lumpur, perjalanan Prof. Betania di dunia pendidikan menghadirkan perspektif kelas dunia ke sekolah kami.",
-        "ar": "من لوس أنجلوس إلى كوالالمبور، تضفي رحلة البروفيسورة بيتانيا التعليمية منظوراً عالمي المستوى لمدرستنا."
+        "ar": "من لوس أنجلوس إلى كوالالمبور، تضفي رحلة Prof. Betania التعليمية منظوراً عالمي المستوى لمدرستنا."
     },
     "Full Name & Title *": {
         "en": "Full Name & Title *",
@@ -1456,7 +1464,7 @@
     "Glee": {
         "en": "Glee",
         "id": "Glee",
-        "ar": "جلي (Glee)"
+        "ar": "Glee"
     },
     "Global & Islamic Standard": {
         "en": "Global & Islamic Standard",
@@ -1541,7 +1549,7 @@
     "Hj. Ida Farida, S.E., M.M.": {
         "en": "Hj. Ida Farida, S.E., M.M.",
         "id": "Hj. Ida Farida, S.E., M.M.",
-        "ar": "الحاجة إيدا فريدة"
+        "ar": "Hj. Ida Farida, S.E., M.M."
     },
     "Holistic Curriculum & Co-Curricular": {
         "en": "Holistic Curriculum & Co-Curricular",
@@ -1711,12 +1719,12 @@
     "Islamic School": {
         "en": "Islamic School",
         "id": "Islamic School",
-        "ar": "الإسلامية"
+        "ar": "Islamic School"
     },
     "ISLAMIC SCHOOL": {
         "en": "ISLAMIC SCHOOL",
         "id": "ISLAMIC SCHOOL",
-        "ar": "الإسلامية"
+        "ar": "ISLAMIC SCHOOL"
     },
     "JACOS": {
         "en": "JACOS",
@@ -1801,12 +1809,12 @@
     "Jade Grizzly": {
         "en": "Jade Grizzly",
         "id": "Jade Grizzly",
-        "ar": "جيد غريزلي (Jade Grizzly)"
+        "ar": "Jade Grizzly"
     },
     "JAKARTA": {
         "en": "JAKARTA",
         "id": "JAKARTA",
-        "ar": "مدرسة جاكرتا"
+        "ar": "JAKARTA"
     },
     "Jakarta Cosmopolite": {
         "en": "Jakarta Cosmopolite",
@@ -1841,12 +1849,12 @@
     "Jebee &": {
         "en": "Jebee &",
         "id": "Jebee &",
-        "ar": "جيبي و"
+        "ar": "Jebee &"
     },
     "Jeboo": {
         "en": "Jeboo",
         "id": "Jeboo",
-        "ar": "جيبو"
+        "ar": "Jeboo"
     },
     "JEC Jakarta Education Summit 2026": {
         "en": "JEC Jakarta Education Summit 2026",
@@ -2356,22 +2364,22 @@
     "Orang Tua Ananda Athar — Grade 2": {
         "en": "Parent of Athar — Grade 2",
         "id": "Orang Tua Ananda Athar — Kelas 2 SD",
-        "ar": "ولي أمر الطالب أثار — الصف الثاني"
+        "ar": "ولي أمر الطالب Athar — الصف الثاني"
     },
     "Orang Tua Ananda Malika — Grade 1": {
         "en": "Parent of Malika — Grade 1",
         "id": "Orang Tua Ananda Malika — Kelas 1 SD",
-        "ar": "ولي أمر الطالبة مليكة — الصف الأول"
+        "ar": "ولي أمر الطالبة Malika — الصف الأول"
     },
     "Orang Tua Ananda Rayyan — Grade 3": {
         "en": "Parent of Rayyan — Grade 3",
         "id": "Orang Tua Ananda Rayyan — Kelas 3 SD",
-        "ar": "ولي أمر الطالب ريان — الصف الثالث"
+        "ar": "ولي أمر الطالب Rayyan — الصف الثالث"
     },
     "Orang Tua Kyora Elea - Grade 3": {
         "en": "Parent of Kyora Elea - Grade 3",
         "id": "Orang Tua Kyora Elea - Kelas 3 SD",
-        "ar": "ولي أمر الطالبة كيورا إيليا - الصف الثالث"
+        "ar": "ولي أمر الطالبة Kyora Elea - الصف الثالث"
     },
     "Original Link": {
         "en": "Original Link",
@@ -2586,7 +2594,7 @@
     "Prof. Madya Dr. Hj. Betania Kartika, M.A.": {
         "en": "Prof. Madya Dr. Hj. Betania Kartika, M.A.",
         "id": "Prof. Madya Dr. Hj. Betania Kartika, M.A.",
-        "ar": "الأستاذة المشاركة الدكتورة الحاجة بيتانيا كارتيكا"
+        "ar": "Prof. Madya Dr. Hj. Betania Kartika, M.A."
     },
     "Profiles": {
         "en": "Profiles",
@@ -2751,7 +2759,7 @@
     "Roarie": {
         "en": "Roarie",
         "id": "Roarie",
-        "ar": "روري (Roarie)"
+        "ar": "Roarie"
     },
     "Robotics, Science & Storytelling": {
         "en": "Robotics, Science & Storytelling",
@@ -2871,7 +2879,7 @@
     "Simbol utama keceriaan, adab Islami, dan semangat eksplorasi tanpa batas di Jakarta Cosmopolite Islamic School. Jebee & Jeboo menyambut setiap siswa untuk tumbuh menjadi pemimpin dunia yang berakhlak mulia.": {
         "en": "The main symbol of joy, Islamic adab, and boundless exploration at Jakarta Cosmopolite Islamic School. Jebee & Jeboo welcome every student to grow into global leaders of noble character.",
         "id": "Simbol utama keceriaan, adab Islami, dan semangat eksplorasi tanpa batas di Jakarta Cosmopolite Islamic School. Jebee & Jeboo menyambut setiap siswa untuk tumbuh menjadi pemimpin dunia yang berakhlak mulia.",
-        "ar": "الرمز الرئيسي للبهجة والأدب الإسلامي وروح الاستكشاف بلا حدود في مدرسة جاكرتا كوزموبوليت الإسلامية. يرحب جيبي وجيبو بكل طالب لينمو قائداً عالمياً ذا أخلاق نبيلة."
+        "ar": "الرمز الرئيسي للبهجة والأدب الإسلامي وروح الاستكشاف بلا حدود في مدرسة جاكرتا كوزموبوليت الإسلامية. يرحب Jebee & Jeboo بكل طالب لينمو قائداً عالمياً ذا أخلاق نبيلة."
     },
     "Smart Classrooms & Green Area": {
         "en": "Smart Classrooms & Green Area",
@@ -2926,7 +2934,7 @@
     "Strom Eagle": {
         "en": "Strom Eagle",
         "id": "Strom Eagle",
-        "ar": "ستروم إيغل (Strom Eagle)"
+        "ar": "Strom Eagle"
     },
     "Structured Tahfiz Al-Qur'an & Islamic Character Building": {
         "en": "Structured Tahfiz Al-Qur'an & Islamic Character Building",
@@ -3046,7 +3054,7 @@
     "Thunder Roar": {
         "en": "Thunder Roar",
         "id": "Thunder Roar",
-        "ar": "ثاندر رور (Thunder Roar)"
+        "ar": "Thunder Roar"
     },
     "TikTok & YouTube:": {
         "en": "TikTok & YouTube:",
@@ -3285,8 +3293,8 @@
     },
     "With specialized parenting training from Florida State University, Mrs. Elly ensures that our school remains a safe haven for emotional growth.": {
         "en": "With specialized parenting training from Florida State University, Mrs. Elly ensures that our school remains a safe haven for emotional growth.",
-        "id": "Dengan pelatihan parenting khusus dari Florida State University, Ibu Elly memastikan bahwa sekolah kami menjadi tempat berlindung yang aman bagi perkembangan emosional anak.",
-        "ar": "بفضل تدريبها المتخصص في التربية الأسرية من جامعة ولاية فلوريدا، تضمن السيدة إيلي أن تظل مدرستنا ملاذاً آمناً للنمو العاطفي والنفسي."
+        "id": "Dengan pelatihan parenting khusus dari Florida State University, Mrs. Elly memastikan bahwa sekolah kami menjadi tempat berlindung yang aman bagi perkembangan emosional anak.",
+        "ar": "بفضل تدريبها المتخصص في التربية الأسرية من جامعة ولاية فلوريدا، تضمن Mrs. Elly أن تظل مدرستنا ملاذاً آمناً للنمو العاطفي والنفسي."
     },
     "With Us": {
         "en": "With Us",
@@ -3364,9 +3372,9 @@
         "ar": "الاسم الكامل للطفل"
     },
     "Contoh: Bunda Sarah / Bapak Pratama": {
-        "en": "e.g., Mrs. Sarah / Mr. Pratama",
+        "en": "e.g., Bunda Sarah / Bapak Pratama",
         "id": "Contoh: Bunda Sarah / Bapak Pratama",
-        "ar": "مثال: السيدة سارة / السيد براتاما"
+        "ar": "مثال: Bunda Sarah / Bapak Pratama"
     },
     "e.g., 4 Years Old": {
         "en": "e.g., 4 Years Old",
@@ -3374,9 +3382,9 @@
         "ar": "مثال: 4 سنوات"
     },
     "e.g., Bapak/Ibu Ahmad": {
-        "en": "e.g., Mr./Mrs. Ahmad",
+        "en": "e.g., Bapak/Ibu Ahmad",
         "id": "Contoh: Bapak/Ibu Ahmad",
-        "ar": "مثال: السيد/السيدة أحمد"
+        "ar": "مثال: Bapak/Ibu Ahmad"
     },
     "e.g., S1 PGSD GPA 3.65, 3 years teaching experience, TOEFL ITP 530 / TOEIC 785...": {
         "en": "e.g., B.Ed. Primary Education GPA 3.65, 3 years teaching experience, TOEFL ITP 530 / TOEIC 785...",
@@ -3384,9 +3392,9 @@
         "ar": "مثال: بكالوريوس تربية بمعدل 3.65، خبرة تدريس 3 سنوات، درجة TOEFL 530..."
     },
     "e.g., Siti Rahmah, S.Pd.": {
-        "en": "e.g., Siti Rahmah, B.Ed.",
+        "en": "e.g., Siti Rahmah, S.Pd.",
         "id": "Contoh: Siti Rahmah, S.Pd.",
-        "ar": "مثال: سيتي رحمة، بكالوريوس تربية"
+        "ar": "مثال: Siti Rahmah, S.Pd."
     },
     "https://drive.google.com/...": {
         "en": "https://drive.google.com/...",
@@ -4483,7 +4491,7 @@
                         if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'CODE') {
                             return NodeFilter.FILTER_REJECT;
                         }
-                        if (parent.closest('#lang-switcher-container')) {
+                        if (parent.closest('#lang-switcher-container, #navbar-logo-text, .logo-safe-zone, #modal-student-name, .indiv-portrait-card h3, .indiv-card-item h3')) {
                             return NodeFilter.FILTER_REJECT;
                         }
                         if (parent.hasAttribute('data-i18n')) {

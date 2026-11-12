@@ -1324,7 +1324,7 @@
                             <svg class="icon"><use href="#i-wa"/></svg>
                             <span>Chat With Admissions</span>
                         </a>
-                        <a class="btn btn-blue" href="{{ url('/admission') }}">
+                        <a class="btn btn-blue" href="https://jacos.sch.id/primary-admissions/">
                             <svg class="icon"><use href="#i-file"/></svg>
                             <span>Apply Primary</span>
                         </a>
