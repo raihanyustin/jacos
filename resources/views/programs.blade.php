@@ -182,15 +182,14 @@
     @include('partials.gtm-body')
 
     <!-- ==========================================================================
-         SECTION 1: NAVBAR (TRANSPARENT AT TOP -> SOLID WHITE ON SCROLL DOWN)
+         SECTION 1: NAVBAR (DENGAN DROPDOWN OPEN HOUSE & SCREENING SISWA)
          ========================================================================== -->
     <header id="main-navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-gradient-to-b from-black/80 via-black/40 to-transparent py-4 lg:py-5">
-        <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 flex items-center justify-between">
+        <div class="relative w-full px-4 sm:px-8 lg:px-10 flex items-center justify-between">
 
-            <!-- 1.1 Left: Official JACOS Shield Logogram + 3-Line Logotype -->
-            <a href="/" class="logo-safe-zone flex items-center gap-3.5 group focus:outline-none shrink-0" aria-label="Jakarta Cosmopolite Islamic School Home">
-                <img src="Asset/LOGO-JACOS.png" alt="" class="w-16 h-16 object-contain transition-transform duration-300 group-hover:scale-105">
-
+            <!-- 1.1 Pojok Kiri: Logo JACOS -->
+            <a href="{{ url('/') }}" class="logo-safe-zone flex items-center gap-3.5 group focus:outline-none shrink-0 z-10" aria-label="Jakarta Cosmopolite Islamic School Home">
+                <img src="{{ asset('Asset/LOGO-JACOS.png') }}" alt="Logo JACOS" class="w-14 h-14 sm:w-16 sm:h-16 object-contain transition-transform duration-300 group-hover:scale-105">
                 <div id="navbar-logo-text" class="flex flex-col justify-center leading-[1.12] tracking-wide font-heading font-extrabold text-white transition-colors duration-300 text-xs sm:text-sm md:text-[15px]">
                     <span>JAKARTA</span>
                     <span>COSMOPOLITE</span>
@@ -198,96 +197,117 @@
                 </div>
             </a>
 
-            <!-- 1.2 Center: Main Navigation Menu (Centered) -->
-            <nav class="hidden lg:flex flex-1 items-center justify-center px-8 space-x-8 xl:space-x-10" aria-label="Primary Navigation">
-                <a href="/" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+            <!-- 1.2 Tengah (Center): Menu Navigasi -->
+            <nav class="hidden lg:flex items-center justify-center space-x-5 xl:space-x-7 lg:absolute lg:left-1/2 lg:-translate-x-1/2 z-10 whitespace-nowrap" aria-label="Primary Navigation">
+                <a href="{{ url('/') }}" data-i18n="nav.home" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
                     Home
                 </a>
 
-                <!-- Programs Menu with Hover Dropdown -->
+                <!-- Programs Dropdown (AKTIF) -->
                 <div class="relative group">
-                    <a href="#" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors inline-flex items-center gap-1.5">
-                        <span>Programs</span>
+                    <a href="{{ url('/programs') }}" class="nav-item nav-link-underlined active-nav text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors inline-flex items-center gap-1.5">
+                        <span data-i18n="nav.programs">Programs</span>
                         <i class="ph-bold ph-caret-down text-xs transition-transform duration-300 group-hover:rotate-180"></i>
                     </a>
-
-                    <!-- Dropdown Panel (Muncul saat Hover) -->
-                    <div class="absolute left-1/2 -translate-x-1/2 top-full pt-4 w-72 opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-300 z-50">
-                        <div class="bg-white rounded-2xl shadow-editorial border border-slate-100 border-t-4 border-t-jacos-gold p-2.5 space-y-1">
-                            
-                            <!-- Option 1: Preschool & Kindergarten -->
-                            <a href="/preschool-kindergarten" class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 transition-colors group/item">
+                    <div class="absolute left-1/2 -translate-x-1/2 top-full pt-4 w-72 opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-300 z-50 whitespace-normal">
+                        <div class="bg-white rounded-2xl shadow-editorial border border-slate-100 border-t-4 border-t-jacos-gold p-2.5 space-y-1 text-left">
+                            <a href="{{ route('programs.preschool', [], false) }}" class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 transition-colors group/item">
                                 <div class="w-9 h-9 rounded-xl bg-jacos-blue/10 text-jacos-blue group-hover/item:bg-jacos-blue group-hover/item:text-white flex items-center justify-center shrink-0 transition-colors mt-0.5">
                                     <i class="ph-fill ph-backpack text-lg"></i>
                                 </div>
                                 <div>
-                                    <span class="block font-heading font-extrabold text-xs text-jacos-indigo group-hover/item:text-jacos-blue transition-colors">
-                                        1. Preschool &amp; Kindergarten
-                                    </span>
-                                    <span class="block font-body text-[11px] text-slate-500 mt-0.5">
-                                        Ages 2.5 – 6 Years (P1–P2 &amp; K1–K2)
-                                    </span>
+                                    <span data-i18n="nav.preschool_title" class="block font-heading font-extrabold text-xs text-jacos-indigo group-hover/item:text-jacos-blue transition-colors">1. Preschool &amp; Kindergarten</span>
+                                    <span data-i18n="nav.preschool_sub" class="block font-body text-[11px] text-slate-500 mt-0.5">Ages 2.5 – 6 Years (P1–P2 &amp; K1–K2)</span>
                                 </div>
                             </a>
-
-                            <!-- Option 2: Primary School -->
-                            <a href="/primary-school" class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 transition-colors group/item">
-                                <div class="w-9 h-9 rounded-xl bg-jacos-indigo/10 text-jacos-indigo group-hover/item:bg-jacos-indigo group-hover/item:text-jacos-gold flex items-center justify-center shrink-0 transition-colors mt-0.5">
+                            <a href="{{ route('programs.primary', [], false) }}" class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 transition-colors group/item">
+                                <div class="w-9 h-9 rounded-xl bg-jacos-indigo text-jacos-gold flex items-center justify-center shrink-0 transition-colors mt-0.5">
                                     <i class="ph-fill ph-graduation-cap text-lg"></i>
                                 </div>
                                 <div>
-                                    <span class="block font-heading font-extrabold text-xs text-jacos-indigo group-hover/item:text-jacos-blue transition-colors">
-                                        2. Primary School
-                                    </span>
-                                    <span class="block font-body text-[11px] text-slate-500 mt-0.5">
-                                        Ages 6 – 12 Years (Grades 1 – 6)
-                                    </span>
+                                    <span data-i18n="nav.primary_title" class="block font-heading font-extrabold text-xs text-jacos-indigo group-hover/item:text-jacos-blue transition-colors">2. Primary School</span>
+                                    <span data-i18n="nav.primary_sub" class="block font-body text-[11px] text-slate-500 mt-0.5">Ages 6 – 12 Years (Grades 1 – 6)</span>
                                 </div>
                             </a>
-
                         </div>
                     </div>
                 </div>
 
-                <a href="/news" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+                <a href="{{ url('/news') }}" data-i18n="nav.news" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
                     News
                 </a>
-                <a href="/career" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+                <a href="{{ url('/career') }}" data-i18n="nav.career" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
                     Career
                 </a>
-                <a href="/admission" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+                <a href="{{ url('/admission') }}" data-i18n="nav.admission" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
                     Admission
+                </a>
+
+                <!-- Open House & Screening Siswa Dropdown -->
+                <div class="relative group">
+                    <a href="{{ url('/open-house') }}" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors inline-flex items-center gap-1.5">
+                        <span data-i18n="nav.activity">Activity</span>
+                        <i class="ph-bold ph-caret-down text-xs transition-transform duration-300 group-hover:rotate-180"></i>
+                    </a>
+
+                    <div class="absolute left-1/2 -translate-x-1/2 top-full pt-4 w-80 opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-300 z-50 whitespace-normal">
+                        <div class="bg-white rounded-2xl shadow-editorial border border-slate-100 border-t-4 border-t-jacos-gold p-2.5 space-y-1 text-left">
+                            <a href="{{ url('/open-house') }}" class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 transition-colors group/item">
+                                <div class="w-9 h-9 rounded-xl bg-jacos-blue/10 text-jacos-blue group-hover/item:bg-jacos-blue group-hover/item:text-white flex items-center justify-center shrink-0 transition-colors mt-0.5">
+                                    <i class="ph-fill ph-calendar-check text-lg"></i>
+                                </div>
+                                <div>
+                                    <span data-i18n="nav.open_house_item" class="block font-heading font-extrabold text-xs text-jacos-indigo group-hover/item:text-jacos-blue transition-colors">
+                                        1. Open House Registration
+                                    </span>
+                                    <span data-i18n="nav.open_house_sub" class="block font-body text-[11px] text-slate-500 mt-0.5">
+                                        Campus Tour, Talkshow &amp; E-Ticket
+                                    </span>
+                                </div>
+                            </a>
+
+                            <a href="{{ url('/screening') }}" class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 transition-colors group/item">
+                                <div class="w-9 h-9 rounded-xl bg-jacos-indigo text-jacos-gold flex items-center justify-center shrink-0 transition-colors mt-0.5">
+                                    <i class="ph-fill ph-student text-lg"></i>
+                                </div>
+                                <div>
+                                    <span data-i18n="nav.screening_title" class="block font-heading font-extrabold text-xs text-jacos-indigo group-hover/item:text-jacos-blue transition-colors">
+                                        2. Screening Siswa (Observasi)
+                                    </span>
+                                    <span data-i18n="nav.screening_sub" class="block font-body text-[11px] text-slate-500 mt-0.5">
+                                        Observasi Kesiapan Belajar 2027/2028
+                                    </span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="{{ url('/merchandise') }}" data-i18n="nav.merchandise" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+                    Merchandise
                 </a>
             </nav>
 
-            <!-- 1.3 Right: Contact Us Link & Mobile Menu Button -->
-            <div class="flex items-center justify-end space-x-5 shrink-0">
-                <a href="https://wa.me/6282140000477" class="nav-item nav-link-underlined hidden lg:inline-block text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
+            <!-- 1.3 Pojok Kanan: Contact Us + Bahasa + Hamburger -->
+            <div class="flex items-center justify-end space-x-4 shrink-0 z-10">
+                <a href="https://wa.me/6282140000477" target="_blank" rel="noopener noreferrer" data-i18n="nav.contact" class="nav-item nav-link-underlined hidden lg:inline-block text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
                     Contact Us
                 </a>
 
-                <!-- Trilingual Language Switcher Dropdown -->
                 <div class="relative" id="lang-switcher-container">
-                    <button type="button"
-                            id="lang-switcher-btn"
-                            onclick="document.getElementById('lang-dropdown-menu').classList.toggle('hidden')"
-                            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 text-white font-heading font-bold text-xs uppercase tracking-wider backdrop-blur-md transition-all focus:outline-none shadow-sm"
-                            aria-label="Select Language">
+                    <button type="button" id="lang-switcher-btn" onclick="document.getElementById('lang-dropdown-menu').classList.toggle('hidden')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 text-white font-heading font-bold text-xs uppercase tracking-wider backdrop-blur-md transition-all focus:outline-none shadow-sm">
                         <span id="current-lang-flag" class="w-5 h-3.5 rounded-[3px] overflow-hidden inline-flex shrink-0 shadow-sm"></span>
                         <span id="current-lang-code">EN</span>
                         <i class="ph-bold ph-caret-down text-[11px]"></i>
                     </button>
-
-                    <!-- Pilihan 3 Bahasa dengan Simbol Bendera -->
                     <div id="lang-dropdown-menu" class="hidden absolute right-0 mt-2.5 w-48 bg-white rounded-2xl shadow-editorial border border-slate-100 border-t-4 border-t-jacos-gold p-2 z-50 space-y-1 text-left">
                         <button type="button" onclick="setJacosLanguage('en')" class="lang-option w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-slate-50 transition-colors text-xs font-heading font-bold text-jacos-indigo" data-lang-opt="en">
                             <span class="flex items-center gap-2.5">
-                                <svg class="w-5 h-3.5 rounded-[3px] shadow-sm shrink-0" viewBox="0 0 60 30"><clipPath id="s"><path d="M0,0 v30 h60 v-30 z"/></clipPath><g clip-path="url(#s)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>
+                                <svg class="w-5 h-3.5 rounded-[3px] shadow-sm shrink-0" viewBox="0 0 60 30"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg>
                                 <span>English</span>
                             </span>
                             <span class="text-[10px] font-extrabold text-jacos-blue">EN</span>
                         </button>
-
                         <button type="button" onclick="setJacosLanguage('id')" class="lang-option w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-slate-50 transition-colors text-xs font-heading font-bold text-jacos-indigo" data-lang-opt="id">
                             <span class="flex items-center gap-2.5">
                                 <svg class="w-5 h-3.5 rounded-[3px] shadow-sm border border-slate-200 shrink-0" viewBox="0 0 3 2"><rect width="3" height="1" fill="#E70011"/><rect y="1" width="3" height="1" fill="#FFFFFF"/></svg>
@@ -295,7 +315,6 @@
                             </span>
                             <span class="text-[10px] font-extrabold text-jacos-blue">ID</span>
                         </button>
-
                         <button type="button" onclick="setJacosLanguage('ar')" class="lang-option w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-slate-50 transition-colors text-xs font-bold text-jacos-indigo" style="font-family: 'IBM Plex Sans Arabic', sans-serif;" data-lang-opt="ar">
                             <span class="flex items-center gap-2.5">
                                 <svg class="w-5 h-3.5 rounded-[3px] shadow-sm shrink-0" viewBox="0 0 30 20"><rect width="30" height="20" fill="#006C35"/><rect x="6" y="6" width="18" height="4" rx="1" fill="#FFFFFF" opacity="0.9"/><rect x="8" y="12" width="14" height="1.8" rx="0.9" fill="#FFFFFF"/></svg>
@@ -310,37 +329,37 @@
                     <i class="ph-bold ph-list text-2xl"></i>
                 </button>
             </div>
-
         </div>
 
-        <!-- 1.4 Responsive Mobile Dropdown Menu -->
+        <!-- Mobile Menu Drawer -->
         <div id="mobile-menu-drawer" class="hidden lg:hidden bg-white border-t border-slate-100 shadow-2xl px-6 py-6 mt-3">
             <div class="flex flex-col space-y-4 font-heading font-bold text-sm text-jacos-indigo">
-                <a href="/" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Home</a>
-                
-                <!-- Mobile Programs Accordion (Tertutup dulu, muncul saat diklik) -->
+                <a href="{{ url('/') }}" data-i18n="nav.home" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Home</a>
                 <div class="border-b border-slate-100 pb-2">
-                    <button type="button" 
-                            onclick="const sub = document.getElementById('mobile-programs-submenu'); const icon = document.getElementById('mobile-programs-icon'); sub.classList.toggle('hidden'); icon.classList.toggle('rotate-180');"
-                            class="w-full py-2 flex items-center justify-between text-left hover:text-jacos-blue focus:outline-none">
-                        <span>Programs</span>
+                    <button type="button" onclick="const sub = document.getElementById('mobile-programs-submenu'); const icon = document.getElementById('mobile-programs-icon'); sub.classList.toggle('hidden'); icon.classList.toggle('rotate-180');" class="w-full py-2 flex items-center justify-between text-left text-jacos-blue font-extrabold focus:outline-none">
+                        <span data-i18n="nav.programs">Programs</span>
                         <i id="mobile-programs-icon" class="ph-bold ph-caret-down text-xs transition-transform duration-300"></i>
                     </button>
-
-                    <div id="mobile-programs-submenu" class="hidden pl-4 mt-2 mb-1 space-y-2.5 border-l-2 border-jacos-gold">
-                        <a href="{{ route('programs.preschool') }}" class="mobile-nav-link block py-1 text-xs font-semibold text-slate-600 hover:text-jacos-blue">
-                            1. Preschool &amp; Kindergarten
-                        </a>
-                        <a href="{{ route('programs.primary') }}" class="mobile-nav-link block py-1 text-xs font-semibold text-slate-600 hover:text-jacos-blue">
-                            2. Primary School
-                        </a>
+                    <div id="mobile-programs-submenu" class="pl-4 mt-2 mb-1 space-y-2.5 border-l-2 border-jacos-gold">
+                        <a href="{{ route('programs.preschool', [], false) }}" data-i18n="nav.preschool_title" class="mobile-nav-link block py-1 text-xs font-semibold text-slate-600 hover:text-jacos-blue">1. Preschool &amp; Kindergarten</a>
+                        <a href="{{ route('programs.primary', [], false) }}" data-i18n="nav.primary_title" class="mobile-nav-link block py-1 text-xs font-semibold text-slate-600 hover:text-jacos-blue">2. Primary School</a>
                     </div>
                 </div>
-
-                <a href="/news" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">News</a>
-                <a href="/career" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Career</a>
-                <a href="/admission" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Admission</a>
-                <a href="https://wa.me/6282140000477" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Contact Us</a>
+                <a href="{{ url('/news') }}" data-i18n="nav.news" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">News</a>
+                <a href="{{ url('/career') }}" data-i18n="nav.career" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Career</a>
+                <a href="{{ url('/admission') }}" data-i18n="nav.admission" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Admission</a>
+                <div class="border-b border-slate-100 pb-2">
+                    <button type="button" onclick="const sub = document.getElementById('mobile-openhouse-submenu'); const icon = document.getElementById('mobile-openhouse-icon'); sub.classList.toggle('hidden'); icon.classList.toggle('rotate-180');" class="w-full py-2 flex items-center justify-between text-left hover:text-jacos-blue focus:outline-none">
+                        <span data-i18n="nav.activity">Activity</span>
+                        <i id="mobile-openhouse-icon" class="ph-bold ph-caret-down text-xs transition-transform duration-300"></i>
+                    </button>
+                    <div id="mobile-openhouse-submenu" class="hidden pl-4 mt-2 mb-1 space-y-2.5 border-l-2 border-jacos-gold">
+                        <a href="{{ url('/open-house') }}" data-i18n="nav.open_house_item" class="mobile-nav-link block py-1 text-xs font-semibold text-slate-600 hover:text-jacos-blue">1. Open House Registration</a>
+                        <a href="{{ url('/screening') }}" data-i18n="nav.screening_title" class="mobile-nav-link block py-1 text-xs font-semibold text-slate-600 hover:text-jacos-blue">2. Screening Siswa (Observasi)</a>
+                    </div>
+                </div>
+                <a href="{{ url('/merchandise') }}" data-i18n="nav.merchandise" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Merchandise</a>
+                <a href="https://wa.me/6282140000477" target="_blank" rel="noopener noreferrer" data-i18n="nav.contact" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Contact Us</a>
             </div>
         </div>
     </header>

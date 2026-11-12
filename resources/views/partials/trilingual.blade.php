@@ -105,6 +105,41 @@
         "id": "Merchandise",
         "ar": "المتجر الرسمي"
     },
+    "nav.open-house": {
+        "en": "Open House",
+        "id": "Open House",
+        "ar": "اليوم المفتوح"
+    },
+    "nav.open_house": {
+        "en": "Open House",
+        "id": "Open House",
+        "ar": "اليوم المفتوح"
+    },
+    "nav.activity": {
+        "en": "Activity",
+        "id": "Aktivitas",
+        "ar": "الأنشطة"
+    },
+    "nav.open_house_item": {
+        "en": "1. Open House Registration",
+        "id": "1. Registrasi Open House",
+        "ar": "1. التسجيل في اليوم المفتوح"
+    },
+    "nav.open_house_sub": {
+        "en": "Campus Tour, Talkshow & E-Ticket",
+        "id": "Tur Kampus, Talkshow & E-Ticket",
+        "ar": "جولة بالحرم المدرسي، ندوة حوارية وتذكرة إلكترونية"
+    },
+    "nav.screening_title": {
+        "en": "2. Student Screening (Observation)",
+        "id": "2. Screening Siswa (Observasi)",
+        "ar": "2. ملاحظة وتقييم الطلاب"
+    },
+    "nav.screening_sub": {
+        "en": "Learning Readiness Observation 2027/2028",
+        "id": "Observasi Kesiapan Belajar 2027/2028",
+        "ar": "ملاحظة الاستعداد للتعلم 2027/2028"
+    },
     "nav.contact": {
         "en": "Contact Us",
         "id": "Hubungi Kami",
@@ -113,478 +148,20 @@
 };
 
     const JACOS_CONTENT_DICT = {
-    "Duren Sawit, East Jakarta": {
-        "en": "Duren Sawit, East Jakarta",
-        "id": "Duren Sawit, Jakarta Timur",
-        "ar": "دورين ساويت، شرق جاكرتا"
-    },
-    "PRIMARY ADMISSIONS 2027/2028": {
-        "en": "PRIMARY ADMISSIONS 2027/2028",
-        "id": "PENDAFTARAN SD 2027/2028",
-        "ar": "القبول للمرحلة الابتدائية 2027/2028"
-    },
-    "JACOS PRIMARY SCHOOL (GRADES 1 – 6)": {
-        "id": "SEKOLAH DASAR JACOS (KELAS 1 – 6)",
-        "ar": "المدرسة الابتدائية جاكوس (الصفوف ١ – ٦)"
-    },
-    "PRIMARY ISLAMIC SCHOOL WITH INTERNATIONAL CURRICULUM": {
-        "id": "SEKOLAH DASAR ISLAM DENGAN KURIKULUM INTERNASIONAL",
-        "ar": "مدرسة ابتدائية إسلامية بمنهج دولي متكامل"
-    },
-    "Discover joyful learning where Islamic values, character, and curiosity grow together — with English, Arabic, and Indonesian woven into the learning journey.": {
-        "id": "Temukan pembelajaran yang menyenangkan di mana nilai-nilai Islam, karakter mulia, dan rasa ingin tahu tumbuh bersama — dengan Bahasa Inggris, Arab, dan Indonesia yang terintegrasi dalam setiap perjalanan belajar.",
-        "ar": "اكتشف التعلّم الممتع حيث تنمو القيم الإسلامية والأخلاق النبيلة وحب الاستطلاع معاً — مع دمج اللغات الإنجليزية والعربية والإندونيسية في رحلة التعلّم اليومية."
-    },
-    "Empowering future Muslim leaders through an integrated National, Cambridge, and Qur'anic Tahfiz curriculum in a safe, clean, and inspiring \"second home\" environment.": {
-        "id": "Mencetak pemimpin Muslim masa depan melalui integrasi Kurikulum Nasional, Cambridge, dan Tahfiz Al-Qur'an di lingkungan \"rumah kedua\" yang aman, bersih, dan inspiratif.",
-        "ar": "تمكين قادة المستقبل المسلمين من خلال منهج متكامل يجمع بين المنهج الوطني ومنهج كامبريدج وتحفيظ القرآن الكريم في بيئة آمنة ونظيفة وملهمة كبيتٍ ثانٍ."
-    },
-    "Chat With Admissions": {
-        "en": "Chat With Admissions",
-        "id": "Chat dengan Tim Admisi",
-        "ar": "تواصل مع قسم القبول"
-    },
-    "Book a Trial Class": {
-        "en": "Book a Trial Class",
-        "id": "Daftar Kelas Percobaan",
-        "ar": "احجز حصة تجريبية"
-    },
-    "Apply Primary": {
-        "en": "Apply Primary",
-        "id": "Daftar SD (Primary)",
-        "ar": "التقديم للمرحلة الابتدائية"
-    },
-    "Apply for 2027/2028": {
-        "id": "Daftar Tahun 2027/2028",
-        "ar": "سجّل للعام ٢٠٢٧ / ٢٠٢٨"
-    },
-    "Admissions 2027/2028 Open": {
-        "en": "Admissions 2027/2028 Open",
-        "id": "Pendaftaran 2027/2028 Dibuka",
-        "ar": "باب القبول 2027/2028 مفتوح"
-    },
-    "HOLISTIC CURRICULUM": {
-        "id": "KURIKULUM HOLISTIK",
-        "ar": "منهج تعليمي شامل"
-    },
-    "National + Cambridge + Islamic": {
-        "id": "Nasional + Cambridge + Islam",
-        "ar": "وطني + كامبريدج + إسلامي"
-    },
-    "Seamless integration of faith & global STEAM": {
-        "id": "Integrasi utuh keimanan & STEAM global",
-        "ar": "تكامل متناغم بين الإيمان والعلوم الحديثة STEAM"
-    },
-    "GLOBAL COMMUNICATION": {
-        "id": "KOMUNIKASI GLOBAL",
-        "ar": "التواصل العالمي"
-    },
-    "Trilingual Active Immersion": {
-        "id": "Imersi Aktif Tiga Bahasa",
-        "ar": "إتقان تفاعلي لثلاث لغات"
-    },
-    "English, Arabic & Bahasa Indonesia": {
-        "id": "Inggris, Arab & Bahasa Indonesia",
-        "ar": "الإنجليزية والعربية والإندونيسية"
-    },
-    "SECOND HOME ECOSYSTEM": {
-        "id": "EKOSISTEM RUMAH KEDUA",
-        "ar": "بيئة البيت الثاني"
-    },
-    "Character & Well-Being Focus": {
-        "id": "Fokus Karakter & Kesejahteraan Anak",
-        "ar": "التركيز على الأخلاق والرفاهية النفسية"
-    },
-    "Bullying-free, mindful & nurturing environment": {
-        "id": "Lingkungan bebas perundungan, suportif & penuh kasih",
-        "ar": "بيئة آمنة خالية من التنمر وداعمة لنمو الطفل"
-    },
-    "Growing in Faith, Character & Knowledge": {
-        "id": "Bertumbuh dalam Iman, Karakter & Ilmu Pengetahuan",
-        "ar": "النمو في الإيمان والأخلاق والمعرفة"
-    },
-    "At JACOS Primary, we nurture students aged 6 to 12 years to become spiritually grounded, intellectually curious, and confident global citizens.": {
-        "id": "Di JACOS Primary, kami membimbing siswa usia 6 hingga 12 tahun agar memiliki fondasi iman yang kokoh, rasa ingin tahu intelektual yang tinggi, serta percaya diri sebagai warga dunia.",
-        "ar": "في مدرسة جاكوس الابتدائية، نرعى الطلاب من سن ٦ إلى ١٢ عاماً ليكونوا راسخين إيمانياً، شغوفين بالمعرفة، وواثقين بأنفسهم كروّاد عالميين."
-    },
-    "Qur'anic & Noble Adab": {
-        "id": "Al-Qur'an & Adab Mulia",
-        "ar": "القرآن الكريم والآداب النبيلة"
-    },
-    "Structured Juz 30–29 Tahfiz, daily Sunnah habits, and Islamic etiquette woven into every lesson.": {
-        "id": "Program Tahfiz Juz 30–29 yang terstruktur, pembiasaan Sunnah harian, dan adab Islami yang terjalin di setiap pelajaran.",
-        "ar": "تحفيظ منهجي للجزء ٣٠ و٢٩، وممارسة السنن اليومية والآداب الإسلامية في كل درس."
-    },
-    "Global STEAM & Academics": {
-        "id": "STEAM Global & Akademik",
-        "ar": "العلوم الحديثة والتميز الأكاديمي"
-    },
-    "Hands-on Science, Coding, Robotics, and Mathematics benchmarked against international standards.": {
-        "id": "Praktik langsung Sains, Coding, Robotika, dan Matematika yang mengacu pada standar internasional.",
-        "ar": "تطبيقات عملية في العلوم والبرمجة والروبوتات والرياضيات وفق المعايير الدولية."
-    },
-    "Cosmopolitan Leadership": {
-        "id": "Kepemimpinan Kosmopolitan",
-        "ar": "القيادة العالمية والشخصية"
-    },
-    "Public speaking, entrepreneurship, and social-emotional intelligence in a supportive House System.": {
-        "id": "Public speaking, kewirausahaan, dan kecerdasan sosial-emosional melalui House System yang suportif.",
-        "ar": "فن الخطابة وريادة الأعمال والذكاء العاطفي والاجتماعي ضمن نظام الأسر المدرسية الداعم."
-    },
-    "Why Parents Choose JACOS Primary": {
-        "id": "Mengapa Orang Tua Memilih JACOS Primary",
-        "ar": "لماذا يختار أولياء الأمور مدرسة جاكوس الابتدائية؟"
-    },
-    "Designed by international academic directors, paediatric specialists, and national parenting psychologists to bring out every child's unique potential.": {
-        "id": "Dirancang oleh direktur akademik internasional, dokter spesialis anak, dan psikolog parenting nasional untuk mengembangkan potensi unik setiap anak.",
-        "ar": "صُمّم البرنامج بإشراف خبراء أكاديميين دوليين وأطباء أطفال وأخصائيين نفسيين لإبراز القدرات الفريدة لكل طفل."
-    },
-    "World-Class Integrated Curriculum": {
-        "id": "Kurikulum Terpadu Berstandar Dunia",
-        "ar": "منهج متكامل بمعايير عالمية"
-    },
-    "Combining the National Curriculum, Cambridge International framework, and Al-Qur'an & Sunnah studies so students excel both spiritually and academically.": {
-        "id": "Memadukan Kurikulum Nasional, kerangka Cambridge International, serta studi Al-Qur'an & Sunnah agar siswa unggul secara spiritual maupun akademik.",
-        "ar": "الجمع بين المنهج الوطني وإطار كامبريدج الدولي ودراسات القرآن والسنة ليتفوق الطلاب روحياً وأكاديمياً."
-    },
-    "Small Class Sizes & Individual Attention": {
-        "id": "Kelas Kecil & Perhatian Personal",
-        "ar": "فصول دراسية صغيرة واهتمام فردي"
-    },
-    "Optimal teacher-to-student ratio ensuring personalized mentoring, talent incubation, and active participation for every child.": {
-        "id": "Rasio guru dan siswa yang optimal untuk memastikan bimbingan personal, pengembangan bakat, dan partisipasi aktif setiap anak.",
-        "ar": "نسبة مثالية بين المعلمين والطلاب تضمن التوجيه الفردي ورعاية المواهب والمشاركة الفعّالة لكل طالب."
-    },
-    "Safe, Clean \"Second Home\" Environment": {
-        "id": "Lingkungan \"Rumah Kedua\" yang Aman & Bersih",
-        "ar": "بيئة آمنة ونظيفة بمثابة البيت الثاني"
-    },
-    "Modern, hygienic facilities with strict child safety protocols, nutritious halal meals, and psychological well-being support.": {
-        "id": "Fasilitas modern dan higienis dengan protokol keamanan anak yang ketat, hidangan halal bergizi, serta pendampingan kesejahteraan psikologis.",
-        "ar": "مرافق حديثة وصحية مع بروتوكولات صارمة لسلامة الأطفال ووجبات حلال صحية ودعم نفسي متكامل."
-    },
-    "Supporting Facilities for Holistic Growth": {
-        "id": "Fasilitas Pendukung Pertumbuhan Holistik",
-        "ar": "مرافق تعليمية متكاملة للنمو الشامل"
-    },
-    "Interactive Smart Classrooms": {
-        "id": "Ruang Kelas Pintar Interaktif",
-        "ar": "فصول دراسية ذكية وتفاعلية"
-    },
-    "STEAM, Coding & Science Lab": {
-        "id": "Laboratorium STEAM, Coding & Sains",
-        "ar": "مختبر العلوم والبرمجة والابتكار STEAM"
-    },
-    "Library & Reading Lounge": {
-        "id": "Perpustakaan & Ruang Baca Nyaman",
-        "ar": "المكتبة وصالة القراءة المعرفية"
-    },
-    "Sports & Co-Curricular Arena": {
-        "id": "Arena Olahraga & Ekstrakurikuler",
-        "ar": "الساحة الرياضية والأنشطة اللاصفية"
-    },
-    "Give Your Child a Strong Start at JACOS Primary": {
-        "id": "Berikan Awal Terbaik bagi Buah Hati Anda di JACOS Primary",
-        "ar": "امنح طفلك بداية قوية في مدرسة جاكوس الابتدائية"
-    },
-    "Limited seats available for the upcoming Academic Year. Book a private campus tour or trial class today.": {
-        "id": "Kuota terbatas untuk Tahun Ajaran mendatang. Jadwalkan kunjungan kampus privat atau kelas percobaan hari ini.",
-        "ar": "المقاعد محدودة للعام الدراسي القادم. احجز جولة تعريفية خاصة في الحرم المدرسي أو حصة تجريبية اليوم."
-    },
-    "ENROLLMENT 2027 / 2028": {
-        "id": "PENDAFTARAN 2027 / 2028",
-        "ar": "التسجيل للعام ٢٠٢٧ / ٢٠٢٨"
-    },
-    "Begin Your Child's Journey at Jakarta Cosmopolite Islamic School": {
-        "id": "Mulai Perjalanan Pendidikan Anak Anda di Jakarta Cosmopolite Islamic School",
-        "ar": "ابدأ رحلة طفلك التعليمية في مدرسة جاكرتا كوزموبوليت الإسلامية"
-    },
-    "Download our official Primary School brochure or speak directly with our Admissions Counselor via WhatsApp.": {
-        "id": "Unduh brosur resmi Sekolah Dasar kami atau berkonsultasi langsung dengan Konselor Admisi melalui WhatsApp.",
-        "ar": "قم بتحميل الكتيب التعريفي الرسمي للمرحلة الابتدائية أو تواصل مباشرة مع مستشار القبول عبر واتساب."
-    },
-    "WhatsApp Us": {
-        "id": "Hubungi via WhatsApp",
-        "ar": "تواصل عبر واتساب"
-    },
-    "Download Brochure": {
-        "en": "Download Brochure",
-        "id": "Unduh Brosur",
-        "ar": "تحميل الكتيب التعريفي"
-    },
-    "Your Child's Admission Journey": {
-        "id": "Alur Pendaftaran Putra-Putri Anda",
-        "ar": "خطوات القبول والتسجيل لطفلك"
-    },
-    "Follow our streamlined 5-step admission procedure to join the JACOS Primary family.": {
-        "id": "Ikuti 5 tahapan mudah prosedur pendaftaran untuk bergabung bersama keluarga besar JACOS Primary.",
-        "ar": "اتبع خطوات التسجيل الخمس الميسّرة للانضمام إلى عائلة مدرسة جاكوس الابتدائية."
-    },
-    "Consultation & Tour": {
-        "id": "Konsultasi & Tur Sekolah",
-        "ar": "الاستشارة وجولة المدرسة"
-    },
-    "Connect with our Admissions Team and schedule a private school tour.": {
-        "id": "Hubungi Tim Admisi kami dan jadwalkan kunjungan tur sekolah secara langsung.",
-        "ar": "تواصل مع فريق القبول وحدد موعداً لجولة تعريفية خاصة في المدرسة."
-    },
-    "Online Registration": {
-        "id": "Pendaftaran Online",
-        "ar": "التسجيل الإلكتروني"
-    },
-    "Complete the online application form and submit required student documents.": {
-        "id": "Lengkapi formulir pendaftaran daring dan unggah dokumen persyaratan siswa.",
-        "ar": "أكمل نموذج التقديم عبر الإنترنت وأرفق المستندات المطلوبة للطالب."
-    },
-    "KEY STAGE": {
-        "en": "KEY STAGE",
-        "id": "TAHAP UTAMA",
-        "ar": "المرحلة الرئيسية"
-    },
-    "Readiness Observation": {
-        "id": "Observasi Kesiapan Anak",
-        "ar": "ملاحظة الجاهزية والمقابلة"
-    },
-    "Student developmental observation, readiness assessment & parent interview.": {
-        "id": "Observasi tumbuh kembang siswa, asesmen kesiapan belajar, serta wawancara orang tua.",
-        "ar": "ملاحظة نمو الطالب وتقييم جاهزيته التعليمية ومقابلة أولياء الأمور."
-    },
-    "Acceptance & Policy": {
-        "id": "Pengumuman & Kebijakan",
-        "ar": "خطاب القبول والسياسات"
-    },
-    "Receive official assessment results, acceptance letter, and policy review.": {
-        "id": "Menerima hasil resmi observasi, surat penerimaan siswa, dan panduan kebijakan sekolah.",
-        "ar": "استلام نتائج التقييم الرسمية وخطاب القبول ومراجعة اللوائح المدرسية."
-    },
-    "Final Enrollment": {
-        "id": "Daftar Ulang & Orientasi",
-        "ar": "إتمام التسجيل النهائي"
-    },
-    "Complete administration, uniform fitting, and welcome to JACOS Primary!": {
-        "id": "Penyelesaian administrasi, pengukuran seragam, dan selamat bergabung di JACOS Primary!",
-        "ar": "إتمام الإجراءات الإدارية وقياس الزي المدرسي، وأهلاً بكم في جاكوس الابتدائية!"
-    },
-    "Experience JACOS Primary in Action": {
-        "id": "Saksikan Suasana Belajar di JACOS Primary",
-        "ar": "شاهد الحياة التعليمية في جاكوس الابتدائية"
-    },
-    "Take a closer look at our learning atmosphere, facilities, and joyful daily activities.": {
-        "id": "Lihat lebih dekat suasana belajar, fasilitas modern, dan aktivitas harian yang menyenangkan di sekolah kami.",
-        "ar": "تعرّف عن قرب على أجواء التعلّم والمرافق الحديثة والأنشطة اليومية المبهجة."
-    },
-    "School Tour Primary JACOS": {
-        "en": "School Tour Primary JACOS",
-        "id": "Tur Sekolah SD JACOS",
-        "ar": "جولة المرحلة الابتدائية في جاكوس"
-    },
-    "Learning Moments at JACOS": {
-        "en": "Learning Moments at JACOS",
-        "id": "Momen Belajar di JACOS",
-        "ar": "لحظات التعلم في جاكوس"
-    },
-    "Explore Student Life at JACOS": {
-        "id": "Jelajahi Kehidupan Siswa di JACOS",
-        "ar": "استكشف حياة الطلاب في جاكوس"
-    },
-    "Beyond academics, our students thrive through enriching co-curricular clubs, House Guardians camaraderie, and real-world projects.": {
-        "id": "Lebih dari sekadar akademik, siswa berkembang melalui klub ekstrakurikuler, kebersamaan House Guardians, dan proyek karya nyata.",
-        "ar": "إلى جانب التفوق الأكاديمي، يزدهر طلابنا من خلال الأندية الإثرائية ونظام الأسر المدرسية والمشاريع العملية."
-    },
-    "STEAM, Coding & Robotics": {
-        "id": "STEAM, Coding & Robotika",
-        "ar": "العلوم والبرمجة والروبوتات STEAM"
-    },
-    "Developing computational thinking, engineering creativity, and problem-solving skills through hands-on experiments.": {
-        "en": "Developing computational thinking, engineering creativity, and problem-solving skills through hands-on experiments.",
-        "id": "Mengembangkan pemikiran komputasional, kreativitas rekayasa, dan keterampilan pemecahan masalah melalui eksperimen langsung.",
-        "ar": "تطوير التفكير الحاسوبي والإبداع الهندسي ومهارات حل المشكلات من خلال التجارب العملية."
-    },
-    "Qur'anic Tahfiz & Daily Dhuha": {
-        "id": "Tahfiz Al-Qur'an & Dhuha Harian",
-        "ar": "تحفيظ القرآن الكريم وصلاة الضحى"
-    },
-    "Nurturing love for the Qur'an, congregational prayers, and noble character in a warm, encouraging circle.": {
-        "id": "Menumbuhkan kecintaan pada Al-Qur'an, salat berjamaah, dan akhlak mulia dalam suasana yang hangat dan suportif.",
-        "ar": "غرس حب القرآن الكريم وصلاة الجماعة والأخلاق الحميدة في حلقات تربوية دافئة ومشجعة."
-    },
-    "Trilingual Public Speaking": {
-        "id": "Public Speaking Tiga Bahasa",
-        "ar": "الخطابة والإلقاء بثلاث لغات"
-    },
-    "Building confidence in English, Arabic, and Bahasa Indonesia through storytelling, debate, and student assemblies.": {
-        "id": "Membangun kepercayaan diri berbahasa Inggris, Arab, dan Indonesia melalui bercerita, debat, dan presentasi siswa.",
-        "ar": "بناء الثقة في التحدث بالإنجليزية والعربية والإندونيسية من خلال السرد القصصي والحوار والإذاعة المدرسية."
-    },
-    "House System & Sports": {
-        "id": "House System & Olahraga",
-        "ar": "نظام الأسر والأنشطة الرياضية"
-    },
-    "Fostering teamwork, resilience, and healthy sportsmanship across our four school houses: Bearie, Glee, Foppy, and Roarie.": {
-        "id": "Memupuk kerja sama tim, ketangguhan, dan sportivitas sehat melalui empat House sekolah: Bearie, Glee, Foppy, dan Roarie.",
-        "ar": "تعزيز العمل الجماعي والمرونة والروح الرياضية عبر أسر المدرسة الأربع: بيري، غلي، فوبي، وروري."
-    },
-    "Inspiring Spaces Designed as a Second Home": {
-        "id": "Ruang Inspiratif yang Dirancang Sebagai Rumah Kedua",
-        "ar": "مساحات ملهمة مصممة لتكون بيتاً ثانياً"
-    },
-    "Every corner of JACOS Primary is thoughtfully designed for safety, cleanliness, and joyful exploration.": {
-        "id": "Setiap sudut JACOS Primary dirancang dengan penuh perhatian untuk keamanan, kebersihan, dan eksplorasi belajar yang menyenangkan.",
-        "ar": "صُمّم كل ركن في جاكوس الابتدائية بعناية فائقة لضمان الأمان والنظافة والاستكشاف الممتع."
-    },
-    "All Spaces": {
-        "en": "All Spaces",
-        "id": "Semua Area",
-        "ar": "جميع المرافق"
-    },
-    "Academic": {
-        "id": "Akademik",
-        "ar": "المرافق الأكاديمية"
-    },
-    "Islamic & Character": {
-        "id": "Islami & Karakter",
-        "ar": "الإسلامية والتربوية"
-    },
-    "Sports & Arts": {
-        "id": "Olahraga & Seni",
-        "ar": "الرياضة والفنون"
-    },
-    "Bright, Ergonomic Classrooms & Integrated STEAM Laboratory": {
-        "id": "Ruang Kelas Terang, Ergonomis & Laboratorium STEAM Terpadu",
-        "ar": "فصول دراسية مشرقة ومريحة ومختبر متكامل للعلوم والابتكار STEAM"
-    },
-    "Clean & Serene Musalla for Congregational Prayer & Tahfiz": {
-        "id": "Musala Bersih & Tenang untuk Salat Berjamaah & Tahfiz",
-        "ar": "مصلى نظيف وهادئ لصلاة الجماعة وحلقات تحفيظ القرآن الكريم"
-    },
-    "Safe Outdoor & Indoor Activity Zones for Physical Growth": {
-        "id": "Zona Aktivitas Indoor & Outdoor yang Aman untuk Pertumbuhan Fisik",
-        "ar": "مناطق أنشطة داخلية وخارجية آمنة للنمو البدني والحركي"
-    },
-    "What Parents Say About JACOS": {
-        "id": "Apa Kata Orang Tua Tentang JACOS",
-        "ar": "ماذا يقول أولياء الأمور عن جاكوس؟"
-    },
-    "Hear from families who have entrusted their children's spiritual and academic growth to Jakarta Cosmopolite Islamic School.": {
-        "id": "Dengarkan kisah para orang tua yang telah mempercayakan pertumbuhan spiritual dan akademik buah hati mereka kepada Jakarta Cosmopolite Islamic School.",
-        "ar": "استمع إلى تجارب العائلات التي وثقت بمدرسة جاكرتا كوزموبوليت الإسلامية لرعاية النمو الروحي والأكاديمي لأبنائها."
-    },
-    "FEATURED STORY": {
-        "en": "FEATURED STORY",
-        "id": "KISAH PILIHAN",
-        "ar": "قصة مميزة"
-    },
-    "“What matters most to us is knowing that our child feels safe, understood, and encouraged at school. At JACOS, we’ve seen our child become more confident in sharing ideas, more independent in daily routines, and more thoughtful towards others.”": {
-        "id": "“Hal terpenting bagi kami adalah mengetahui bahwa anak kami merasa aman, dipahami, dan didukung di sekolah. Di JACOS, kami melihat anak kami semakin percaya diri menyampaikan gagasan, lebih mandiri dalam rutinitas harian, dan lebih peduli terhadap sesama.”",
-        "ar": "«أكثر ما يهمنا هو أن يشعر طفلنا بالأمان والتفهّم والتشجيع في المدرسة. في جاكوس، رأينا طفلنا يصبح أكثر ثقة في مشاركة أفكاره، وأكثر استقلالية في روتينه اليومي، وأكثر لطفاً واهتماماً بالآخرين.»"
-    },
-    "Frequently Asked Questions": {
-        "id": "Pertanyaan yang Sering Diajukan (FAQ)",
-        "ar": "الأسئلة الشائعة"
-    },
-    "Find quick answers to common questions regarding JACOS Primary curriculum, admissions, and daily school life.": {
-        "id": "Temukan jawaban cepat atas pertanyaan umum seputar kurikulum JACOS Primary, pendaftaran, dan kegiatan harian sekolah.",
-        "ar": "تعرّف على إجابات وافية للأسئلة الشائعة حول منهج جاكوس الابتدائي والقبول والحياة المدرسية اليومية."
-    },
-    "What curriculum does JACOS Primary use?": {
-        "id": "Kurikulum apa yang digunakan di JACOS Primary?",
-        "ar": "ما هو المنهج المعتمد في مدرسة جاكوس الابتدائية؟"
-    },
-    "JACOS Primary integrates the National Curriculum, Cambridge International Primary framework (English, Mathematics, and Science), and our signature Islamic & Qur'anic Tahfiz curriculum based on Al-Qur'an and Sunnah.": {
-        "id": "JACOS Primary mengintegrasikan Kurikulum Nasional, kerangka Cambridge International Primary (Bahasa Inggris, Matematika, dan Sains), serta kurikulum unggulan Islam & Tahfiz Al-Qur'an berlandaskan Al-Qur'an dan Sunnah.",
-        "ar": "تدمج مدرسة جاكوس الابتدائية بين المنهج الوطني، وإطار كامبريدج الدولي للمرحلة الابتدائية (الإنجليزية والرياضيات والعلوم)، ومنهجنا الإسلامي المتميز لتحفيظ القرآن الكريم القائم على الكتاب والسنة."
-    },
-    "What languages are used in daily learning?": {
-        "id": "Bahasa apa saja yang digunakan dalam pembelajaran sehari-hari?",
-        "ar": "ما هي اللغات المستخدمة في التعلّم اليومي؟"
-    },
-    "We implement a Trilingual Immersion program: English is used for international STEAM and global discourse, Arabic for Islamic and Qur'anic studies, and Bahasa Indonesia for national identity and civic subjects.": {
-        "id": "Kami menerapkan program Imersi Tiga Bahasa (Trilingual): Bahasa Inggris untuk STEAM internasional dan komunikasi global, Bahasa Arab untuk studi Islam dan Al-Qur'an, serta Bahasa Indonesia untuk identitas nasional dan muatan lokal.",
-        "ar": "نطبّق برنامج الانغماس اللغوي الثلاثي: تُستخدم الإنجليزية للعلوم الدولية والتواصل العالمي، والعربية للدراسات الإسلامية والقرآنية، والإندونيسية للهوية الوطنية والمواد الاجتماعية."
-    },
-    "What is the age requirement for Primary Grade 1?": {
-        "id": "Berapa usia minimal untuk masuk Kelas 1 SD (Primary Grade 1)?",
-        "ar": "ما هو السن المطلوب للقبول في الصف الأول الابتدائي؟"
-    },
-    "Prospective students entering Primary Grade 1 should be at least 6 years old by July of the new academic year and complete our developmental readiness observation with the Admissions Team.": {
-        "id": "Calon siswa Kelas 1 SD berusia minimal 6 tahun pada bulan Juli tahun ajaran baru serta mengikuti observasi kesiapan tumbuh kembang bersama Tim Admisi kami.",
-        "ar": "يجب أن يبلغ الطالب المتقدم للصف الأول الابتدائي ٦ سنوات على الأقل بحلول شهر يوليو من العام الدراسي الجديد، مع اجتياز ملاحظة الجاهزية النمائية مع فريق القبول."
-    },
-    "How can parents book a school tour or trial class?": {
-        "id": "Bagaimana cara orang tua menjadwalkan tur sekolah atau kelas percobaan?",
-        "ar": "كيف يمكن لأولياء الأمور حجز جولة مدرسية أو حصة تجريبية؟"
-    },
-    "You can book a private school tour or free trial class directly by clicking the WhatsApp button on this page (+62 821-4000-0477) or visiting our Online Admission page.": {
-        "id": "Anda dapat menjadwalkan tur sekolah privat atau kelas percobaan gratis secara langsung dengan mengklik tombol WhatsApp di halaman ini (+62 821-4000-0477) atau mengunjungi halaman Pendaftaran Online kami.",
-        "ar": "يمكنكم حجز جولة مدرسية خاصة أو حصة تجريبية مجانية مباشرة عبر النقر على زر واتساب في هذه الصفحة (+62 821-4000-0477) أو زيارة بوابة القبول الإلكتروني."
-    },
-    "Have More Questions About JACOS Primary?": {
-        "en": "Have More Questions About JACOS Primary?",
-        "id": "Punya Pertanyaan Lebih Lanjut Tentang SD JACOS?",
-        "ar": "هل لديك المزيد من الأسئلة حول المرحلة الابتدائية في جاكوس؟"
-    },
-    "Our Admissions Team is ready to assist you with curriculum details, tuition fees, and scheduling your private school tour in Duren Sawit, East Jakarta.": {
-        "en": "Our Admissions Team is ready to assist you with curriculum details, tuition fees, and scheduling your private school tour in Duren Sawit, East Jakarta.",
-        "id": "Tim Admisi kami siap membantu Anda dengan informasi rincian kurikulum, biaya pendidikan, serta penjadwalan tur sekolah privat di Duren Sawit, Jakarta Timur.",
-        "ar": "فريق القبول لدينا مستعد لمساعدتك في تفاصيل المناهج والرسوم الدراسية وتحديد موعد لجولتك المدرسية الخاصة في دورين ساويت، شرق جاكرتا."
-    },
-    "Chat on WhatsApp": {
-        "en": "Chat on WhatsApp",
-        "id": "Chat melalui WhatsApp",
-        "ar": "تواصل عبر واتساب"
-    },
-    "Online Admission Portal": {
-        "en": "Online Admission Portal",
-        "id": "Portal Pendaftaran Online",
-        "ar": "بوابة القبول الإلكتروني"
-    },
-    "Latest News & Educational Insights": {
-        "id": "Berita Terbaru & Wawasan Pendidikan",
-        "ar": "أحدث الأخبار والرؤى التربوية"
-    },
-    "Explore stories, parenting insights, and achievements from the Jakarta Cosmopolite Islamic School community.": {
-        "id": "Jelajahi berbagai cerita, wawasan parenting, dan pencapaian dari komunitas Jakarta Cosmopolite Islamic School.",
-        "ar": "استكشف القصص الملهمة والرؤى التربوية وإنجازات مجتمع مدرسة جاكرتا كوزموبوليت الإسلامية."
-    },
-    "Read More →": {
-        "en": "Read More →",
-        "id": "Baca Selengkapnya →",
-        "ar": "اقرأ المزيد ←"
-    },
-    "Ready to Experience JACOS Primary Firsthand?": {
-        "en": "Ready to Experience JACOS Primary Firsthand?",
-        "id": "Siap Merasakan Langsung Pengalaman Belajar di SD JACOS?",
-        "ar": "هل أنت مستعد لخوض تجربة المرحلة الابتدائية في جاكوس عن قرب؟"
-    },
-    "Schedule a Private School Tour or Free Trial Class for Preschool, Kindergarten, or Primary School.": {
-        "en": "Schedule a Private School Tour or Free Trial Class for Preschool, Kindergarten, or Primary School.",
-        "id": "Jadwalkan Tur Sekolah Privat atau Kelas Percobaan Gratis untuk jenjang Prasekolah, TK, atau Sekolah Dasar (SD).",
-        "ar": "احجز جولة مدرسية خاصة أو حصة تجريبية مجانية للمرحلة التمهيدية أو رياض الأطفال أو المرحلة الابتدائية."
-    },
-    "WhatsApp Admissions": {
-        "en": "WhatsApp Admissions",
-        "id": "WhatsApp Admisi",
-        "ar": "واتساب قسم القبول"
-    },
-    "Online Admission": {
-        "en": "Online Admission",
-        "id": "Pendaftaran Online",
-        "ar": "التسجيل عبر الإنترنت"
-    },
-    "Navigation": {
-        "en": "Navigation",
-        "id": "Navigasi",
-        "ar": "روابط التنقل"
-    },
-    "Educational Stages": {
-        "en": "Educational Stages",
-        "id": "Tahapan Pendidikan",
-        "ar": "المراحل التعليمية"
-    },
-    "Contact Us": {
-        "en": "Contact Us",
-        "id": "Hubungi Kami",
-        "ar": "اتصل بنا"
+    "Activity": {
+        "en": "Activity",
+        "id": "Aktivitas",
+        "ar": "الأنشطة"
+    },
+    "1. Activity Registration": {
+        "en": "1. Activity Registration",
+        "id": "1. Registrasi Aktivitas",
+        "ar": "1. التسجيل في الأنشطة"
+    },
+    "1. Open House Registration": {
+        "en": "1. Open House Registration",
+        "id": "1. Registrasi Open House",
+        "ar": "1. التسجيل في اليوم المفتوح"
     },
     "— Nurturing Faith, Building Character, and Inspiring Joyful Learning. Progressive • Islamic • International • Academic • Clean.": {
         "en": "— Nurturing Faith, Building Character, and Inspiring Joyful Learning. Progressive • Islamic • International • Academic • Clean.",
@@ -901,6 +478,11 @@
         "id": "Pendaftaran 2026 / 2027",
         "ar": "القبول للعام الدراسي 2026 / 2027"
     },
+    "Admissions 2027/2028 Open": {
+        "en": "Admissions 2027/2028 Open",
+        "id": "Pendaftaran 2027/2028 Dibuka",
+        "ar": "باب القبول 2027/2028 مفتوح"
+    },
     "Ages 2.5 – 4 Years": {
         "en": "Ages 2.5 – 4 Years",
         "id": "Usia 2.5 – 4 Tahun",
@@ -981,6 +563,11 @@
         "id": "Semua profil telah dimuat",
         "ar": "تم تحميل جميع الملفات الشخصية"
     },
+    "All Spaces": {
+        "en": "All Spaces",
+        "id": "Semua Area",
+        "ar": "جميع المرافق"
+    },
     "amanah": {
         "en": "amanah",
         "id": "amanah",
@@ -1000,6 +587,11 @@
         "en": "Apply Online or Join Our Educator Talent Pool",
         "id": "Lamar Online atau Bergabung dengan Talent Pool Pendidik Kami",
         "ar": "قدّم عبر الإنترنت أو انضم إلى قاعدة الكفاءات التعليمية"
+    },
+    "Apply Primary": {
+        "en": "Apply Primary",
+        "id": "Daftar SD (Primary)",
+        "ar": "التقديم للمرحلة الابتدائية"
     },
     "Applying for an open position or registering interest for future roles? Send your complete application package directly to": {
         "en": "Applying for an open position or registering interest for future roles? Send your complete application package directly to",
@@ -1166,6 +758,11 @@
         "id": "Belum ada yang dijual",
         "ar": "لا توجد منتجات معروضة للبيع حالياً"
     },
+    "Book a Trial Class": {
+        "en": "Book a Trial Class",
+        "id": "Daftar Kelas Percobaan",
+        "ar": "احجز حصة تجريبية"
+    },
     "Book Free Trial Class": {
         "en": "Book Free Trial Class",
         "id": "Daftar Kelas Percobaan Gratis",
@@ -1271,6 +868,11 @@
         "id": "Pendidikan Karakter & Pembelajaran Berbasis Bermain",
         "ar": "التربية الأخلاقية والتعلم القائم على اللعب"
     },
+    "Chat on WhatsApp": {
+        "en": "Chat on WhatsApp",
+        "id": "Chat melalui WhatsApp",
+        "ar": "تواصل عبر واتساب"
+    },
     "CHAT US": {
         "en": "CHAT US",
         "id": "HUBUNGI KAMI",
@@ -1280,6 +882,11 @@
         "en": "Chat via WhatsApp →",
         "id": "Chat via WhatsApp →",
         "ar": "تواصل عبر واتساب ←"
+    },
+    "Chat With Admissions": {
+        "en": "Chat With Admissions",
+        "id": "Chat dengan Tim Admisi",
+        "ar": "تواصل مع قسم القبول"
     },
     "Child's Age *": {
         "en": "Child's Age *",
@@ -1360,6 +967,11 @@
         "en": "Contact Admissions for Updates",
         "id": "Hubungi Admisi untuk Info Terbaru",
         "ar": "تواصل مع قسم القبول لآخر المستجدات"
+    },
+    "Contact Us": {
+        "en": "Contact Us",
+        "id": "Hubungi Kami",
+        "ar": "اتصل بنا"
     },
     "Contact us": {
         "en": "Contact us",
@@ -1456,6 +1068,11 @@
         "id": "Deskripsi Produk",
         "ar": "وصف المنتج"
     },
+    "Developing computational thinking, engineering creativity, and problem-solving skills through hands-on experiments.": {
+        "en": "Developing computational thinking, engineering creativity, and problem-solving skills through hands-on experiments.",
+        "id": "Mengembangkan pemikiran komputasional, kreativitas rekayasa, dan keterampilan pemecahan masalah melalui eksperimen langsung.",
+        "ar": "تطوير التفكير الحاسوبي والإبداع الهندسي ومهارات حل المشكلات من خلال التجارب العملية."
+    },
     "Developing independence, taking responsibility, and learning to work with others.": {
         "en": "Developing independence, taking responsibility, and learning to work with others.",
         "id": "Mengembangkan kemandirian, memikul tanggung jawab, dan belajar bekerja sama dengan orang lain.",
@@ -1506,6 +1123,11 @@
         "id": "Apakah anak saya harus sudah lancar membaca Al-Qur'an dan berbahasa Inggris sebelum mendaftar?",
         "ar": "هل يجب أن يتقن طفلي قراءة القرآن الكريم والتحدث بالإنجليزية قبل التسجيل؟"
     },
+    "Download Brochure": {
+        "en": "Download Brochure",
+        "id": "Unduh Brosur",
+        "ar": "تحميل الكتيب التعريفي"
+    },
     "Download Brochure (PDF)": {
         "en": "Download Brochure (PDF)",
         "id": "Unduh Brosur (PDF)",
@@ -1525,6 +1147,11 @@
         "en": "Dr. Nawar Ariffin",
         "id": "Dr. Nawar Ariffin",
         "ar": "الدكتور نوار عريفين"
+    },
+    "Duren Sawit, East Jakarta": {
+        "en": "Duren Sawit, East Jakarta",
+        "id": "Duren Sawit, Jakarta Timur",
+        "ar": "دورين ساويت، شرق جاكرتا"
     },
     "EARLY CHILDHOOD EDUCATION": {
         "en": "EARLY CHILDHOOD EDUCATION",
@@ -1560,6 +1187,11 @@
         "en": "Education thrives when school and home walk together. Guided by national parenting experts, JACOS hosts regular",
         "id": "Pendidikan berkembang pesat ketika sekolah dan rumah berjalan beriringan. Dipandu oleh pakar parenting nasional, JACOS rutin menyelenggarakan",
         "ar": "يزدهر التعليم عندما تسير المدرسة والمنزل معاً. بتوجيه من خبراء التربية الوطنيين، تنظم جاكوس بانتظام"
+    },
+    "Educational Stages": {
+        "en": "Educational Stages",
+        "id": "Tahapan Pendidikan",
+        "ar": "المراحل التعليمية"
     },
     "Educator & Teacher Spotlight": {
         "en": "Educator & Teacher Spotlight",
@@ -1746,6 +1378,11 @@
         "id": "Berita Utama •",
         "ar": "العنوان الرئيسي •"
     },
+    "FEATURED STORY": {
+        "en": "FEATURED STORY",
+        "id": "KISAH PILIHAN",
+        "ar": "قصة مميزة"
+    },
     "Fill out the form below or email your full bundle to": {
         "en": "Fill out the form below or email your full bundle to",
         "id": "Isi formulir di bawah ini atau kirimkan berkas lengkap Anda melalui email ke",
@@ -1875,6 +1512,11 @@
         "en": "National Batik Day",
         "id": "Hari Batik Nasional",
         "ar": "اليوم الوطني للباتيك"
+    },
+    "Have More Questions About JACOS Primary?": {
+        "en": "Have More Questions About JACOS Primary?",
+        "id": "Punya Pertanyaan Lebih Lanjut Tentang SD JACOS?",
+        "ar": "هل لديك المزيد من الأسئلة حول المرحلة الابتدائية في جاكوس؟"
     },
     "He believes that optimal child growth physically, mentally, and spiritually can only be achieved through a holistic learning ecosystem.": {
         "en": "He believes that optimal child growth physically, mentally, and spiritually can only be achieved through a holistic learning ecosystem.",
@@ -2286,6 +1928,11 @@
         "id": "Pilar Utama Pembelajaran",
         "ar": "ركائز التعلم الأساسية"
     },
+    "KEY STAGE": {
+        "en": "KEY STAGE",
+        "id": "TAHAP UTAMA",
+        "ar": "المرحلة الرئيسية"
+    },
     "Kiat Efektif Mengembangkan Kemampuan Berbahasa Asing (Bilingual) secara Alami di Rumah": {
         "en": "Effective Tips for Developing Foreign Language Skills Naturally at Home",
         "id": "Kiat Efektif Mengembangkan Kemampuan Berbahasa Asing (Bilingual) secara Alami di Rumah",
@@ -2375,6 +2022,11 @@
         "en": "Learning",
         "id": "Pembelajaran",
         "ar": "التعلم"
+    },
+    "Learning Moments at JACOS": {
+        "en": "Learning Moments at JACOS",
+        "id": "Momen Belajar di JACOS",
+        "ar": "لحظات التعلم في جاكوس"
     },
     "Led by a scholar from Al-Azhar University & IIUM Malaysia, he embodies the \"Cosmopolite\" spirit of our school.": {
         "en": "Led by a scholar from Al-Azhar University & IIUM Malaysia, he embodies the \"Cosmopolite\" spirit of our school.",
@@ -2546,6 +2198,11 @@
         "id": "Nama Lengkap Orang Tua (Ayah / Bunda) *",
         "ar": "الاسم الكامل لولي الأمر (الأب / الأم) *"
     },
+    "Navigation": {
+        "en": "Navigation",
+        "id": "Navigasi",
+        "ar": "روابط التنقل"
+    },
     "News": {
         "en": "News",
         "id": "Berita",
@@ -2656,6 +2313,16 @@
         "id": "Toko Resmi Sekolah",
         "ar": "المتجر المدرسي الرسمي"
     },
+    "Online Admission": {
+        "en": "Online Admission",
+        "id": "Pendaftaran Online",
+        "ar": "التسجيل عبر الإنترنت"
+    },
+    "Online Admission Portal": {
+        "en": "Online Admission Portal",
+        "id": "Portal Pendaftaran Online",
+        "ar": "بوابة القبول الإلكتروني"
+    },
     "Online School Admission": {
         "en": "Online School Admission",
         "id": "Pendaftaran Sekolah Online",
@@ -2710,6 +2377,11 @@
         "en": "Original Link",
         "id": "Tautan Asli",
         "ar": "الرابط الأصلي"
+    },
+    "Our Admissions Team is ready to assist you with curriculum details, tuition fees, and scheduling your private school tour in Duren Sawit, East Jakarta.": {
+        "en": "Our Admissions Team is ready to assist you with curriculum details, tuition fees, and scheduling your private school tour in Duren Sawit, East Jakarta.",
+        "id": "Tim Admisi kami siap membantu Anda dengan informasi rincian kurikulum, biaya pendidikan, serta penjadwalan tur sekolah privat di Duren Sawit, Jakarta Timur.",
+        "ar": "فريق القبول لدينا مستعد لمساعدتك في تفاصيل المناهج والرسوم الدراسية وتحديد موعد لجولتك المدرسية الخاصة في دورين ساويت، شرق جاكرتا."
     },
     "Our curriculum integrates religious education with STEAM subjects, equipping students with the skills necessary for future success. In addition, we also provide extracurricular activities that support the development of students' interests and talents, including arts, sports, and technology.": {
         "en": "Our curriculum integrates religious education with STEAM subjects, equipping students with the skills necessary for future success. In addition, we also provide extracurricular activities that support the development of students' interests and talents, including arts, sports, and technology.",
@@ -2856,6 +2528,11 @@
         "id": "Harga",
         "ar": "السعر"
     },
+    "PRIMARY ADMISSIONS 2027/2028": {
+        "en": "PRIMARY ADMISSIONS 2027/2028",
+        "id": "PENDAFTARAN SD 2027/2028",
+        "ar": "القبول للمرحلة الابتدائية 2027/2028"
+    },
     "Primary Excellence Highlights": {
         "en": "Primary Excellence Highlights",
         "id": "Keunggulan Utama Sekolah Dasar (Primary)",
@@ -3001,6 +2678,11 @@
         "id": "Baca Selengkapnya »",
         "ar": "اقرأ المزيد «"
     },
+    "Read More →": {
+        "en": "Read More →",
+        "id": "Baca Selengkapnya →",
+        "ar": "اقرأ المزيد ←"
+    },
     "Reading": {
         "en": "Reading",
         "id": "Area Baca",
@@ -3010,6 +2692,11 @@
         "en": "Ready to Experience JACOS Firsthand?",
         "id": "Siap Merasakan Langsung Pengalaman Belajar di JACOS?",
         "ar": "هل أنت مستعد لخوض تجربة جاكوس عن قرب؟"
+    },
+    "Ready to Experience JACOS Primary Firsthand?": {
+        "en": "Ready to Experience JACOS Primary Firsthand?",
+        "id": "Siap Merasakan Langsung Pengalaman Belajar di SD JACOS?",
+        "ar": "هل أنت مستعد لخوض تجربة المرحلة الابتدائية في جاكوس عن قرب؟"
     },
     "Receive the outcome and review the school's policies.": {
         "en": "Receive the outcome and review the school's policies.",
@@ -3101,6 +2788,11 @@
         "id": "Ekosistem \"Rumah Kedua\" yang Aman & Menyenangkan",
         "ar": "بيئة \"البيت الثاني\" الآمنة والمبهجة"
     },
+    "Schedule a Private School Tour or Free Trial Class for Preschool, Kindergarten, or Primary School.": {
+        "en": "Schedule a Private School Tour or Free Trial Class for Preschool, Kindergarten, or Primary School.",
+        "id": "Jadwalkan Tur Sekolah Privat atau Kelas Percobaan Gratis untuk jenjang Prasekolah, TK, atau Sekolah Dasar (SD).",
+        "ar": "احجز جولة مدرسية خاصة أو حصة تجريبية مجانية للمرحلة التمهيدية أو رياض الأطفال أو المرحلة الابتدائية."
+    },
     "Scheduled Maintenance": {
         "en": "Scheduled Maintenance",
         "id": "Pemeliharaan Terjadwal",
@@ -3120,6 +2812,11 @@
         "en": "School Tour",
         "id": "Tur Sekolah",
         "ar": "جولة تعريفية بالمدرسة"
+    },
+    "School Tour Primary JACOS": {
+        "en": "School Tour Primary JACOS",
+        "id": "Tur Sekolah SD JACOS",
+        "ar": "جولة المرحلة الابتدائية في جاكوس"
     },
     "See More": {
         "en": "See More",
@@ -3286,7 +2983,7 @@
         "id": "Sweater",
         "ar": "سترة صوفية (Sweater)"
     },
-    "Swimming Pool": 
+    "Swimming Pool": {
         "en": "Swimming Pool",
         "id": "Kolam Renang",
         "ar": "مسبح مدرسي"
@@ -3560,6 +3257,11 @@
         "en": "What We Offer?",
         "id": "Apa yang Kami Tawarkan?",
         "ar": "ماذا نقدم؟"
+    },
+    "WhatsApp Admissions": {
+        "en": "WhatsApp Admissions",
+        "id": "WhatsApp Admisi",
+        "ar": "واتساب قسم القبول"
     },
     "WhatsApp Number *": {
         "en": "WhatsApp Number *",
@@ -3835,6 +3537,821 @@
         "en": "High-quality official merchandise from Jakarta Cosmopolite Islamic School (JACOS).",
         "id": "Merchandise resmi berkualitas tinggi dari Jakarta Cosmopolite Islamic School (JACOS).",
         "ar": "منتجات رسمية عالية الجودة من مدرسة جاكرتا كوزموبوليت الإسلامية (JACOS)."
+    },
+    "(5 kuota)": {
+        "en": "(5 slots)",
+        "id": "(5 kuota)",
+        "ar": "(5 مقاعد)"
+    },
+    "(Pendaftaran / Admission)": {
+        "en": "(Admission / Registration)",
+        "id": "(Pendaftaran / Admission)",
+        "ar": "(القبول والتسجيل)"
+    },
+    "(WhatsApp Hotline)": {
+        "en": "(WhatsApp Hotline)",
+        "id": "(WhatsApp Hotline)",
+        "ar": "(الخط الساخن عبر واتساب)"
+    },
+    "← Kembali ke News": {
+        "en": "← Back to News",
+        "id": "← Kembali ke News",
+        "ar": "→ العودة إلى الأخبار"
+    },
+    "• Dicetak Pada:": {
+        "en": "• Printed On:",
+        "id": "• Dicetak Pada:",
+        "ar": "• طُبع في:"
+    },
+    "• Observasi dilaksanakan secara berkelompok (klasikal), dengan sekitar 10–15 anak per kelas.": {
+        "en": "• Observation is conducted in a group (classroom setting), with approximately 10–15 children per class.",
+        "id": "• Observasi dilaksanakan secara berkelompok (klasikal), dengan sekitar 10–15 anak per kelas.",
+        "ar": "• تُجرى الملاحظة بشكل جماعي (صفي)، بواقع 10–15 طفلاً تقريباً في كل فصل."
+    },
+    "• Observasi dilaksanakan secara individual oleh psikolog.": {
+        "en": "• Observation is conducted individually by a psychologist.",
+        "id": "• Observasi dilaksanakan secara individual oleh psikolog.",
+        "ar": "• تُجرى الملاحظة بشكل فردي من قبل أخصائي نفسي."
+    },
+    "• Observasi dilaksanakan secara individual, dengan satu psikolog untuk setiap anak.": {
+        "en": "• Observation is conducted individually, with one psychologist for each child.",
+        "id": "• Observasi dilaksanakan secara individual, dengan satu psikolog untuk setiap anak.",
+        "ar": "• تُجرى الملاحظة بشكل فردي، مع أخصائي نفسي واحد لكل طفل."
+    },
+    "• Orang tua diperbolehkan mendampingi anak sesuai arahan psikolog.": {
+        "en": "• Parents are permitted to accompany their child as directed by the psychologist.",
+        "id": "• Orang tua diperbolehkan mendampingi anak sesuai arahan psikolog.",
+        "ar": "• يُسمح لأولياء الأمور بمرافقة أطفالهم وفقاً لتوجيهات الأخصائي النفسي."
+    },
+    "• Setiap kelas didampingi satu psikolog dan satu guru JACOS.": {
+        "en": "• Each class is accompanied by one psychologist and one JACOS teacher.",
+        "id": "• Setiap kelas didampingi satu psikolog dan satu guru JACOS.",
+        "ar": "• يرافق كل فصل أخصائي نفسي واحد ومعلم واحد من مدرسة جاكوس."
+    },
+    "• Total Aktivitas:": {
+        "en": "• Total Activities:",
+        "id": "• Total Aktivitas:",
+        "ar": "• إجمالي الأنشطة:"
+    },
+    "• Total Kunjungan (Page Views):": {
+        "en": "• Total Page Views:",
+        "id": "• Total Kunjungan (Page Views):",
+        "ar": "• إجمالي مشاهدات الصفحات:"
+    },
+    "1. Nama Lengkap Calon Murid": {
+        "en": "1. Prospective Student's Full Name",
+        "id": "1. Nama Lengkap Calon Murid",
+        "ar": "1. الاسم الكامل للطالب المتقدم"
+    },
+    "1. Open House Registration": {
+        "en": "1. Open House Registration",
+        "id": "1. Registrasi Open House",
+        "ar": "1. التسجيل في اليوم المفتوح"
+    },
+    "1. Primary School Grade 1": {
+        "en": "1. Primary School Grade 1",
+        "id": "1. Sekolah Dasar Kelas 1 (Grade 1)",
+        "ar": "1. الصف الأول الابتدائي"
+    },
+    "1. Ringkasan Interaksi Tombol CTA": {
+        "en": "1. CTA Button Interaction Summary",
+        "id": "1. Ringkasan Interaksi Tombol CTA",
+        "ar": "1. ملخص تفاعلات الأزرار"
+    },
+    "15–20 menit per anak.": {
+        "en": "15–20 minutes per child.",
+        "id": "15–20 menit per anak.",
+        "ar": "15–20 دقيقة لكل طفل."
+    },
+    "2. Jenjang Pendidikan yang Dituju (2027/2028)": {
+        "en": "2. Target Education Level (2027/2028)",
+        "id": "2. Jenjang Pendidikan yang Dituju (2027/2028)",
+        "ar": "2. المرحلة التعليمية المستهدفة (2027/2028)"
+    },
+    "2. Popular Pages (Kunjungan Per Halaman)": {
+        "en": "2. Popular Pages (Page Views)",
+        "id": "2. Popular Pages (Kunjungan Per Halaman)",
+        "ar": "2. الصفحات الأكثر زيارة"
+    },
+    "2. Primary School Grade 4": {
+        "en": "2. Primary School Grade 4",
+        "id": "2. Sekolah Dasar Kelas 4 (Grade 4)",
+        "ar": "2. الصف الرابع الابتدائي"
+    },
+    "2. Screening Siswa (Observasi)": {
+        "en": "2. Student Screening (Observation)",
+        "id": "2. Screening Siswa (Observasi)",
+        "ar": "2. ملاحظة وتقييم الطلاب"
+    },
+    "3. Nama Lengkap Orang Tua / Wali": {
+        "en": "3. Parent / Guardian's Full Name",
+        "id": "3. Nama Lengkap Orang Tua / Wali",
+        "ar": "3. الاسم الكامل لولي الأمر"
+    },
+    "3. Preschool & Kindergarten": {
+        "en": "3. Preschool & Kindergarten",
+        "id": "3. Prasekolah & TK (Preschool & Kindergarten)",
+        "ar": "3. التمهيدي ورياض الأطفال"
+    },
+    "3. Progress Mingguan Dalam Sebulan ()": {
+        "en": "3. Weekly Progress in a Month",
+        "id": "3. Progress Mingguan Dalam Sebulan",
+        "ar": "3. التقدم الأسبوعي خلال الشهر"
+    },
+    "4. Nomor WhatsApp Aktif Orang Tua / Wali": {
+        "en": "4. Parent / Guardian's Active WhatsApp Number",
+        "id": "4. Nomor WhatsApp Aktif Orang Tua / Wali",
+        "ar": "4. رقم واتساب النشط لولي الأمر"
+    },
+    "4. Riwayat Progress Bulanan (6 Bulan Terakhir)": {
+        "en": "4. Monthly Progress History (Last 6 Months)",
+        "id": "4. Riwayat Progress Bulanan (6 Bulan Terakhir)",
+        "ar": "4. سجل التقدم الشهري (آخر 6 أشهر)"
+    },
+    "5. Apakah anak akan hadir pada kegiatan Observasi Kesiapan Belajar, Sabtu, 21 November 2026?": {
+        "en": "5. Will your child attend the Learning Readiness Observation on Saturday, November 21, 2026?",
+        "id": "5. Apakah anak akan hadir pada kegiatan Observasi Kesiapan Belajar, Sabtu, 21 November 2026?",
+        "ar": "5. هل سيحضر الطفل جلسة ملاحظة الاستعداد للتعلم يوم السبت 21 نوفمبر 2026؟"
+    },
+    "6. Apakah terdapat informasi khusus yang perlu diketahui tim psikolog atau panitia agar anak dapat mengikuti kegiatan dengan nyaman? (Opsional)": {
+        "en": "6. Is there any special information the psychology team or committee should know so your child can participate comfortably? (Optional)",
+        "id": "6. Apakah terdapat informasi khusus yang perlu diketahui tim psikolog atau panitia agar anak dapat mengikuti kegiatan dengan nyaman? (Opsional)",
+        "ar": "6. هل هناك أي معلومات خاصة يجب أن يعرفها فريق علم النفس أو اللجنة لكي يشارك الطفل براحة؟ (اختياري)"
+    },
+    "7. Persetujuan Observasi (Wajib bagi peserta yang hadir)": {
+        "en": "7. Observation Consent (Mandatory for attending participants)",
+        "id": "7. Persetujuan Observasi (Wajib bagi peserta yang hadir)",
+        "ar": "7. الموافقة على الملاحظة (إلزامي للمشاركين الحاضرين)"
+    },
+    "8. Jika anak berhalangan hadir, mohon sampaikan alasannya": {
+        "en": "8. If your child is unable to attend, please state the reason",
+        "id": "8. Jika anak berhalangan hadir, mohon sampaikan alasannya",
+        "ar": "8. إذا تعذر حضور الطفل، يرجى توضيح السبب"
+    },
+    "9. Pernyataan Konfirmasi (Wajib bagi semua responden)": {
+        "en": "9. Confirmation Statement (Mandatory for all respondents)",
+        "id": "9. Pernyataan Konfirmasi (Wajib bagi semua responden)",
+        "ar": "9. إقرار التأكيد (إلزامي لجميع المستجيبين)"
+    },
+    "Access to this page or resource is restricted": {
+        "en": "Access to this page or resource is restricted",
+        "id": "Akses ke halaman atau sumber daya ini dibatasi",
+        "ar": "الوصول إلى هذه الصفحة أو المورد مقيد"
+    },
+    "Active": {
+        "en": "Active",
+        "id": "Aktif",
+        "ar": "نشط"
+    },
+    "Active Job Openings": {
+        "en": "Active Job Openings",
+        "id": "Lowongan Kerja Aktif",
+        "ar": "الوظائف الشاغرة النشطة"
+    },
+    "Activity": {
+        "en": "Activity",
+        "id": "Kegiatan",
+        "ar": "الفعاليات"
+    },
+    "Admission Leads": {
+        "en": "Admission Leads",
+        "id": "Pendaftar Admisi",
+        "ar": "طلبات القبول"
+    },
+    "Air minum:": {
+        "en": "Drinking water:",
+        "id": "Air minum:",
+        "ar": "مياه الشرب:"
+    },
+    "Akses Dibatasi": {
+        "en": "Restricted Access",
+        "id": "Akses Dibatasi",
+        "ar": "وصول مقيد"
+    },
+    "Aksi": {
+        "en": "Action",
+        "id": "Aksi",
+        "ar": "إجراء"
+    },
+    "Alamat Email Aktif Orang Tua / Wali": {
+        "en": "Parent / Guardian's Active Email Address",
+        "id": "Alamat Email Aktif Orang Tua / Wali",
+        "ar": "البريد الإلكتروني النشط لولي الأمر"
+    },
+    "Alat tulis:": {
+        "en": "Stationery:",
+        "id": "Alat tulis:",
+        "ar": "الأدوات الكتابية:"
+    },
+    "All News": {
+        "en": "All News",
+        "id": "Semua Berita",
+        "ar": "جميع الأخبار"
+    },
+    "Anak mengenakan pakaian yang sopan, rapi, dan nyaman untuk beraktivitas.": {
+        "en": "Children should wear modest, neat, and comfortable clothing suitable for activities.",
+        "id": "Anak mengenakan pakaian yang sopan, rapi, dan nyaman untuk beraktivitas.",
+        "ar": "يرتدي الطفل ملابس محتشمة ومرتبة ومريحة للأنشطة."
+    },
+    "Assalamu'alaikum warahmatullahi wabarakatuh. Dear Parents, Jakarta Cosmopolite Islamic School (JACOS) akan menyelenggarakan kegiatan Observasi Kesiapan Belajar bagi calon murid Preschool, Kindergarten, dan Primary School Tahun Ajaran 2027/2028. Kami mohon kesediaan Bapak/Ibu untuk membaca informasi berikut dan memberikan konfirmasi kehadiran melalui formulir ini.": {
+        "en": "Assalamu'alaikum warahmatullahi wabarakatuh. Dear Parents, Jakarta Cosmopolite Islamic School (JACOS) will hold the Learning Readiness Observation for prospective Preschool, Kindergarten, and Primary School students for Academic Year 2027/2028. Kindly read the following information and confirm your attendance through this form.",
+        "id": "Assalamu'alaikum warahmatullahi wabarakatuh. Dear Parents, Jakarta Cosmopolite Islamic School (JACOS) akan menyelenggarakan kegiatan Observasi Kesiapan Belajar bagi calon murid Preschool, Kindergarten, dan Primary School Tahun Ajaran 2027/2028. Kami mohon kesediaan Bapak/Ibu untuk membaca informasi berikut dan memberikan konfirmasi kehadiran melalui formulir ini.",
+        "ar": "السلام عليكم ورحمة الله وبركاته. أولياء الأمور الكرام، ستنظم مدرسة جاكرتا كوزموبوليت الإسلامية (JACOS) نشاط ملاحظة الاستعداد للتعلم للطلاب المتقدمين للمرحلة التمهيدية ورياض الأطفال والمرحلة الابتدائية للعام الدراسي 2027/2028. نرجو منكم قراءة المعلومات التالية وتأكيد الحضور عبر هذه الاستمارة."
+    },
+    "Bagi peserta yang mengonfirmasi hadir, panitia akan menyusun dan menyampaikan jadwal giliran observasi masing-masing anak.": {
+        "en": "For participants who confirm attendance, the committee will arrange and share each child's individual observation time slot.",
+        "id": "Bagi peserta yang mengonfirmasi hadir, panitia akan menyusun dan menyampaikan jadwal giliran observasi masing-masing anak.",
+        "ar": "بالنسبة للمشاركين الذين يؤكدون حضورهم، ستقوم اللجنة بإعداد وإرسال موعد دور الملاحظة الخاص بكل طفل."
+    },
+    "Batas Konfirmasi: Senin, 16 Nov 2026 (17.00 WIB)": {
+        "en": "Confirmation Deadline: Monday, Nov 16, 2026 (17:00 WIB)",
+        "id": "Batas Konfirmasi: Senin, 16 Nov 2026 (17.00 WIB)",
+        "ar": "آخر موعد للتأكيد: الإثنين، 16 نوفمبر 2026 (17:00)"
+    },
+    "Batas Pengisian: Senin, 16 Nov 2026 (17.00 WIB)": {
+        "en": "Submission Deadline: Monday, Nov 16, 2026 (17:00 WIB)",
+        "id": "Batas Pengisian: Senin, 16 Nov 2026 (17.00 WIB)",
+        "ar": "آخر موعد للتسجيل: الإثنين، 16 نوفمبر 2026 (17:00)"
+    },
+    "Belum ada pendaftar siswa baru yang tercatat.": {
+        "en": "No new student applicants recorded yet.",
+        "id": "Belum ada pendaftar siswa baru yang tercatat.",
+        "ar": "لم يتم تسجيل متقدمين جدد حتى الآن."
+    },
+    "Bentuk dan Estimasi Durasi Observasi": {
+        "en": "Observation Format and Estimated Duration",
+        "id": "Bentuk dan Estimasi Durasi Observasi",
+        "ar": "شكل الملاحظة والمدة التقديرية"
+    },
+    "Bukti konfirmasi telah dikirim ke email": {
+        "en": "Confirmation proof has been sent to email",
+        "id": "Bukti konfirmasi telah dikirim ke email",
+        "ar": "تم إرسال إثبات التأكيد إلى البريد الإلكتروني"
+    },
+    "Calon Murid": {
+        "en": "Prospective Student",
+        "id": "Calon Murid",
+        "ar": "الطالب المتقدم"
+    },
+    "Campus Tour, Talkshow & E-Ticket": {
+        "en": "Campus Tour, Talkshow & E-Ticket",
+        "id": "Tur Kampus, Talkshow & E-Ticket",
+        "ar": "جولة بالحرم المدرسي، ندوة حوارية وتذكرة إلكترونية"
+    },
+    "Catatan Observasi & Pernyataan Persetujuan": {
+        "en": "Observation Notes & Consent Statement",
+        "id": "Catatan Observasi & Pernyataan Persetujuan",
+        "ar": "ملاحظات التقييم وإقرار الموافقة"
+    },
+    "Curriculum & Founder Talkshow": {
+        "en": "Curriculum & Founder Talkshow",
+        "id": "Talkshow Kurikulum & Founder",
+        "ar": "ندوة حوارية حول المناهج ومع المؤسسين"
+    },
+    "dan tercatat di sistem Admin JACOS.": {
+        "en": "and recorded in the JACOS Admin system.",
+        "id": "dan tercatat di sistem Admin JACOS.",
+        "ar": "وتم تسجيله في نظام إدارة جاكوس."
+    },
+    "Dashboard Admin": {
+        "en": "Admin Dashboard",
+        "id": "Dashboard Admin",
+        "ar": "لوحة تحكم المشرف"
+    },
+    "Data Calon Murid & Orang Tua / Wali": {
+        "en": "Prospective Student & Parent / Guardian Details",
+        "id": "Data Calon Murid & Orang Tua / Wali",
+        "ar": "بيانات الطالب المتقدم وولي الأمر"
+    },
+    "Durasi Jadwal Sesi Preschool & Kindergarten:": {
+        "en": "Preschool & Kindergarten Session Schedule Duration:",
+        "id": "Durasi Jadwal Sesi Preschool & Kindergarten:",
+        "ar": "مدة وجدول جلسات التمهيدي ورياض الأطفال:"
+    },
+    "E. Batas Waktu Konfirmasi": {
+        "en": "E. Confirmation Deadline",
+        "id": "E. Batas Waktu Konfirmasi",
+        "ar": "هـ. آخر موعد للتأكيد"
+    },
+    "Error 404 • Page Not Found": {
+        "en": "Error 404 • Page Not Found",
+        "id": "Error 404 • Halaman Tidak Ditemukan",
+        "ar": "خطأ 404 • الصفحة غير موجودة"
+    },
+    "Estimasi durasi:": {
+        "en": "Estimated duration:",
+        "id": "Estimasi durasi:",
+        "ar": "المدة التقديرية:"
+    },
+    "Estimasi durasi: 60–90 menit": {
+        "en": "Estimated duration: 60–90 minutes",
+        "id": "Estimasi durasi: 60–90 menit",
+        "ar": "المدة التقديرية: 60–90 دقيقة"
+    },
+    "Estimasi durasi: 90–120 menit": {
+        "en": "Estimated duration: 90–120 minutes",
+        "id": "Estimasi durasi: 90–120 menit",
+        "ar": "المدة التقديرية: 90–120 دقيقة"
+    },
+    "Exclusive Campus Tour": {
+        "en": "Exclusive Campus Tour",
+        "id": "Tur Kampus Eksklusif",
+        "ar": "جولة حصرية في الحرم المدرسي"
+    },
+    "Featured": {
+        "en": "Featured",
+        "id": "Utama",
+        "ar": "مميز"
+    },
+    "Formulir Konfirmasi Kehadiran": {
+        "en": "Attendance Confirmation Form",
+        "id": "Formulir Konfirmasi Kehadiran",
+        "ar": "استمارة تأكيد الحضور"
+    },
+    "Gedung Preschool & Kindergarten JACOS": {
+        "en": "JACOS Preschool & Kindergarten Building",
+        "id": "Gedung Preschool & Kindergarten JACOS",
+        "ar": "مبنى التمهيدي ورياض الأطفال بمدرسة جاكوس"
+    },
+    "Gedung Preschool & Kindergarten, JACOS": {
+        "en": "Preschool & Kindergarten Building, JACOS",
+        "id": "Gedung Preschool & Kindergarten, JACOS",
+        "ar": "مبنى التمهيدي ورياض الأطفال، جاكوس"
+    },
+    "Halaman Sebelumnya": {
+        "en": "Previous Page",
+        "id": "Halaman Sebelumnya",
+        "ar": "الصفحة السابقة"
+    },
+    "Halaman Tidak Ditemukan": {
+        "en": "Page Not Found",
+        "id": "Halaman Tidak Ditemukan",
+        "ar": "الصفحة غير موجودة"
+    },
+    "Harap tunjukkan E-Ticket ini saat registrasi ulang di lokasi acara.": {
+        "en": "Please present this E-Ticket during check-in at the event venue.",
+        "id": "Harap tunjukkan E-Ticket ini saat registrasi ulang di lokasi acara.",
+        "ar": "يرجى إبراز هذه التذكرة الإلكترونية عند التسجيل في موقع الفعالية."
+    },
+    "Hari / Tanggal": {
+        "en": "Day / Date",
+        "id": "Hari / Tanggal",
+        "ar": "اليوم / التاريخ"
+    },
+    "Hari, Tanggal & Waktu": {
+        "en": "Day, Date & Time",
+        "id": "Hari, Tanggal & Waktu",
+        "ar": "اليوم والتاريخ والوقت"
+    },
+    "Hasil observasi dan rekomendasi tim psikolog menjadi salah satu bahan pertimbangan JACOS dalam proses penerimaan murid baru. Keputusan sekolah tidak didasarkan semata-mata pada satu sesi observasi. Apabila diperlukan, sekolah dapat melakukan tindak lanjut dan berdiskusi lebih lanjut dengan orang tua.": {
+        "en": "The observation results and recommendations from the psychology team serve as one of JACOS's considerations in the new student admission process. School decisions are not based solely on a single observation session. If needed, the school may conduct follow-ups and further discussions with parents.",
+        "id": "Hasil observasi dan rekomendasi tim psikolog menjadi salah satu bahan pertimbangan JACOS dalam proses penerimaan murid baru. Keputusan sekolah tidak didasarkan semata-mata pada satu sesi observasi. Apabila diperlukan, sekolah dapat melakukan tindak lanjut dan berdiskusi lebih lanjut dengan orang tua.",
+        "ar": "تُعد نتائج الملاحظة وتوصيات فريق علم النفس أحد الاعتبارات في عملية قبول الطلاب الجدد في جاكوس. لا يعتمد قرار المدرسة على جلسة ملاحظة واحدة فقط؛ وعند الحاجة، يمكن للمدرسة إجراء متابعة ومناقشة إضافية مع أولياء الأمور."
+    },
+    "HTTP Error 403 • Forbidden": {
+        "en": "HTTP Error 403 • Forbidden",
+        "id": "HTTP Error 403 • Akses Ditolak",
+        "ar": "خطأ 403 • الوصول محظور"
+    },
+    "Instant PDF E-Ticket via Email": {
+        "en": "Instant PDF E-Ticket via Email",
+        "id": "E-Ticket PDF Instan via Email",
+        "ar": "تذكرة إلكترونية فورية (PDF) عبر البريد"
+    },
+    "Jadwal dan Lokasi Pelaksanaan": {
+        "en": "Implementation Schedule and Venue",
+        "id": "Jadwal dan Lokasi Pelaksanaan",
+        "ar": "جدول وموقع التنفيذ"
+    },
+    "Jadwal Sesi": {
+        "en": "Session Schedule",
+        "id": "Jadwal Sesi",
+        "ar": "موعد الجلسة"
+    },
+    "JAKARTA COSMOPOLITE ISLAMIC SCHOOL (JACOS)": {
+        "en": "JAKARTA COSMOPOLITE ISLAMIC SCHOOL (JACOS)",
+        "id": "JAKARTA COSMOPOLITE ISLAMIC SCHOOL (JACOS)",
+        "ar": "مدرسة جاكرتا كوزموبوليت الإسلامية (JACOS)"
+    },
+    "Jika Anda merasa seharusnya memiliki akses ke menu ini, silakan hubungi": {
+        "en": "If you believe you should have access to this menu, please contact",
+        "id": "Jika Anda merasa seharusnya memiliki akses ke menu ini, silakan hubungi",
+        "ar": "إذا كنت تعتقد أنه ينبغي أن يكون لديك حق الوصول إلى هذه القائمة، يرجى الاتصال بـ"
+    },
+    "Jika WhatsApp belum terbuka otomatis, klik tombol hijau di atas.": {
+        "en": "If WhatsApp does not open automatically, please click the green button above.",
+        "id": "Jika WhatsApp belum terbuka otomatis, klik tombol hijau di atas.",
+        "ar": "إذا لم يفتح تطبيق واتساب تلقائياً، يرجى النقر على الزر الأخضر أعلاه."
+    },
+    "Ke Beranda Utama": {
+        "en": "Back to Main Homepage",
+        "id": "Ke Beranda Utama",
+        "ar": "العودة إلى الصفحة الرئيسية"
+    },
+    "Kegiatan ini bukan ujian akademik yang menuntut anak mempersiapkan materi atau mengejar nilai tertentu. Kami berharap setiap anak dapat mengikuti observasi secara alami dan nyaman, sesuai tahap perkembangannya. Informasi yang diperoleh dari kegiatan ini akan digunakan secara terbatas untuk keperluan observasi, pertimbangan penerimaan murid, dan perencanaan dukungan pembelajaran, dengan tetap memperhatikan kerahasiaan data anak.": {
+        "en": "This activity is not an academic test requiring children to study materials or chase specific scores. We hope every child can participate naturally and comfortably according to their developmental stage. Information obtained will be used strictly for observation, admission consideration, and learning support planning while safeguarding child data confidentiality.",
+        "id": "Kegiatan ini bukan ujian akademik yang menuntut anak mempersiapkan materi atau mengejar nilai tertentu. Kami berharap setiap anak dapat mengikuti observasi secara alami dan nyaman, sesuai tahap perkembangannya. Informasi yang diperoleh dari kegiatan ini akan digunakan secara terbatas untuk keperluan observasi, pertimbangan penerimaan murid, dan perencanaan dukungan pembelajaran, dengan tetap memperhatikan kerahasiaan data anak.",
+        "ar": "هذا النشاط ليس اختباراً أكاديمياً يتطلب من الطفل تحضير مواد دراسية أو السعي وراء درجات معينة. نأمل أن يشارك كل طفل بشكل طبيعي ومريح وفقاً لمرحلته النمائية. ستُستخدم المعلومات المستخلصة بشكل محدود لأغراض الملاحظة والنظر في القبول وتخطيط دعم التعلم مع الحفاظ التام على سرية بيانات الطفل."
+    },
+    "Kehadiran:": {
+        "en": "Attendance:",
+        "id": "Kehadiran:",
+        "ar": "الحضور:"
+    },
+    "Kembali ke News": {
+        "en": "Back to News",
+        "id": "Kembali ke News",
+        "ar": "العودة إلى الأخبار"
+    },
+    "Ketentuan dan Persiapan Peserta": {
+        "en": "Participant Guidelines and Preparation",
+        "id": "Ketentuan dan Persiapan Peserta",
+        "ar": "شروط واستعدادات المشاركين"
+    },
+    "Ketidakhadiran:": {
+        "en": "Absence:",
+        "id": "Ketidakhadiran:",
+        "ar": "عدم الحضور:"
+    },
+    "Kirim Konfirmasi Kehadiran": {
+        "en": "Submit Attendance Confirmation",
+        "id": "Kirim Konfirmasi Kehadiran",
+        "ar": "إرسال تأكيد الحضور"
+    },
+    "Kirim Konfirmasi via WhatsApp": {
+        "en": "Send Confirmation via WhatsApp",
+        "id": "Kirim Konfirmasi via WhatsApp",
+        "ar": "إرسال التأكيد عبر واتساب"
+    },
+    "Kode Konfirmasi": {
+        "en": "Confirmation Code",
+        "id": "Kode Konfirmasi",
+        "ar": "رمز التأكيد"
+    },
+    "Kondisi anak:": {
+        "en": "Child's condition:",
+        "id": "Kondisi anak:",
+        "ar": "حالة الطفل:"
+    },
+    "Konfirmasi Berhasil Tersimpan": {
+        "en": "Confirmation Saved Successfully",
+        "id": "Konfirmasi Berhasil Tersimpan",
+        "ar": "تم حفظ التأكيد بنجاح"
+    },
+    "Konfirmasi diperlukan untuk membantu sekolah dan tim psikolog mempersiapkan pembagian kelompok, jadwal individual, dan kebutuhan teknis pelaksanaan observasi.": {
+        "en": "Confirmation is required to help the school and psychology team prepare group allocations, individual schedules, and technical requirements for the observation.",
+        "id": "Konfirmasi diperlukan untuk membantu sekolah dan tim psikolog mempersiapkan pembagian kelompok, jadwal individual, dan kebutuhan teknis pelaksanaan observasi.",
+        "ar": "التأكيد مطلوب لمساعدة المدرسة وفريق علم النفس في إعداد تقسيم المجموعات والجداول الفردية والمتطلبات الفنية لتنفيذ الملاحظة."
+    },
+    "Konfirmasi Kehadiran & Pemilihan Sesi Observasi": {
+        "en": "Attendance Confirmation & Observation Session Selection",
+        "id": "Konfirmasi Kehadiran & Pemilihan Sesi Observasi",
+        "ar": "تأكيد الحضور واختيار جلسة الملاحظة"
+    },
+    "Konfirmasi Kehadiran Observasi Kesiapan Belajar Calon Murid Baru JACOS": {
+        "en": "Attendance Confirmation for JACOS New Student Learning Readiness Observation",
+        "id": "Konfirmasi Kehadiran Observasi Kesiapan Belajar Calon Murid Baru JACOS",
+        "ar": "تأكيد حضور ملاحظة الاستعداد للتعلم للطلاب الجدد في جاكوس"
+    },
+    "Kuota Maksimal: 5 Anak / Sesi": {
+        "en": "Maximum Quota: 5 Children / Session",
+        "id": "Kuota Maksimal: 5 Anak / Sesi",
+        "ar": "الحد الأقصى: 5 أطفال / جلسة"
+    },
+    "Lihat Semua": {
+        "en": "View All",
+        "id": "Lihat Semua",
+        "ar": "عرض الكل"
+    },
+    "Login Sebagai": {
+        "en": "Logged in As",
+        "id": "Login Sebagai",
+        "ar": "مسجل الدخول باسم"
+    },
+    "Lokasi": {
+        "en": "Location",
+        "id": "Lokasi",
+        "ar": "الموقع"
+    },
+    "Lokasi Pelaksanaan": {
+        "en": "Venue Location",
+        "id": "Lokasi Pelaksanaan",
+        "ar": "موقع التنفيذ"
+    },
+    "Maaf, akun Anda saat ini tidak memiliki izin (*permission*) untuk mengakses halaman atau menu yang dituju.": {
+        "en": "Sorry, your account currently does not have permission to access the requested page or menu.",
+        "id": "Maaf, akun Anda saat ini tidak memiliki izin (*permission*) untuk mengakses halaman atau menu yang dituju.",
+        "ar": "عذراً، لا يملك حسابك حالياً صلاحية للوصول إلى الصفحة أو القائمة المطلوبة."
+    },
+    "Maaf, halaman yang Anda tuju tidak tersedia, telah dipindahkan, atau alamat URL yang dimasukkan tidak tepat.": {
+        "en": "Sorry, the page you are looking for is unavailable, has been moved, or the URL entered is incorrect.",
+        "id": "Maaf, halaman yang Anda tuju tidak tersedia, telah dipindahkan, atau alamat URL yang dimasukkan tidak tepat.",
+        "ar": "عذراً، الصفحة التي تبحث عنها غير متاحة، أو تم نقلها، أو أن الرابط المدخل غير صحيح."
+    },
+    "Melalui kegiatan ini, tim psikolog akan memberikan catatan dan rekomendasi profesional mengenai apakah anak telah siap mengikuti pendidikan di JACOS pada jenjang yang dituju, atau memerlukan dukungan, penyesuaian pembelajaran, maupun tindak lanjut tertentu.": {
+        "en": "Through this activity, the psychology team will provide professional notes and recommendations on whether the child is ready for education at JACOS at the target level, or requires specific support, learning adjustments, or follow-up.",
+        "id": "Melalui kegiatan ini, tim psikolog akan memberikan catatan dan rekomendasi profesional mengenai apakah anak telah siap mengikuti pendidikan di JACOS pada jenjang yang dituju, atau memerlukan dukungan, penyesuaian pembelajaran, maupun tindak lanjut tertentu.",
+        "ar": "من خلال هذا النشاط، سيقدم فريق علم النفس ملاحظات وتوصيات مهنية حول مدى استعداد الطفل للالتحاق بالتعليم في جاكوس في المرحلة المستهدفة، أو حاجته إلى دعم أو تعديل تعليمي أو متابعة معينة."
+    },
+    "Mohon lengkapi data di bawah ini dengan benar. Bukti konfirmasi akan dikirimkan otomatis ke Email & WhatsApp.": {
+        "en": "Please complete the information below accurately. Confirmation proof will be sent automatically via Email & WhatsApp.",
+        "id": "Mohon lengkapi data di bawah ini dengan benar. Bukti konfirmasi akan dikirimkan otomatis ke Email & WhatsApp.",
+        "ar": "يرجى إكمال البيانات أدناه بدقة. سيتم إرسال إثبات التأكيد تلقائياً عبر البريد الإلكتروني وواتساب."
+    },
+    "Mohon memastikan anak hadir dalam keadaan sehat, mendapatkan istirahat yang cukup, dan telah sarapan.": {
+        "en": "Please ensure your child attends in good health, is well-rested, and has had breakfast.",
+        "id": "Mohon memastikan anak hadir dalam keadaan sehat, mendapatkan istirahat yang cukup, dan telah sarapan.",
+        "ar": "يرجى التأكد من حضور الطفل وهو بصحة جيدة، وقد نال قسطاً كافياً من الراحة، وتناول وجبة الإفطار."
+    },
+    "Mohon periksa kembali isian formulir Anda:": {
+        "en": "Please review your form entries:",
+        "id": "Mohon periksa kembali isian formulir Anda:",
+        "ar": "يرجى مراجعة بيانات الاستمارة الخاصة بك:"
+    },
+    "Observasi dilaksanakan secara individual dan bergiliran.": {
+        "en": "Observation is conducted individually in turns.",
+        "id": "Observasi dilaksanakan secara individual dan bergiliran.",
+        "ar": "تُجرى الملاحظة بشكل فردي وبالتناوب."
+    },
+    "Observasi Kesiapan Belajar 2027/2028": {
+        "en": "Learning Readiness Observation 2027/2028",
+        "id": "Observasi Kesiapan Belajar 2027/2028",
+        "ar": "ملاحظة الاستعداد للتعلم 2027/2028"
+    },
+    "Observasi kesiapan belajar dilaksanakan bersama tim psikolog profesional untuk memperoleh gambaran mengenai kesiapan anak dalam mengikuti proses pembelajaran pada jenjang yang dituju. Pengamatan mencakup berbagai aspek perkembangan dan kesiapan belajar sesuai usia anak.": {
+        "en": "The learning readiness observation is conducted with a team of professional psychologists to gain an overview of the child's readiness for the learning process at the target grade level. The observation covers various developmental and learning readiness aspects appropriate for the child's age.",
+        "id": "Observasi kesiapan belajar dilaksanakan bersama tim psikolog profesional untuk memperoleh gambaran mengenai kesiapan anak dalam mengikuti proses pembelajaran pada jenjang yang dituju. Pengamatan mencakup berbagai aspek perkembangan dan kesiapan belajar sesuai usia anak.",
+        "ar": "تُجرى ملاحظة الاستعداد للتعلم بالتعاون مع فريق من الأخصائيين النفسيين المحترفين للحصول على تصور شامل حول مدى استعداد الطفل لمتابعة العملية التعليمية في المرحلة المستهدفة، وتشمل الجوانب النمائية والاستعداد للتعلم بما يناسب عمر الطفل."
+    },
+    "Official E-Ticket Open House": {
+        "en": "Official Open House E-Ticket",
+        "id": "Official E-Ticket Open House",
+        "ar": "التذكرة الإلكترونية الرسمية لليوم المفتوح"
+    },
+    "Open House": {
+        "en": "Open House",
+        "id": "Open House",
+        "ar": "اليوم المفتوح"
+    },
+    "Open-House": {
+        "en": "Open House",
+        "id": "Open House",
+        "ar": "اليوم المفتوح"
+    },
+    "Orang tua Grade 1 dan Grade 4 menunggu di area yang disediakan. Orang tua Preschool & Kindergarten diperbolehkan mendampingi anak sesuai arahan psikolog.": {
+        "en": "Parents of Grade 1 and Grade 4 students wait in the designated waiting area. Parents of Preschool & Kindergarten students are allowed to accompany their child as directed by the psychologist.",
+        "id": "Orang tua Grade 1 dan Grade 4 menunggu di area yang disediakan. Orang tua Preschool & Kindergarten diperbolehkan mendampingi anak sesuai arahan psikolog.",
+        "ar": "ينتظر أولياء أمور طلاب الصف الأول والصف الرابع في المنطقة المخصصة، بينما يُسمح لأولياء أمور طلاب التمهيدي ورياض الأطفال بمرافقة أطفالهم وفقاً لتوجيهات الأخصائي النفسي."
+    },
+    "Orang tua wajib hadir bersama anak 30 menit sebelum jadwal giliran observasi yang ditentukan. Peserta tidak perlu hadir sejak awal Sesi 2 apabila memperoleh jadwal giliran yang lebih siang.": {
+        "en": "Parents must arrive with their child 30 minutes before the assigned observation time slot. Participants do not need to arrive at the start of Session 2 if assigned a later slot.",
+        "id": "Orang tua wajib hadir bersama anak 30 menit sebelum jadwal giliran observasi yang ditentukan. Peserta tidak perlu hadir sejak awal Sesi 2 apabila memperoleh jadwal giliran yang lebih siang.",
+        "ar": "يجب حضور ولي الأمر مع الطفل قبل 30 دقيقة من موعد الملاحظة المحدد. لا يلزم حضور المشاركين منذ بداية الجلسة الثانية إذا كان موعدهم في وقت لاحق."
+    },
+    "Orang tua yang berhalangan hadir tetap dimohon memberikan konfirmasi melalui formulir ini.": {
+        "en": "Parents whose child is unable to attend are still kindly requested to submit confirmation through this form.",
+        "id": "Orang tua yang berhalangan hadir tetap dimohon memberikan konfirmasi melalui formulir ini.",
+        "ar": "يُرجى من أولياء الأمور الذين يتعذر حضورهم تقديم التأكيد عبر هذه الاستمارة أيضاً."
+    },
+    "Pakaian:": {
+        "en": "Attire:",
+        "id": "Pakaian:",
+        "ar": "الملابس:"
+    },
+    "Pelaksanaan: Sabtu, 21 November 2026": {
+        "en": "Date: Saturday, November 21, 2026",
+        "id": "Pelaksanaan: Sabtu, 21 November 2026",
+        "ar": "الموعد: السبت، 21 نوفمبر 2026"
+    },
+    "Pendampingan:": {
+        "en": "Accompaniment:",
+        "id": "Pendampingan:",
+        "ar": "المرافقة:"
+    },
+    "Penting:": {
+        "en": "Important:",
+        "id": "Penting:",
+        "ar": "هام:"
+    },
+    "Penuh (0/5)": {
+        "en": "Full (0/5)",
+        "id": "Penuh (0/5)",
+        "ar": "مكتمل (0/5)"
+    },
+    "Penutup": {
+        "en": "Closing",
+        "id": "Penutup",
+        "ar": "ختاماً"
+    },
+    "Peserta Grade 1 dan Grade 4 wajib membawa pensil atau pulpen serta penghapus pribadi. Peserta Preschool & Kindergarten tidak diwajibkan membawa alat tulis.": {
+        "en": "Grade 1 and Grade 4 participants must bring their own pencil or pen and eraser. Preschool & Kindergarten participants are not required to bring stationery.",
+        "id": "Peserta Grade 1 dan Grade 4 wajib membawa pensil atau pulpen serta penghapus pribadi. Peserta Preschool & Kindergarten tidak diwajibkan membawa alat tulis.",
+        "ar": "يجب على مشاركي الصف الأول والصف الرابع إحضار قلم رصاص أو حبر وممحاة شخصية، بينما لا يُطلب من مشاركي التمهيدي ورياض الأطفال إحضار أدوات كتابية."
+    },
+    "Peserta wajib hadir 30 menit sebelum jadwal observasi masing-masing.": {
+        "en": "Participants must arrive 30 minutes prior to their respective observation schedule.",
+        "id": "Peserta wajib hadir 30 menit sebelum jadwal observasi masing-masing.",
+        "ar": "يجب حضور المشاركين قبل 30 دقيقة من موعد الملاحظة الخاص بكل منهم."
+    },
+    "Peserta wajib hadir paling lambat pukul 07.30 WIB untuk registrasi dan persiapan.": {
+        "en": "Participants must arrive no later than 07:30 WIB for registration and preparation.",
+        "id": "Peserta wajib hadir paling lambat pukul 07.30 WIB untuk registrasi dan persiapan.",
+        "ar": "يجب حضور المشاركين في موعد أقصاه الساعة 07:30 صباحاً للتسجيل والاستعداد."
+    },
+    "Pilih Sesi Observasi yang Tersedia": {
+        "en": "Select an Available Observation Session",
+        "id": "Pilih Sesi Observasi yang Tersedia",
+        "ar": "اختر جلسة الملاحظة المتاحة"
+    },
+    "Role:": {
+        "en": "Role:",
+        "id": "Peran:",
+        "ar": "الدور:"
+    },
+    "Ruang tunggu:": {
+        "en": "Waiting area:",
+        "id": "Ruang tunggu:",
+        "ar": "منطقة الانتظار:"
+    },
+    "Sabtu, 21 Nov 2026": {
+        "en": "Saturday, Nov 21, 2026",
+        "id": "Sabtu, 21 Nov 2026",
+        "ar": "السبت، 21 نوفمبر 2026"
+    },
+    "Sabtu, 21 November 2026": {
+        "en": "Saturday, November 21, 2026",
+        "id": "Sabtu, 21 November 2026",
+        "ar": "السبت، 21 نوفمبر 2026"
+    },
+    "Saya menyetujui anak saya mengikuti observasi oleh tim psikolog dan memahami bahwa catatan serta rekomendasi hasil observasi akan digunakan sebagai salah satu pertimbangan dalam proses penerimaan murid baru JACOS dan perencanaan dukungan belajar.": {
+        "en": "I consent to my child participating in the observation by the psychology team and understand that the observation notes and recommendations will be used as one of the considerations in JACOS new student admissions and learning support planning.",
+        "id": "Saya menyetujui anak saya mengikuti observasi oleh tim psikolog dan memahami bahwa catatan serta rekomendasi hasil observasi akan digunakan sebagai salah satu pertimbangan dalam proses penerimaan murid baru JACOS dan perencanaan dukungan belajar.",
+        "ar": "أوافق على مشاركة طفلي في الملاحظة من قبل فريق علم النفس، وأدرك أن ملاحظات وتوصيات التقييم ستُستخدم كأحد الاعتبارات في عملية قبول الطلاب الجدد في جاكوس وتخطيط دعم التعلم."
+    },
+    "Saya telah membaca dan memahami informasi, jadwal, tujuan, serta ketentuan pelaksanaan Observasi Kesiapan Belajar JACOS.": {
+        "en": "I have read and understood the information, schedule, objectives, and guidelines for the JACOS Learning Readiness Observation.",
+        "id": "Saya telah membaca dan memahami informasi, jadwal, tujuan, serta ketentuan pelaksanaan Observasi Kesiapan Belajar JACOS.",
+        "ar": "لقد قرأت وفهمت المعلومات والجدول الزمني والأهداف والشروط الخاصة بملاحظة الاستعداد للتعلم في جاكوس."
+    },
+    "Security & Role Access Control System": {
+        "en": "Security & Role Access Control System",
+        "id": "Sistem Keamanan & Kontrol Akses Peran",
+        "ar": "نظام الأمان والتحكم في صلاحيات الوصول"
+    },
+    "Sekolah menyediakan area tunggu bagi orang tua.": {
+        "en": "The school provides a dedicated waiting area for parents.",
+        "id": "Sekolah menyediakan area tunggu bagi orang tua.",
+        "ar": "توفر المدرسة منطقة انتظار مخصصة لأولياء الأمور."
+    },
+    "Seluruh peserta wajib membawa botol atau tumbler berisi air minum.": {
+        "en": "All participants must bring a water bottle or tumbler filled with drinking water.",
+        "id": "Seluruh peserta wajib membawa botol atau tumbler berisi air minum.",
+        "ar": "يجب على جميع المشاركين إحضار زجاجة أو حافظة مياه للشرب."
+    },
+    "Senin, 16 November 2026, pukul 17.00 WIB": {
+        "en": "Monday, November 16, 2026, at 17:00 WIB",
+        "id": "Senin, 16 November 2026, pukul 17.00 WIB",
+        "ar": "الإثنين، 16 نوفمبر 2026، الساعة 17:00"
+    },
+    "SESI 1 — PRIMARY SCHOOL (GRADE 1 & GRADE 4)": {
+        "en": "SESSION 1 — PRIMARY SCHOOL (GRADE 1 & GRADE 4)",
+        "id": "SESI 1 — PRIMARY SCHOOL (GRADE 1 & GRADE 4)",
+        "ar": "الجلسة 1 — المرحلة الابتدائية (الصف الأول والصف الرابع)"
+    },
+    "Sesi 1: 10.30–10.45 WIB": {
+        "en": "Session 1: 10:30–10:45 WIB",
+        "id": "Sesi 1: 10.30–10.45 WIB",
+        "ar": "الجلسة 1: 10:30–10:45"
+    },
+    "SESI 2 — PRESCHOOL & KINDERGARTEN": {
+        "en": "SESSION 2 — PRESCHOOL & KINDERGARTEN",
+        "id": "SESI 2 — PRESCHOOL & KINDERGARTEN",
+        "ar": "الجلسة 2 — التمهيدي ورياض الأطفال"
+    },
+    "Sesi 2: 10.50–11.05 WIB": {
+        "en": "Session 2: 10:50–11:05 WIB",
+        "id": "Sesi 2: 10.50–11.05 WIB",
+        "ar": "الجلسة 2: 10:50–11:05"
+    },
+    "Sesi 3: 11.10–11.25 WIB": {
+        "en": "Session 3: 11:10–11:25 WIB",
+        "id": "Sesi 3: 11.10–11.25 WIB",
+        "ar": "الجلسة 3: 11:10–11:25"
+    },
+    "Sesi 4: 11.30–11.45 WIB": {
+        "en": "Session 4: 11:30–11:45 WIB",
+        "id": "Sesi 4: 11.30–11.45 WIB",
+        "ar": "الجلسة 4: 11:30–11:45"
+    },
+    "Sesi 5: 11.50–12.15 WIB": {
+        "en": "Session 5: 11:50–12:15 WIB",
+        "id": "Sesi 5: 11.50–12.15 WIB",
+        "ar": "الجلسة 5: 11:50–12:15"
+    },
+    "Sesi 6: 12.20–12.35 WIB": {
+        "en": "Session 6: 12:20–12:35 WIB",
+        "id": "Sesi 6: 12.20–12.35 WIB",
+        "ar": "الجلسة 6: 12:20–12:35"
+    },
+    "Sesi 7: 12.40–12.55 WIB": {
+        "en": "Session 7: 12:40–12:55 WIB",
+        "id": "Sesi 7: 12.40–12.55 WIB",
+        "ar": "الجلسة 7: 12:40–12:55"
+    },
+    "Sesi Acara": {
+        "en": "Event Session",
+        "id": "Sesi Acara",
+        "ar": "جلسة الفعالية"
+    },
+    "Status Kehadiran": {
+        "en": "Attendance Status",
+        "id": "Status Kehadiran",
+        "ar": "حالة الحضور"
+    },
+    "Super Admin IT JACOS": {
+        "en": "JACOS IT Super Admin",
+        "id": "Super Admin IT JACOS",
+        "ar": "مسؤول تقنية المعلومات الرئيسي في جاكوس"
+    },
+    "Tahun Ajaran 2027/2028": {
+        "en": "Academic Year 2027/2028",
+        "id": "Tahun Ajaran 2027/2028",
+        "ar": "العام الدراسي 2027/2028"
+    },
+    "Tanggal & Waktu": {
+        "en": "Date & Time",
+        "id": "Tanggal & Waktu",
+        "ar": "التاريخ والوقت"
+    },
+    "Terima kasih atas perhatian dan kerja sama Bapak/Ibu. Kami berharap kegiatan ini dapat membantu JACOS dan orang tua memperoleh pemahaman yang lebih baik mengenai kesiapan belajar serta kebutuhan perkembangan setiap anak. Informasi lanjutan, termasuk jadwal giliran observasi Preschool & Kindergarten, akan disampaikan melalui kanal komunikasi resmi sekolah.": {
+        "en": "Thank you for your attention and cooperation. We hope this activity helps JACOS and parents gain a better understanding of each child's learning readiness and developmental needs. Further information, including Preschool & Kindergarten individual observation slots, will be shared via official school communication channels.",
+        "id": "Terima kasih atas perhatian dan kerja sama Bapak/Ibu. Kami berharap kegiatan ini dapat membantu JACOS dan orang tua memperoleh pemahaman yang lebih baik mengenai kesiapan belajar serta kebutuhan perkembangan setiap anak. Informasi lanjutan, termasuk jadwal giliran observasi Preschool & Kindergarten, akan disampaikan melalui kanal komunikasi resmi sekolah.",
+        "ar": "نشكركم على اهتمامكم وتعاونكم. نأمل أن يساعد هذا النشاط مدرسة جاكوس وأولياء الأمور في الحصول على فهم أفضل لاستعداد كل طفل للتعلم واحتياجاته النمائية. سيتم إرسال المعلومات الإضافية، بما في ذلك مواعيد الملاحظة الفردية للتمهيدي ورياض الأطفال، عبر قنوات التواصل الرسمية للمدرسة."
+    },
+    "Tidak, anak kami berhalangan hadir.": {
+        "en": "No, our child is unable to attend.",
+        "id": "Tidak, anak kami berhalangan hadir.",
+        "ar": "لا، يتعذر على طفلنا الحضور."
+    },
+    "Tujuan dan Peran Hasil Observasi": {
+        "en": "Purpose and Role of Observation Results",
+        "id": "Tujuan dan Peran Hasil Observasi",
+        "ar": "هدف ودور نتائج الملاحظة"
+    },
+    "Tutup Berita": {
+        "en": "Close News",
+        "id": "Tutup Berita",
+        "ar": "إغلاق الخبر"
+    },
+    "View All →": {
+        "en": "View All →",
+        "id": "Lihat Semua →",
+        "ar": "عرض الكل ←"
+    },
+    "Waktu Keseluruhan: 10.30 – 12.30 WIB": {
+        "en": "Overall Time: 10:30 – 12:30 WIB",
+        "id": "Waktu Keseluruhan: 10.30 – 12.30 WIB",
+        "ar": "الوقت الإجمالي: 10:30 – 12:30"
+    },
+    "Waktu Pelaksanaan: 08.00 – 10.00 WIB (Peserta wajib hadir paling lambat pukul 07.30 WIB untuk registrasi).": {
+        "en": "Time: 08:00 – 10:00 WIB (Participants must arrive no later than 07:30 WIB for registration).",
+        "id": "Waktu Pelaksanaan: 08.00 – 10.00 WIB (Peserta wajib hadir paling lambat pukul 07.30 WIB untuk registrasi).",
+        "ar": "وقت التنفيذ: 08:00 – 10:00 صباحاً (يجب حضور المشاركين في موعد أقصاه الساعة 07:30 للتسجيل)."
+    },
+    "Waktu: 08.00 – 10.00 WIB": {
+        "en": "Time: 08:00 – 10:00 WIB",
+        "id": "Waktu: 08.00 – 10.00 WIB",
+        "ar": "الوقت: 08:00 – 10:00 صباحاً"
+    },
+    "Wassalamu'alaikum warahmatullahi wabarakatuh.": {
+        "en": "Wassalamu'alaikum warahmatullahi wabarakatuh.",
+        "id": "Wassalamu'alaikum warahmatullahi wabarakatuh.",
+        "ar": "والسلام عليكم ورحمة الله وبركاته."
+    },
+    "Ya, anak kami akan hadir sesuai jadwal yang ditentukan.": {
+        "en": "Yes, our child will attend according to the scheduled time.",
+        "id": "Ya, anak kami akan hadir sesuai jadwal yang ditentukan.",
+        "ar": "نعم، سيحضر طفلنا وفقاً للموعد المحدد."
+    },
+    "Masukkan nama lengkap calon murid": {
+        "en": "Enter prospective student's full name",
+        "id": "Masukkan nama lengkap calon murid",
+        "ar": "أدخل الاسم الكامل للطالب المتقدم"
+    },
+    "Nama lengkap Ayah / Bunda / Wali": {
+        "en": "Full name of Father / Mother / Guardian",
+        "id": "Nama lengkap Ayah / Bunda / Wali",
+        "ar": "الاسم الكامل للأب / الأم / ولي الأمر"
+    },
+    "Tuliskan alasan berhalangan hadir...": {
+        "en": "Please write the reason for being unable to attend...",
+        "id": "Tuliskan alasan berhalangan hadir...",
+        "ar": "يرجى كتابة سبب عدم القدرة على الحضور..."
+    },
+    "Tuliskan catatan atau informasi khusus anak (jika ada)...": {
+        "en": "Write any special notes or information about your child (if any)...",
+        "id": "Tuliskan catatan atau informasi khusus anak (jika ada)...",
+        "ar": "اكتب أي ملاحظات أو معلومات خاصة بالطفل (إن وجدت)..."
     }
 };
 
@@ -3851,6 +4368,7 @@
 
     (function initJacosDictionaries() {
         for (const [rawKey, val] of Object.entries(JACOS_CONTENT_DICT)) {
+            if (!val || typeof val !== 'object') continue;
             const nk = normalizeJacosKey(rawKey);
             if (!nk) continue;
             JACOS_NORM_DICT.set(nk, val);
@@ -3917,6 +4435,17 @@
             const rest = m[1];
             return lang === 'id' ? `Ananda: ${rest}` : (lang === 'ar' ? `الطالب/ـة: ${rest}` : `Student: ${rest}`);
         }
+        // 11. Sisa X / 5
+        if ((m = text.match(/^(?:Sisa\s+(\d+)\s*\/\s*(\d+)|(\d+)\s*\/\s*(\d+)\s+Left|متبقي\s+(\d+)\s*\/\s*(\d+))$/i))) {
+            const rem = m[1] || m[3] || m[5];
+            const max = m[2] || m[4] || m[6];
+            return lang === 'id' ? `Sisa ${rem} / ${max}` : (lang === 'ar' ? `متبقي ${rem} / ${max}` : `${rem} / ${max} Left`);
+        }
+        // 12. Terima Kasih, X!
+        if ((m = text.match(/^(?:Terima Kasih|Thank You|شكراً لك)[,،]\s*(.+)!$/i))) {
+            const name = m[1];
+            return lang === 'id' ? `Terima Kasih, ${name}!` : (lang === 'ar' ? `شكراً لك، ${name}!` : `Thank You, ${name}!`);
+        }
         return null;
     }
 
@@ -3929,11 +4458,16 @@
         try {
             // 1. Terjemahkan elemen dengan atribut eksplisit data-i18n
             document.querySelectorAll('[data-i18n]').forEach(el => {
+                if (!el._jacosOrigText) {
+                    el._jacosOrigText = normalizeJacosKey(el.textContent || '');
+                }
+                const origEntry = el._jacosOrigText ? JACOS_NORM_DICT.get(el._jacosOrigText) : null;
                 const key = el.getAttribute('data-i18n');
-                if (JACOS_I18N_KEYS[key] && JACOS_I18N_KEYS[key][lang]) {
-                    if (el.textContent !== JACOS_I18N_KEYS[key][lang]) {
-                        el.textContent = JACOS_I18N_KEYS[key][lang];
-                    }
+                const targetText = (origEntry && origEntry[lang])
+                    ? origEntry[lang]
+                    : (JACOS_I18N_KEYS[key] && JACOS_I18N_KEYS[key][lang] ? JACOS_I18N_KEYS[key][lang] : null);
+                if (targetText && el.textContent !== targetText) {
+                    el.textContent = targetText;
                 }
             });
 
@@ -4041,6 +4575,8 @@
         const dropdown = document.getElementById('lang-dropdown-menu');
         if (dropdown) dropdown.classList.add('hidden');
     }
+
+    window.setJacosLanguage = setJacosLanguage;
 
     document.addEventListener('click', function (e) {
         const container = document.getElementById('lang-switcher-container');

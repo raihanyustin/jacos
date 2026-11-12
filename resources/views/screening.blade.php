@@ -72,7 +72,7 @@
     @endphp
 
     <!-- ==========================================================================
-         SECTION 1: NAVBAR (DENGAN DROPDOWN OPEN HOUSE & SCREENING SISWA)
+         SECTION 1: NAVBAR (DENGAN DROPDOWN Activity & SCREENING SISWA)
          ========================================================================== -->
     <header id="main-navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-gradient-to-b from-black/80 via-black/40 to-transparent py-4 lg:py-5">
         <div class="relative w-full px-4 sm:px-8 lg:px-10 flex items-center justify-between">
@@ -133,10 +133,10 @@
                     Admission
                 </a>
 
-                <!-- Open House & Screening Siswa Dropdown (AKTIF) -->
+                <!-- Activity & Screening Siswa Dropdown (AKTIF) -->
                 <div class="relative group">
                     <a href="{{ url('/open-house') }}" class="nav-item nav-link-underlined active-nav text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors inline-flex items-center gap-1.5">
-                        <span data-i18n="nav.open_house">Activity</span>
+                        <span data-i18n="nav.activity">Activity</span>
                         <i class="ph-bold ph-caret-down text-xs transition-transform duration-300 group-hover:rotate-180"></i>
                     </a>
 
@@ -148,7 +148,7 @@
                                 </div>
                                 <div>
                                     <span data-i18n="nav.open_house_item" class="block font-heading font-extrabold text-xs text-jacos-indigo group-hover/item:text-jacos-blue transition-colors">
-                                        1. Open House Registration
+                                        1. Activity Registration
                                     </span>
                                     <span data-i18n="nav.open_house_sub" class="block font-body text-[11px] text-slate-500 mt-0.5">
                                         Campus Tour, Talkshow &amp; E-Ticket
@@ -240,11 +240,11 @@
                 <a href="{{ url('/admission') }}" data-i18n="nav.admission" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Admission</a>
                 <div class="border-b border-slate-100 pb-2">
                     <button type="button" onclick="const sub = document.getElementById('mobile-openhouse-submenu'); const icon = document.getElementById('mobile-openhouse-icon'); sub.classList.toggle('hidden'); icon.classList.toggle('rotate-180');" class="w-full py-2 flex items-center justify-between text-left text-jacos-blue font-extrabold focus:outline-none">
-                        <span data-i18n="nav.open_house">Open House</span>
+                        <span data-i18n="nav.activity">Activity</span>
                         <i id="mobile-openhouse-icon" class="ph-bold ph-caret-down text-xs transition-transform duration-300"></i>
                     </button>
                     <div id="mobile-openhouse-submenu" class="pl-4 mt-2 mb-1 space-y-2.5 border-l-2 border-jacos-gold">
-                        <a href="{{ url('/open-house') }}" data-i18n="nav.open_house_item" class="mobile-nav-link block py-1 text-xs font-semibold text-slate-600 hover:text-jacos-blue">1. Open House Registration</a>
+                        <a href="{{ url('/open-house') }}" data-i18n="nav.open_house_item" class="mobile-nav-link block py-1 text-xs font-semibold text-slate-600 hover:text-jacos-blue">1. Activity Registration</a>
                         <a href="{{ url('/screening') }}" data-i18n="nav.screening_title" class="mobile-nav-link block py-1 text-xs font-extrabold text-jacos-blue">2. Screening Siswa (Observasi)</a>
                     </div>
                 </div>
