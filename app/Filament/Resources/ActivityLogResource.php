@@ -180,4 +180,14 @@ class ActivityLogResource extends Resource
             'index' => Pages\ListActivityLogs::route('/'),
         ];
     }
+
+    public static function canAccess(): bool
+{
+    $user = auth()->user();
+    if (!$user || $user->isAdmissionOfficer()) {
+        return false;
+    }
+
+    return true;
+}
 }

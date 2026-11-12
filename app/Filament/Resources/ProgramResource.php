@@ -98,4 +98,14 @@ class ProgramResource extends Resource
             'edit' => Pages\EditProgram::route('/{record}/edit'),
         ];
     }
+
+    public static function canAccess(): bool
+{
+    $user = auth()->user();
+    if (!$user || $user->isAdmissionOfficer()) {
+        return false;
+    }
+
+    return true;
+}
 }

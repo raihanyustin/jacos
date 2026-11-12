@@ -3286,7 +3286,7 @@
         "id": "Sweater",
         "ar": "سترة صوفية (Sweater)"
     },
-    "Swimming Pool": {
+    "Swimming Pool": 
         "en": "Swimming Pool",
         "id": "Kolam Renang",
         "ar": "مسبح مدرسي"

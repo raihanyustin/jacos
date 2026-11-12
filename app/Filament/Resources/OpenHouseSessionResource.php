@@ -16,7 +16,7 @@ class OpenHouseSessionResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-calendar-days';
     protected static ?string $navigationLabel = 'Jadwal Open House';
-    protected static ?string $navigationGroup = 'Open House & Seat Booking';
+    protected static ?string $navigationGroup = 'JACOS Activity';
     protected static ?int $navigationSort = 1;
 
     public static function form(Form $form): Form
@@ -172,4 +172,16 @@ class OpenHouseSessionResource extends Resource
             'edit'   => Pages\EditOpenHouseSession::route('/{record}/edit'),
         ];
     }
+
+
+public static function canAccess(): bool
+{
+    return auth()->user()?->canAccessJacosActivity() ?? false;
+}
+
+public static function canViewAny(): bool
+{
+    return static::canAccess();
+}
+
 }

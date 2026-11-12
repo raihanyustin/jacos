@@ -15,6 +15,27 @@ class User extends Authenticatable implements FilamentUser, HasAvatar
 {
     use HasFactory, Notifiable, \App\Traits\LogsAdminActivity;
 
+    // Daftar konstanta 5 Role (menggunakan format snake_case sesuai 'super_admin' yang sudah ada)
+    public const ROLE_SUPER_ADMIN       = 'super_admin';
+    public const ROLE_ADMIN             = 'admin';
+    public const ROLE_ADMISSION_OFFICER = 'admission_officer';
+    public const ROLE_HRD               = 'hrd';
+    public const ROLE_TEACHER           = 'teacher';
+
+    /**
+     * Daftar opsi Role untuk digunakan pada Select di UserResource Filament
+     */
+    public static function roleOptions(): array
+    {
+        return [
+            self::ROLE_SUPER_ADMIN       => 'Super Admin',
+            self::ROLE_ADMIN             => 'Admin',
+            self::ROLE_ADMISSION_OFFICER => 'Admission Officer',
+            self::ROLE_HRD               => 'HRD',
+            self::ROLE_TEACHER           => 'Teacher',
+        ];
+    }
+
     protected $fillable = [
         'name',
         'email',
@@ -125,9 +146,56 @@ class User extends Authenticatable implements FilamentUser, HasAvatar
         });
     }
 
+    /**
+     * Normalisasi string role agar aman terhadap perbedaan huruf besar/kecil maupun spasi/underscore
+     */
+    public function normalizedRole(): string
+    {
+        return strtolower(str_replace(' ', '_', trim((string) $this->role)));
+    }
+
+    public function hasRole(array|string $roles): bool
+    {
+        $current = $this->normalizedRole();
+        $targets = array_map(
+            fn ($r) => strtolower(str_replace(' ', '_', trim((string) $r))),
+            (array) $roles
+        );
+
+        return in_array($current, $targets, true);
+    }
+
     public function isSuperAdmin(): bool
     {
-        return $this->role === 'super_admin';
+        return $this->hasRole(['super_admin']);
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->hasRole(['admin']);
+    }
+
+    public function isAdmissionOfficer(): bool
+    {
+        return $this->hasRole(['admission_officer']);
+    }
+
+    public function isHrd(): bool
+    {
+        return $this->hasRole(['hrd']);
+    }
+
+    public function isTeacher(): bool
+    {
+        return $this->hasRole(['teacher']);
+    }
+
+    /**
+     * Hak akses khusus untuk menu grup "JACOS Activity" (Open House & Screening Siswa)
+     */
+    public function canAccessJacosActivity(): bool
+    {
+        return $this->hasRole(['super_admin', 'admin', 'admission_officer']);
     }
 
     public function canAccessPanel(Panel $panel): bool

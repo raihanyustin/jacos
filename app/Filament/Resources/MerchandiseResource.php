@@ -200,4 +200,14 @@ class MerchandiseResource extends Resource
             'edit'   => Pages\EditMerchandise::route('/{record}/edit'),
         ];
     }
+
+    public static function canAccess(): bool
+{
+    $user = auth()->user();
+    if (!$user || $user->isAdmissionOfficer()) {
+        return false;
+    }
+
+    return true;
+}
 }

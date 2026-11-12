@@ -58,13 +58,10 @@ class UserResource extends Resource
                             ->maxLength(255),
 
                         Forms\Components\Select::make('role')
-                            ->label('Level Akses (Role)')
-                            ->options([
-                                'admin'       => 'Admin Biasa (Kelola Konten)',
-                                'super_admin' => 'Super Admin (Kelola Admin & Log)',
-                            ])
-                            ->default('admin')
-                            ->required(),
+                            ->label('Role')
+                            ->options(\App\Models\User::roleOptions())
+                            ->required()
+                            ->native(false),
 
                         Forms\Components\TextInput::make('visible_password')
                             ->label('Password Login User')
@@ -201,4 +198,13 @@ public static function table(Table $table): Table
             'edit'   => Pages\EditUser::route('/{record}/edit'),
         ];
     }
+    public static function canAccess(): bool
+{
+    $user = auth()->user();
+    if (!$user || $user->isAdmissionOfficer()) {
+        return false;
+    }
+
+    return true;
+}
 }

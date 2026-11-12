@@ -16,7 +16,7 @@ class OpenHouseBookingResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-ticket';
     protected static ?string $navigationLabel = 'Data Booking Seat';
-    protected static ?string $navigationGroup = 'Open House & Seat Booking';
+    protected static ?string $navigationGroup = 'JACOS Activity';
     protected static ?int $navigationSort = 2;
 
     public static function form(Form $form): Form
@@ -181,4 +181,16 @@ class OpenHouseBookingResource extends Resource
             'edit'   => Pages\EditOpenHouseBooking::route('/{record}/edit'),
         ];
     }
+
+
+public static function canAccess(): bool
+{
+    return auth()->user()?->canAccessJacosActivity() ?? false;
+}
+
+public static function canViewAny(): bool
+{
+    return static::canAccess();
+}
+
 }
