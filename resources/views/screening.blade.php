@@ -853,7 +853,7 @@
                             <div class="p-5 rounded-2xl bg-white border border-slate-200">
                                 <label class="flex items-start gap-3.5 cursor-pointer">
                                     <input type="checkbox" name="observation_consent" id="observation-consent-checkbox" value="1"
-                                           {{ old('observation_consent', true) ? 'checked' : '' }}
+                                           {{ old('observation_consent', false) ? 'checked' : '' }}
                                            class="mt-1 w-4 h-4 accent-jacos-indigo rounded shrink-0">
                                     <span class="text-xs sm:text-sm text-slate-600 leading-relaxed">
                                         <strong class="text-jacos-indigo block mb-1">7. Persetujuan Observasi (Wajib bagi peserta yang hadir) <span class="text-rose-500">*</span></strong>
@@ -876,7 +876,7 @@
                         <!-- 9. Pernyataan Konfirmasi (Wajib Bagi Semua Responden) -->
                         <div class="p-5 rounded-2xl bg-jacos-gold/15 border border-jacos-gold">
                             <label class="flex items-start gap-3.5 cursor-pointer">
-                                <input type="checkbox" name="statement_confirmed" value="1" checked required
+                                <input type="checkbox" name="statement_confirmed" value="1" required
                                        class="mt-1 w-4 h-4 accent-jacos-indigo rounded shrink-0">
                                 <span class="text-xs sm:text-sm text-jacos-indigo leading-relaxed">
                                     <strong class="block mb-1">9. Pernyataan Konfirmasi (Wajib bagi semua responden) <span class="text-rose-500">*</span></strong>
