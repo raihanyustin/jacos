@@ -20,7 +20,6 @@ use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Support\Str;
-use RalphJSmit\Filament\SEO\SEO;
 
 class NewsResource extends Resource
 {
@@ -230,15 +229,6 @@ class NewsResource extends Resource
                             ->columnSpanFull(),
                     ])
                     ->collapsible(),
-
-                // Paket SEO bawaan (ralphjsmit). Halaman News TIDAK membaca data dari sini;
-                // semua kolom SEO yang dipakai halaman ada di "Pengaturan SEO" di atas.
-                Section::make('SEO Lanjutan (paket SEO — opsional)')
-                    ->schema([
-                        SEO::make(),
-                    ])
-                    ->collapsible()
-                    ->collapsed(),
             ]);
     }
 
