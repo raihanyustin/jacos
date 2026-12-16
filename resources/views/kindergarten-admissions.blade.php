@@ -1,7 +1,25 @@
-<!-- JACOS Admissions — WordPress / Elementor Custom HTML widget -->
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Tag Manager / Global Site Tag -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TR3S39XZ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+
+    <title>Preschool &amp; Kindergarten Admissions | Jakarta Cosmopolite Islamic School (JACOS)</title>
+    <link rel="icon" type="image/png" href="https://jacos.sch.id/Asset/LOGO-JACOS.png">
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <style>html,body{margin:0;overflow-x:hidden;-webkit-text-size-adjust:100%;}</style>
+</head>
+<body style="margin: 0; padding: 0;">
 <div id="jacos-admissions-mount">
 </div>
 <template id="jacos-admissions-template">
@@ -30,12 +48,6 @@
 
         .form-input-custom:focus {
             background-color: #ffffff;
-            border-color: #056BD2;
-            box-shadow: 0 0 0 3px rgba(5, 107, 210, 0.15);
-        }
-    
-
-        .form-input-custom:focus {
             border-color: #0d72b5 !important;
             box-shadow: 0 0 0 3px rgba(13, 114, 181, 0.18) !important;
         }
@@ -60,68 +72,20 @@
         button[type="submit"]:hover {
             background-color: #0b5f97 !important;
         }
-    
 
 :host { display:block; width:100%; color:#303030; font-family:"Plus Jakarta Sans",system-ui,sans-serif; line-height:1.5; font-size:16px; }
 .jacos-page { margin:0; width:100%; min-width:0; box-sizing:border-box; isolation:isolate; background:linear-gradient(#fff 0%,#fff 15%,#f0f7ff 38%,#e6f0fa 60%,#eff6ff 80%,#f8fafc 100%) fixed; }
 .jacos-page *, .jacos-page *::before, .jacos-page *::after {box-sizing:border-box;}
-.jacos-page .hidden {display:none;}
+.jacos-page .hidden {display:none!important;}
 .jacos-page .form-input-custom {box-sizing:border-box;}
-
-
-/* =========================================================
-   JACOS - UKURAN FORM (DESKTOP / TABLET / MOBILE)
-   Ubah --form-max-width untuk memperlebar form desktop.
-   ========================================================= */
-   
-  .jacos-page {
-    --form-max-width: 980px;
+.jacos-page #admissionForm select {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
 }
-.jacos-page #jacos-form-card {
-    width: 100%;
-    max-width: var(--form-max-width) !important;
-}
-.jacos-page #jacos-form-card > .bg-white {
-    padding: 52px 60px !important;
-}
-.jacos-page #admissionForm .form-input-custom {
-    height: 58px;
-    font-size: 16px;
-}
-.jacos-page #admissionForm label {
-    font-size: 16px;
-}
-.jacos-page #admissionForm textarea {
-    min-height: 130px;
-    font-size: 16px;
-}
-.jacos-page #admissionForm #submitButton {
-    min-height: 58px;
-    font-size: 17px;
-}
-@media (max-width: 767px) {
-    .jacos-page #jacos-form-card {
-        max-width: 100% !important;
-    }
-    .jacos-page #jacos-form-card > .bg-white {
-        padding: 28px 22px !important;
-    }
-    .jacos-page #admissionForm .form-input-custom {
-        height: 52px;
-        font-size: 16px;
-    }
-    .jacos-page #admissionForm label {
-        font-size: 14px;
-    }
-    .jacos-page #admissionForm #submitButton {
-        font-size: 15px;
-    }
-}
-
 
 /* ============================================================
-   JACOS WORDPRESS — UKURAN BESAR (Desktop / Tablet / Mobile)
-   Sesuaikan variabel berikut untuk mengatur ukuran utama.
+   JACOS — UKURAN DESKTOP / TABLET / MOBILE
    ============================================================ */
 .jacos-page {
   --jacos-form-width: 780px;
@@ -130,383 +94,432 @@
   --jacos-body-size: 18px;
   font-size: var(--jacos-body-size);
 }
-/* HEADER / HERO */
 .jacos-page main > .max-w-6xl { max-width: 1320px !important; }
 .jacos-page main section.text-center.max-w-3xl { max-width: 1080px !important; padding-top: 64px !important; padding-bottom: 16px; }
-.jacos-page main section.text-center.max-w-3xl img { height: 132px !important; max-height: none !important; }
+.jacos-page main section.text-center.max-w-3xl img { height: 142px !important; width: auto !important; max-height: none !important; object-fit: contain; }
 .jacos-page main section.text-center.max-w-3xl h1 span:first-child {font-size: 34px !important;line-height:1.3 !important;}
 .jacos-page main section.text-center.max-w-3xl h1 span:last-child {font-size: var(--jacos-heading-size) !important;line-height:1.22 !important;}
+
 /* FORM CARD */
 .jacos-page #jacos-form-card {width:100%;max-width:var(--jacos-form-width) !important;}
 .jacos-page #jacos-form-card > .bg-white {padding:64px 76px !important;}
 .jacos-page #jacos-form-card h2, .jacos-page #jacos-form-card h2 * {font-size:30px !important;line-height:1.3 !important;}
 .jacos-page #jacos-form-card > .bg-white > div p {font-size:17px;line-height:1.6;}
 .jacos-page #admissionForm {font-size:var(--jacos-body-size);}
-.jacos-page #admissionForm label, .jacos-page #admissionForm label strong {font-size:18px !important;line-height:1.45 !important;}
-.jacos-page #admissionForm .form-input-custom {height:64px !important;font-size:18px !important;padding-left:20px;padding-right:20px;}
-.jacos-page #admissionForm textarea {min-height:154px !important;font-size:18px !important;}
-.jacos-page #admissionForm .text-sm {font-size:17px !important;}
-.jacos-page #admissionForm .text-xs {font-size:14px !important;}
+.jacos-page #admissionForm label, .jacos-page #admissionForm label strong {font-size:17px !important;line-height:1.45 !important;}
+.jacos-page #admissionForm .form-input-custom {height:64px !important;font-size:17px !important;padding-left:20px;padding-right:20px;}
+.jacos-page #admissionForm textarea {min-height:154px !important;font-size:17px !important;}
 .jacos-page #admissionForm #submitButton {min-height:70px !important;font-size:19px !important;}
-/* FOOTER */
-.jacos-page footer {padding-top:88px !important;padding-bottom:76px !important;}
-.jacos-page footer > .max-w-6xl {max-width:1300px !important;}
-.jacos-page footer .mb-6 > span:first-child {font-size:var(--jacos-footer-name-size) !important;line-height:1.35 !important;}
-.jacos-page footer .mb-6 > span:nth-child(2) {font-size:17px !important;}
-.jacos-page footer .rounded-full {padding:12px 20px !important;font-size:16px !important;}
-.jacos-page footer .rounded-full span {font-size:16px !important;}
-.jacos-page footer .rounded-full svg {width:22px !important;height:22px !important;}
-.jacos-page footer > .max-w-6xl > p:last-child {font-size:15px !important;max-width:800px !important;padding-top:28px !important;}
-/* TABLET */
-@media (min-width:768px) and (max-width:1023px) {
- .jacos-page {--jacos-form-width:94%;--jacos-heading-size:37px;--jacos-footer-name-size:23px;--jacos-body-size:17px;}
- .jacos-page #jacos-form-card > .bg-white {padding:46px 48px !important;}
- .jacos-page main section.text-center.max-w-3xl {padding-top:48px !important;}
- .jacos-page main section.text-center.max-w-3xl img {height:112px !important;}
- .jacos-page main section.text-center.max-w-3xl h1 span:first-child {font-size:29px !important;}
- .jacos-page #admissionForm label, .jacos-page #admissionForm label strong {font-size:17px !important;}
+
+/* ========================================================
+   OPTIMASI FIELD WHATSAPP - DESKTOP / TABLET / MOBILE
+   ======================================================== */
+.jacos-page #admissionForm .jacos-wa-field > label {
+  display: block !important;
+  margin-bottom: 10px !important;
+  font-size: 17px !important;
+  line-height: 1.5 !important;
 }
-/* MOBILE */
-@media (max-width:767px) {
- .jacos-page {--jacos-form-width:100%;--jacos-heading-size:29px;--jacos-footer-name-size:21px;--jacos-body-size:16px;}
- .jacos-page main > .max-w-6xl {padding-left:16px !important;padding-right:16px !important;}
- .jacos-page main section.text-center.max-w-3xl {padding-top:36px !important;padding-bottom:10px !important;}
- .jacos-page main section.text-center.max-w-3xl img {height:96px !important;}
- .jacos-page main section.text-center.max-w-3xl h1 span:first-child {font-size:22px !important;}
- .jacos-page #jacos-form-card > .bg-white {padding:32px 24px !important;}
- .jacos-page #jacos-form-card h2, .jacos-page #jacos-form-card h2 * {font-size:23px !important;}
- .jacos-page #jacos-form-card > .bg-white > div p {font-size:15px;}
- .jacos-page #admissionForm label, .jacos-page #admissionForm label strong {font-size:16px !important;}
- .jacos-page #admissionForm .form-input-custom {height:56px !important;font-size:16px !important;padding-left:14px;padding-right:14px;}
- .jacos-page #admissionForm textarea {min-height:124px !important;font-size:16px !important;}
- .jacos-page #admissionForm .text-sm {font-size:15px !important;}
- .jacos-page #admissionForm #submitButton {min-height:62px !important;font-size:15px !important;}
- .jacos-page footer {padding-top:64px !important;padding-bottom:48px !important;}
- .jacos-page footer .mb-6 > span:nth-child(2) {font-size:14px !important;}
- .jacos-page footer .rounded-full {padding:10px 14px !important;}
- .jacos-page footer .rounded-full span {font-size:14px !important;}
- .jacos-page footer > .max-w-6xl > p:last-child {font-size:10px !important;}
+.jacos-page #admissionForm .jacos-wa-input-wrap {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+  min-width: 0 !important;
 }
-/* LOGO HEADER - DESKTOP */
-.jacos-page main section.text-center.max-w-3xl img {
-    height: 180px !important;
-    width: auto !important;
-    max-height: none !important;
-    object-fit: contain;
+.jacos-page #admissionForm .jacos-wa-prefix {
+  position: absolute !important;
+  top: 50% !important;
+  left: 18px !important;
+  transform: translateY(-50%) !important;
+  z-index: 2 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+  height: 100% !important;
+  pointer-events: none !important;
+  white-space: nowrap !important;
+}
+.jacos-page #admissionForm .jacos-wa-prefix svg {
+  display: block !important;
+  width: 22px !important;
+  height: 22px !important;
+  flex-shrink: 0 !important;
+}
+.jacos-page #admissionForm .jacos-wa-prefix span {
+  font-size: 16px !important;
+  line-height: 1 !important;
+  font-weight: 700 !important;
+  color: #14497e !important;
+}
+.jacos-page #admissionForm #whatsappNumber {
+  width: 100% !important;
+  height: 64px !important;
+  min-width: 0 !important;
+  padding: 0 18px 0 102px !important;
+  font-size: 17px !important;
+  line-height: normal !important;
+  letter-spacing: .1px !important;
+  border-radius: 12px !important;
+}
+.jacos-page #admissionForm .jacos-wa-hint {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 8px !important;
+  margin-top: 10px !important;
+  font-size: 14px !important;
+  line-height: 1.55 !important;
+  color: #64748b !important;
+}
+.jacos-page #admissionForm .jacos-wa-hint svg {
+  width: 16px !important;
+  height: 16px !important;
+  flex: 0 0 16px !important;
+  margin-top: 2px !important;
 }
 
-/* LOGO HEADER - TABLET */
-@media (max-width: 1024px) {
-    .jacos-page main section.text-center.max-w-3xl img {
-        height: 150px !important;
-    }
+/* HERO IMAGE RESPONSIVE */
+@media (min-width: 1024px) {
+  .jacos-page main section.relative.w-screen > div { height: 700px !important; }
+  .jacos-page main section.relative.w-screen > div > img { width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center center !important; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .jacos-page {--jacos-form-width:94%;--jacos-heading-size:37px;--jacos-footer-name-size:23px;--jacos-body-size:17px;}
+  .jacos-page #jacos-form-card > .bg-white {padding:46px 48px !important;}
+  .jacos-page main section.text-center.max-w-3xl {padding-top:48px !important;}
+  .jacos-page main section.text-center.max-w-3xl img {height:112px !important;}
+  .jacos-page main section.text-center.max-w-3xl h1 span:first-child {font-size:29px !important;}
+  .jacos-page main section.relative.w-screen > div { height: 420px !important; }
+  .jacos-page #admissionForm #whatsappNumber {height: 58px !important;font-size: 16px !important;}
 }
 
-/* LOGO HEADER - MOBILE */
+/* DATE OF BIRTH - DESKTOP */
+.jacos-page #dateOfBirth,
+.jacos-page #dateOfBirth::-webkit-datetime-edit,
+.jacos-page #dateOfBirth::-webkit-datetime-edit-fields-wrapper,
+.jacos-page #dateOfBirth::-webkit-datetime-edit-text,
+.jacos-page #dateOfBirth::-webkit-datetime-edit-day-field,
+.jacos-page #dateOfBirth::-webkit-datetime-edit-month-field,
+.jacos-page #dateOfBirth::-webkit-datetime-edit-year-field {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 16px !important;
+    font-weight: 400 !important;
+    line-height: normal !important;
+    color: #64748b !important;
+}
+
+/* ==========================================
+   ATURAN KHUSUS VERSI MOBILE (<= 767px)
+   ========================================== */
 @media (max-width: 767px) {
-    .jacos-page main section.text-center.max-w-3xl img {
-        height: 120px !important;
-    }
-}
+  .jacos-page {--jacos-form-width:100%;--jacos-heading-size:29px;--jacos-footer-name-size:21px;--jacos-body-size:16px;}
+  .jacos-page main > .max-w-6xl {padding-left:14px !important;padding-right:14px !important;}
+  .jacos-page main section.text-center.max-w-3xl {padding-top:34px !important;padding-bottom:10px !important;}
+  .jacos-page main section.text-center.max-w-3xl img {height:104px !important;}
 
-/* JUDUL HERO - KHUSUS MOBILE */
-@media (max-width: 767px) {
-  .jacos-page main section.text-center.max-w-3xl h1 > span:first-child {
+  /* Judul Hero Mobile */
+  .jacos-page main section.text-center.max-w-3xl h1 > span.jacos-mobile-school-title {
     font-size: 17px !important;
     line-height: 1.35 !important;
   }
-  .jacos-page main section.text-center.max-w-3xl h1 > span:nth-child(2) {
-    font-size: 16px !important;
+  .jacos-page main section.text-center.max-w-3xl h1 > span.jacos-mobile-admissions-title {
+    font-size: 15px !important;
     line-height: 1.3 !important;
-  }
-}
-/* UKURAN FONT FORM MOBILE */
-@media screen and (max-width: 767px) {
-
-  /* Label: Child's Age */
-  label {
-    font-size: 13px !important;
-    line-height: 1.5 !important;
+    margin-top: 8px !important;
   }
 
-  /* Teks di dalam kolom input */
-  input,
-  select,
-  textarea {
-    font-size: 10px !important;
-  }
+  /* Hero Image Mobile */
+  .jacos-page main section.relative.w-screen > div { height: 260px !important; }
+  .jacos-page main section.relative.w-screen > div > img { width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center center !important; }
 
-  /* Placeholder: e.g., 4 Years */
-  input::placeholder,
-  textarea::placeholder {
-    font-size: 10px !important;
-  }
-
-}
-/* ACADEMIC YEAR - MOBILE */
-@media (max-width: 767px) {
-
-  /* Ukuran font tahun ajaran */
-  .jacos-page #academicYearGroup span,
-  .jacos-page #academicYearGroup p {
-    font-size: 15px !important;
-    line-height: 1.5 !important;
-    font-weight: 500 !important;
-  }
-
-  /* Ukuran lingkaran radio */
-  .jacos-page #academicYearGroup input[type="radio"] {
-    width: 16px !important;
-    height: 16px !important;
-  }
-
-  /* Tinggi dan padding pilihan */
-  .jacos-page #academicYearGroup > label {
-    min-height: 48px;
-    padding: 12px 14px !important;
-  }
-
-}
-/* INFORMATION NEEDED - MOBILE */
-@media (max-width: 767px) {
-
-  /* Ukuran font pilihan */
-  .jacos-page #admissionForm label:has(input[name="infoNeeded"]) {
-    font-size: 15px !important;
-    font-weight: 400 !important;
-    line-height: 1.5 !important;
-  }
-
-  /* Ukuran checkbox */
-  .jacos-page #admissionForm input[name="infoNeeded"] {
-    width: 16px !important;
-    height: 16px !important;
-  }
-
-  /* Ukuran kotak pilihan */
-  .jacos-page #admissionForm label:has(input[name="infoNeeded"]) {
-    min-height: 48px;
-    padding: 10px 12px !important;
-    gap: 10px !important;
-  }
-
-}
-
-/* CONSENT WHATSAPP - MOBILE */
-@media (max-width: 767px) {
-
-  /* Ukuran font persetujuan */
-  .jacos-page #admissionForm label:has(#agreementConsent) > span {
-    font-size: 15px !important;
-    line-height: 1.5 !important;
-    font-weight: 400 !important;
-  }
-
-  /* Ukuran checkbox */
-  .jacos-page #agreementConsent {
-    width: 16px !important;
-    height: 16px !important;
-    flex-shrink: 0;
-  }
-
-  /* Jarak checkbox dan tulisan */
-  .jacos-page #admissionForm label:has(#agreementConsent) {
-    gap: 10px !important;
-    align-items: flex-start;
-  }
-
-}
-/* SUBMIT BUTTON - MOBILE */
-@media (max-width: 767px) {
-
-  .jacos-page #admissionForm #submitButton {
-    font-size: 12px !important;
-    font-weight: 600 !important;
-    line-height: 1.4 !important;
-
-    min-height: 56px !important;
-    padding: 12px 14px !important;
-
-    width: 100% !important;
-    white-space: normal !important;
-    text-align: center !important;
-  }
-
-}
-/* ADMISSIONS INFORMATION NOTE - MOBILE */
-@media (max-width: 767px) {
-
-  .jacos-page #admissionForm #submitButton + p {
-    font-size: 12px !important;
-    line-height: 1.6 !important;
-    font-weight: 400 !important;
-    text-align: center !important;
-  }
-
-}
-@media (max-width: 767px) {
-  .jacos-page .admissions-note {
-    font-size: 12px !important;
-    line-height: 1.6 !important;
-    text-align: center !important;
-  }
-}
-/* FOOTER ADDRESS & COPYRIGHT - MOBILE */
-@media (max-width: 767px) {
-
-  /* Alamat sekolah */
-  .jacos-page footer .jacos-footer-address {
-    font-size: 10px !important;
-    line-height: 1.6 !important;
-    font-weight: 400 !important;
-    text-align: center !important;
-  }
-}
-/* WHATSAPP INFORMATION - MOBILE */
-@media (max-width: 767px) {
-
-  .jacos-page #admissionForm .whatsapp-info {
-    font-size: 10px !important;
-    line-height: 1.5 !important;
-    font-weight: 400 !important;
-  }
-}
-/* FORM HEADING & DESCRIPTION - MOBILE */
-@media (max-width: 767px) {
-
-  /* Judul Admissions Enquiry Form */
+  /* Kartu Form Mobile */
+  .jacos-page #jacos-form-card { margin-top: -34px !important; }
+  .jacos-page #jacos-form-card > .bg-white { padding: 30px 20px !important; border-radius: 26px !important; }
   .jacos-page #jacos-form-card h2,
   .jacos-page #jacos-form-card h2 * {
-    font-size: 20px !important;
-    line-height: 1.3 !important;
+    font-size: 18px !important;
+    line-height: 1.35 !important;
     font-weight: 700 !important;
     text-align: center !important;
   }
-
-  /* Deskripsi form */
   .jacos-page #jacos-form-card > .bg-white > div p {
     font-size: 12px !important;
     line-height: 1.6 !important;
     text-align: center !important;
   }
 
-}
-/* HERO IMAGE - DESKTOP */
-@media (min-width: 1024px) {
-
-  .jacos-page main section.relative.w-screen > div {
-    height: 850px !important;
-  }
-
-  .jacos-page main section.relative.w-screen > div > img {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important;
-    object-position: center center !important;
-  }
-
-}
-/* ==========================================
-   HERO IMAGE RESPONSIVE - JACOS
-   DESKTOP / TABLET / MOBILE
-========================================== */
-
-/* DESKTOP - 1024px ke atas */
-@media (min-width: 1024px) {
-
-  .jacos-page main section.relative.w-screen > div {
-    height: 700px !important;
-  }
-
-  .jacos-page main section.relative.w-screen > div > img {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important;
-    object-position: center center !important;
-  }
-
-}
-
-/* TABLET - 768px sampai 1023px */
-@media (min-width: 768px) and (max-width: 1023px) {
-
-  .jacos-page main section.relative.w-screen > div {
-    height: 420px !important;
-  }
-
-  .jacos-page main section.relative.w-screen > div > img {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important;
-    object-position: center center !important;
-  }
-
-}
-
-/* MOBILE - 767px ke bawah */
-@media (max-width: 767px) {
-
-  .jacos-page main section.relative.w-screen > div {
-    height: 260px !important;
-  }
-
-  .jacos-page main section.relative.w-screen > div > img {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important;
-    object-position: center center !important;
-  }
-
-}
-/* WHATSAPP INFORMATION - MOBILE */
-@media (max-width: 767px) {
-
-  .jacos-page #admissionForm .whatsapp-info-text {
-    font-size: 10px !important;
+  /* Semua Label Form Mobile */
+  .jacos-page #jacos-form-card #admissionForm label,
+  .jacos-page #jacos-form-card #admissionForm label strong,
+  .jacos-page #jacos-form-card #admissionForm label span {
+    font-size: 14px !important;
     line-height: 1.5 !important;
-    font-weight: 400 !important;
   }
 
-}
-/* CONSENT WHATSAPP - MOBILE */
-@media (max-width: 767px) {
+  /* Tinggi Input & Font Input/Placeholder/Date of Birth Mobile */
+  .jacos-page #admissionForm .form-input-custom {
+    height: 52px !important;
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .jacos-page #jacos-form-card form input:not([type="radio"]):not([type="checkbox"]),
+  .jacos-page #jacos-form-card form textarea,
+  .jacos-page #jacos-form-card form input::placeholder,
+  .jacos-page #jacos-form-card form textarea::placeholder,
+  .jacos-page #dateOfBirth,
+  .jacos-page #dateOfBirth::-webkit-datetime-edit,
+  .jacos-page #dateOfBirth::-webkit-datetime-edit-fields-wrapper,
+  .jacos-page #dateOfBirth::-webkit-datetime-edit-text,
+  .jacos-page #dateOfBirth::-webkit-datetime-edit-day-field,
+  .jacos-page #dateOfBirth::-webkit-datetime-edit-month-field,
+  .jacos-page #dateOfBirth::-webkit-datetime-edit-year-field {
+    font-size: 12px !important;
+  }
+  .jacos-page #admissionForm textarea { min-height: 112px !important; }
 
+  /* Dropdown Mobile */
+  .jacos-page #jacos-form-card #admissionForm select.form-input-custom,
+  .jacos-page #jacos-form-card #admissionForm select option {
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+  }
+  .jacos-page #jacos-form-card #admissionForm select.form-input-custom {
+    height: 50px !important;
+    min-height: 50px !important;
+  }
+
+  /* WhatsApp Input Mobile */
+  .jacos-page #admissionForm .jacos-wa-field > label { font-size: 14px !important; margin-bottom: 8px !important; }
+  .jacos-page #admissionForm .jacos-wa-prefix { left: 14px !important; gap: 7px !important; }
+  .jacos-page #admissionForm .jacos-wa-prefix svg { width: 19px !important; height: 19px !important; }
+  .jacos-page #admissionForm .jacos-wa-prefix span,
+  .jacos-page #admissionForm #whatsappNumber,
+  .jacos-page #admissionForm #whatsappNumber::placeholder {
+    font-size: 12px !important;
+  }
+  .jacos-page #admissionForm #whatsappNumber {
+    height: 52px !important;
+    padding-left: 78px !important;
+    padding-right: 12px !important;
+  }
+  .jacos-page #admissionForm .jacos-wa-hint,
+  .jacos-page #admissionForm .jacos-wa-hint span {
+    font-size: 10px !important;
+    line-height: 1.6 !important;
+    gap: 7px !important;
+  }
+
+  /* Academic Year & Info Needed Mobile */
+  .jacos-page #academicYearGroup > label,
+  .jacos-page #admissionForm label:has(input[name="infoNeeded"]) {
+    min-height: 48px !important;
+    padding: 10px 12px !important;
+    gap: 10px !important;
+  }
+  .jacos-page #academicYearGroup input[type="radio"],
+  .jacos-page #admissionForm input[name="infoNeeded"] {
+    width: 16px !important;
+    height: 16px !important;
+  }
+
+  /* Consent Checkbox Mobile */
   .jacos-page #admissionForm label:has(#agreementConsent) > .consent-text {
-    font-size: 10px !important;
+    font-size: 11px !important;
     line-height: 1.5 !important;
     font-weight: 400 !important;
   }
+  .jacos-page #agreementConsent {
+    width: 14px !important;
+    height: 14px !important;
+    flex-shrink: 0 !important;
+  }
 
+  /* Tombol Submit Mobile */
+  .jacos-page #admissionForm #submitButton,
+  .jacos-page #admissionForm #submitLabel {
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+  }
+  .jacos-page #admissionForm #submitButton {
+    min-height: 50px !important;
+    padding: 12px 16px !important;
+    width: 100% !important;
+  }
+}
+
+/* FOOTER */
+.jacos-footer {
+    width: 100%;
+    background: #F0F6FD;
+    padding: 46px 24px 40px;
+    font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+    text-align: center;
+    box-sizing: border-box;
+}
+.jacos-footer * { box-sizing: border-box; }
+.jacos-footer-inner { max-width: 740px; margin: 0 auto; }
+.jacos-footer-title { margin: 0 0 4px; color: #174B7E; font-size: 20px; font-weight: 700; line-height: 1.4; letter-spacing: -0.5px; }
+.jacos-footer-subtitle { margin: 0; color: #087FC3; font-size: 14px; font-weight: 600; line-height: 1.5; }
+.jacos-footer-divider { height: 1px; width: 100%; background: #DFE8F2; margin: 26px 0 24px; }
+.jacos-footer-links { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 7px 10px; margin-bottom: 7px; }
+.jacos-footer-links a { color: #637895; font-size: 14px; font-weight: 500; line-height: 1.6; text-decoration: none !important; transition: color 0.2s ease; }
+.jacos-footer-links a:hover { color: #087FC3; text-decoration: none !important; }
+.jacos-footer-dot { color: #8295AC; font-size: 14px; }
+.jacos-footer-address { margin: 0 0 7px; color: #8799B0; font-size: 13px; line-height: 1.6; }
+.jacos-footer-copyright { margin: 0; color: #8799B0; font-size: 13px; line-height: 1.6; }
+@media (max-width: 767px) {
+    .jacos-footer { padding: 36px 18px 32px; }
+    .jacos-footer-title { font-size: 18px; }
+    .jacos-footer-subtitle { font-size: 12px; }
+    .jacos-footer-divider { margin: 22px 0 20px; }
+    .jacos-footer-links { gap: 5px 8px; }
+    .jacos-footer-links a, .jacos-footer-dot, .jacos-footer-address, .jacos-footer-copyright { font-size: 12px; }
+}
+/* ============================================================
+   MOBILE FRIENDLY - form lebih lebar + pilihan 2 kolom kiri-kanan
+   ============================================================ */
+@media (max-width: 767px) {
+  /* Margin kiri-kanan tipis supaya form lebih lebar */
+  .jacos-page main > .max-w-6xl:has(> #jacos-form-card) { padding-left: 8px !important; padding-right: 8px !important; }
+  .jacos-page #jacos-form-card > .bg-white { padding: 26px 16px !important; border-radius: 22px !important; }
+  .jacos-page main > div > #jacos-form-section { width: calc(100vw - 16px) !important; }
+  .jacos-page #jacos-form-section > #jacos-form-card { padding: 24px 14px !important; }
+
+  /* Font input min 16px supaya iPhone tidak auto-zoom saat field diklik */
+  .jacos-page #jacos-form-card #admissionForm input:not([type="radio"]):not([type="checkbox"]),
+  .jacos-page #jacos-form-card #admissionForm textarea,
+  .jacos-page #jacos-form-card #admissionForm select.form-input-custom,
+  .jacos-page #jacos-form-card #admissionForm select option,
+  .jacos-page #jacos-form-card #admissionForm input::placeholder,
+  .jacos-page #jacos-form-card #admissionForm textarea::placeholder,
+  .jacos-page #jacos-form-card #admissionForm #additionalQuestions,
+  .jacos-page #jacos-form-card #admissionForm #whatsappNumber,
+  .jacos-page #jacos-form-card #dateOfBirth,
+  .jacos-page #jacos-form-card #dateOfBirth::-webkit-datetime-edit,
+  .jacos-page #jacos-form-card #dateOfBirth::-webkit-datetime-edit-fields-wrapper,
+  .jacos-page #jacos-form-card #dateOfBirth::-webkit-datetime-edit-text,
+  .jacos-page #jacos-form-card #dateOfBirth::-webkit-datetime-edit-day-field,
+  .jacos-page #jacos-form-card #dateOfBirth::-webkit-datetime-edit-month-field,
+  .jacos-page #jacos-form-card #dateOfBirth::-webkit-datetime-edit-year-field {
+    font-size: 16px !important;
+  }
+
+  /* WhatsApp: angka tidak menabrak ikon +62 */
+  .jacos-page #jacos-form-card #admissionForm .jacos-wa-prefix span { font-size: 15px !important; }
+  .jacos-page #jacos-form-card #admissionForm #whatsappNumber { padding-left: 84px !important; }
+
+  /* Pilihan Academic Year & Information Needed: 2 kolom kiri-kanan */
+  .jacos-page #academicYearGroup,
+  .jacos-page #admissionForm .grid:has(input[name="infoNeeded"]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  .jacos-page #academicYearGroup > label,
+  .jacos-page #admissionForm label:has(input[name="infoNeeded"]) {
+    min-height: 48px !important;
+    padding: 10px 11px !important;
+    gap: 8px !important;
+  }
+  .jacos-page #academicYearGroup > label span,
+  .jacos-page #admissionForm label:has(input[name="infoNeeded"]) span {
+    font-size: 13px !important;
+    line-height: 1.3 !important;
+  }
+  .jacos-page #academicYearGroup input[type="radio"],
+  .jacos-page #admissionForm input[name="infoNeeded"] { width: 18px !important; height: 18px !important; flex-shrink: 0 !important; }
+
+  /* Teks kecil sedikit diperbesar biar terbaca */
+  .jacos-page #admissionForm .jacos-wa-hint,
+  .jacos-page #admissionForm .jacos-wa-hint span { font-size: 12px !important; }
+  .jacos-page #admissionForm label:has(#agreementConsent) > span,
+  .jacos-page #admissionForm label:has(#agreementConsent) > .consent-text { font-size: 13px !important; }
+  .jacos-page #agreementConsent { width: 18px !important; height: 18px !important; }
+  .jacos-page #admissionForm [id^="err-"] { font-size: 12px !important; }
+
+  /* Tombol submit lebih gampang ditap */
+  .jacos-page #jacos-form-card #admissionForm #submitButton { min-height: 54px !important; }
+  .jacos-page #jacos-form-card #admissionForm #submitButton,
+  .jacos-page #jacos-form-card #admissionForm #submitLabel { font-size: 15px !important; }
+}
+@media (max-width: 380px) {
+  .jacos-page main > .max-w-6xl:has(> #jacos-form-card) { padding-left: 4px !important; padding-right: 4px !important; }
+  .jacos-page #jacos-form-card > .bg-white { padding: 22px 12px !important; border-radius: 18px !important; }
+  .jacos-page main > div > #jacos-form-section { width: calc(100vw - 8px) !important; }
+  .jacos-page #jacos-form-section > #jacos-form-card { padding: 22px 12px !important; border-radius: 18px !important; }
+}
+
+/* ============================================================
+   FORM 3 LANGKAH (STEP) + AUTOFILL
+   ============================================================ */
+.jacos-page .jacos-stepper{display:flex;align-items:flex-start;list-style:none;margin:0 0 30px;padding:0;}
+.jacos-page .jacos-stepper li{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px;position:relative;text-align:center;}
+.jacos-page .jacos-stepper li + li::before{content:"";position:absolute;top:18px;left:calc(-50% + 26px);right:calc(50% + 26px);height:2px;border-radius:2px;background:#D7E3EE;transition:background .25s ease;}
+.jacos-page .jacos-stepper li.is-active::before,.jacos-page .jacos-stepper li.is-done::before{background:#0d72b5;}
+.jacos-page .jacos-stepper li.is-done{cursor:pointer;}
+.jacos-page .jacos-stepper .jacos-step-dot{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;background:#fff;border:2px solid #D7E3EE;color:#94a3b8;transition:all .25s ease;}
+.jacos-page .jacos-stepper li.is-active .jacos-step-dot{background:#0d72b5;border-color:#0d72b5;color:#fff;box-shadow:0 0 0 5px rgba(13,114,181,.14);}
+.jacos-page .jacos-stepper li.is-done .jacos-step-dot{background:#EFF7FC;border-color:#0d72b5;color:#0d72b5;}
+.jacos-page .jacos-stepper .jacos-step-label{font-size:14px;font-weight:600;line-height:1.3;color:#94a3b8;}
+.jacos-page .jacos-stepper li.is-active .jacos-step-label,.jacos-page .jacos-stepper li.is-done .jacos-step-label{color:#14497E;}
+
+.jacos-page #admissionForm > .jacos-step{display:none;flex-direction:column;gap:24px;margin-top:0 !important;}
+.jacos-page #admissionForm > .jacos-step.is-active{display:flex;animation:jacosStepIn .28s ease;}
+@keyframes jacosStepIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+@media (prefers-reduced-motion: reduce){.jacos-page #admissionForm > .jacos-step.is-active{animation:none;}}
+.jacos-page #admissionForm .jacos-step-title{margin:0;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0d72b5;}
+
+.jacos-page #admissionForm > .jacos-step-nav{display:flex;align-items:stretch;gap:12px;margin-top:32px !important;}
+.jacos-page #admissionForm > .jacos-form-foot{margin-top:4px !important;}
+.jacos-page #jacos-form-card #admissionForm .jacos-step-nav [hidden]{display:none !important;}
+.jacos-page #jacos-form-card #admissionForm .jacos-step-nav button{
+  min-height:64px !important;width:auto !important;padding:10px 22px !important;border-radius:14px !important;
+  display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;
+  font-family:inherit !important;font-size:17px !important;font-weight:700 !important;line-height:1.25 !important;letter-spacing:.01em !important;
+  cursor:pointer;transition:background-color .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.jacos-page #jacos-form-card #admissionForm .jacos-step-nav #submitLabel{font-size:inherit !important;font-family:inherit !important;line-height:inherit !important;}
+.jacos-page #jacos-form-card #admissionForm .jacos-step-nav #stepBack{flex:0 0 auto;background:#fff !important;border:1px solid #D7E3EE !important;color:#14497E !important;box-shadow:none !important;}
+.jacos-page #jacos-form-card #admissionForm .jacos-step-nav #stepBack:hover{border-color:#0d72b5 !important;}
+.jacos-page #jacos-form-card #admissionForm .jacos-step-nav #stepNext,
+.jacos-page #jacos-form-card #admissionForm .jacos-step-nav #submitButton{flex:1 1 auto;background-color:#ffd225 !important;color:#0b2545 !important;border:0 !important;box-shadow:0 10px 15px -3px rgba(255,210,37,.35) !important;}
+.jacos-page #jacos-form-card #admissionForm .jacos-step-nav #stepNext:hover,
+.jacos-page #jacos-form-card #admissionForm .jacos-step-nav #submitButton:hover{background-color:#f0c41b !important;}
+.jacos-page #jacos-form-card #admissionForm .jacos-step-nav #submitButton:disabled{opacity:.7;cursor:wait;}
+
+@media (max-width: 767px){
+  .jacos-page .jacos-stepper{margin-bottom:22px;}
+  .jacos-page .jacos-stepper li{gap:6px;}
+  .jacos-page .jacos-stepper li + li::before{top:15px;left:calc(-50% + 22px);right:calc(50% + 22px);}
+  .jacos-page .jacos-stepper .jacos-step-dot{width:32px;height:32px;font-size:13px;}
+  .jacos-page .jacos-stepper .jacos-step-label{font-size:12px;}
+  .jacos-page #admissionForm > .jacos-step{gap:18px;}
+  .jacos-page #admissionForm .jacos-step-title{font-size:11px;}
+  .jacos-page #admissionForm > .jacos-step-nav{margin-top:24px !important;gap:10px;}
+  .jacos-page #jacos-form-card #admissionForm .jacos-step-nav button{min-height:52px !important;font-size:14px !important;padding:8px 16px !important;border-radius:12px !important;}
+  .jacos-page #jacos-form-card #admissionForm .jacos-step-nav #stepBack{padding:8px 14px !important;}
+  .jacos-page #jacos-form-card #admissionForm .jacos-step-nav .jacos-back-text{display:none;}
 }
  </style>
  <div class="jacos-page min-h-screen flex flex-col justify-between relative selection:bg-blue-100 selection:text-blue-900" style="background: linear-gradient(rgb(255, 255, 255) 0%, rgb(255, 255, 255) 15%, rgb(240, 247, 255) 38%, rgb(230, 240, 250) 60%, rgb(239, 246, 255) 80%, rgb(248, 250, 252) 100%) fixed;">
-  <!-- Background Subtle Shapes -->
   <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10 select-none">
-   <div class="absolute -top-40 -left-40 w-[500px] h-[500px] bg-sky-100/40 rounded-full blur-3xl">
-   </div>
-   <div class="absolute top-1/3 -right-32 w-[450px] h-[450px] bg-blue-50/50 rounded-full blur-3xl">
-   </div>
-   <div class="absolute bottom-10 left-1/4 w-[400px] h-[400px] bg-sky-50/40 rounded-full blur-3xl">
-   </div>
+   <div class="absolute -top-40 -left-40 w-[500px] h-[500px] bg-sky-100/40 rounded-full blur-3xl"></div>
+   <div class="absolute top-1/3 -right-32 w-[450px] h-[450px] bg-blue-50/50 rounded-full blur-3xl"></div>
+   <div class="absolute bottom-10 left-1/4 w-[400px] h-[400px] bg-sky-50/40 rounded-full blur-3xl"></div>
   </div>
-  <!-- HEADER -->
-  <header class="w-full bg-white/80 backdrop-blur-md border-b border-slate-100 sticky top-0 z-30">
-  </header>
-  <!-- MAIN CONTENT CONTAINER -->
+  <header class="w-full bg-white/80 backdrop-blur-md border-b border-slate-100 sticky top-0 z-30"></header>
   <main class="flex-grow">
    <div class="max-w-6xl mx-auto px-6 md:px-12">
     <!-- HERO SECTION -->
     <section class="text-center max-w-3xl mx-auto pt-8 md:pt-12 relative z-10">
      <div class="flex justify-center mb-5">
-      <img alt="JACOS Islamic School Logo" class="w-auto object-contain h-24" src="data:image/webp;base64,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"/>
+      <img alt="JACOS Islamic School Logo" class="w-auto object-contain h-24" src="https://jacos.sch.id/Asset/LOGO-JACOS.png"/>
      </div>
      <h1 class="tracking-tight leading-snug drop-shadow-sm">
-      <span class="block text-2xl md:text-3xl font-extrabold text-[#14497E]">
-       Jakarta Cosmopolite Islamic
-                        School
+      <span class="jacos-mobile-school-title block text-2xl md:text-3xl font-extrabold text-[#14497E]">
+       Jakarta Cosmopolite Islamic School
       </span>
-      <span class="block text-3xl md:text-4xl font-extrabold text-[#056BD2] mt-1" style="color: rgb(13, 114, 181);">
-       Get Preschool & Kindergarten Admissions Information
+      <span class="jacos-mobile-admissions-title block text-3xl md:text-4xl font-extrabold text-[#056BD2] mt-1" style="color: rgb(13, 114, 181);">
+       Get Preschool &amp; Kindergarten Admissions Information
       </span>
      </h1>
     </section>
@@ -514,362 +527,175 @@
     <section class="relative w-screen max-w-none -mx-[50vw] left-1/2 right-1/2 mt-6 mb-8 overflow-hidden">
      <div class="relative w-full h-[400px] md:h-[500px] overflow-hidden">
       <img alt="JACOS students learning with their teacher" class="w-full h-full object-cover object-center" src="https://jacos.id/wp-content/uploads/2026/10/kindergarten-2.webp"/>
-      <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(to bottom, rgba(248, 250, 252, 0.1) 0%, rgba(20, 73, 126, 0.1) 100%);">
-      </div>
+      <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(to bottom, rgba(248, 250, 252, 0.1) 0%, rgba(20, 73, 126, 0.1) 100%);"></div>
      </div>
     </section>
     <!-- FORM CARD -->
     <section class="relative z-10 max-w-2xl mx-auto pb-16" id="jacos-form-card" style="margin-top: -6rem;">
-     <div class="absolute inset-0 pointer-events-none -z-10 overflow-visible select-none">
-      <div class="absolute -top-14 -left-12 sm:-left-20 transform -rotate-12 w-28 h-28 sm:w-36 sm:h-36">
-       <svg class="w-full h-full drop-shadow-sm" fill="none" viewbox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-        <g transform="translate(50,50)">
-         <g stroke="#F59E0B" stroke-linecap="round" stroke-width="3">
-          <line x1="0" x2="0" y1="-34" y2="-44">
-          </line>
-          <line x1="24" x2="32" y1="-24" y2="-32">
-          </line>
-          <line x1="34" x2="44" y1="0" y2="0">
-          </line>
-          <line x1="24" x2="32" y1="24" y2="32">
-          </line>
-          <line x1="0" x2="0" y1="34" y2="44">
-          </line>
-          <line x1="-24" x2="-32" y1="24" y2="32">
-          </line>
-          <line x1="-34" x2="-44" y1="0" y2="0">
-          </line>
-          <line x1="-24" x2="-32" y1="-24" y2="-32">
-          </line>
-         </g>
-         <circle cx="0" cy="0" fill="#FEF08A" r="26" stroke="#F59E0B" stroke-width="2.5">
-         </circle>
-         <circle cx="-9" cy="-3" fill="#1E293B" r="3">
-         </circle>
-         <circle cx="9" cy="-3" fill="#1E293B" r="3">
-         </circle>
-         <circle cx="-13" cy="5" fill="#FCA5A5" opacity="0.75" r="4">
-         </circle>
-         <circle cx="13" cy="5" fill="#FCA5A5" opacity="0.75" r="4">
-         </circle>
-         <path d="M-8 4 Q0 12 8 4" fill="none" stroke="#1E293B" stroke-linecap="round" stroke-width="2.2">
-         </path>
-        </g>
-       </svg>
-      </div>
-      <div class="absolute top-1/4 -left-16 sm:-left-24 transform rotate-6 w-32 h-20 sm:w-40 sm:h-24">
-       <svg class="w-full h-full" fill="none" viewbox="0 0 120 70" xmlns="http://www.w3.org/2000/svg">
-        <path d="M22 52 C12 52 5 44 5 35 C5 26 13 19 23 20 C27 10 37 4 48 4 C60 4 71 12 74 22 C79 19 86 18 92 22 C99 26 102 33 100 40 C108 41 114 47 114 53 C114 60 108 66 99 66 L25 66 C15 66 12 58 22 52 Z" fill="#E0F2FE" stroke="#38BDF8" stroke-linejoin="round" stroke-width="2.5">
-        </path>
-        <circle cx="45" cy="36" fill="#0369A1" r="2.5">
-        </circle>
-        <circle cx="65" cy="36" fill="#0369A1" r="2.5">
-        </circle>
-        <path d="M51 43 Q55 48 60 43" fill="none" stroke="#0369A1" stroke-linecap="round" stroke-width="2">
-        </path>
-        <ellipse cx="37" cy="42" fill="#F472B6" opacity="0.6" rx="3.5" ry="2.5">
-        </ellipse>
-        <ellipse cx="73" cy="42" fill="#F472B6" opacity="0.6" rx="3.5" ry="2.5">
-        </ellipse>
-       </svg>
-      </div>
-      <div class="absolute top-1/3 -right-14 sm:-right-20 transform -rotate-6 w-24 h-24 sm:w-28 sm:h-28">
-       <svg class="w-full h-full" fill="none" viewbox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
-        <path d="M48 10 C32 10 20 22 20 38 C20 54 32 66 48 66 C54 66 60 64 64 61 C46 59 40 43 44 26 C46 19 50 14 55 11 C53 10 50 10 48 10 Z" fill="#FEF08A" stroke="#F59E0B" stroke-linejoin="round" stroke-width="2.5">
-        </path>
-        <circle cx="35" cy="35" fill="#78350F" r="2">
-        </circle>
-        <path d="M31 43 Q36 47 40 43" fill="none" stroke="#78350F" stroke-linecap="round" stroke-width="1.8">
-        </path>
-        <circle cx="30" cy="40" fill="#FCA5A5" opacity="0.7" r="2.5">
-        </circle>
-        <polygon fill="#FDE047" points="62,26 64,32 70,32 65,36 67,42 62,38 57,42 59,36 54,32 60,32" stroke="#F59E0B" stroke-width="1.5">
-        </polygon>
-       </svg>
-      </div>
-      <div class="absolute top-2/3 -left-12 sm:-left-16 transform -rotate-12 w-24 h-20">
-       <svg class="w-full h-full" fill="none" viewbox="0 0 80 60" xmlns="http://www.w3.org/2000/svg">
-        <path d="M14 36 C18 48 42 56 60 38" fill="none" stroke="#F97316" stroke-linecap="round" stroke-width="3.5">
-        </path>
-        <circle cx="14" cy="30" fill="#FDBA74" opacity="0.8" r="5">
-        </circle>
-        <circle cx="63" cy="32" fill="#FDBA74" opacity="0.8" r="5">
-        </circle>
-        <path d="M38 12 Q44 6 48 14 Q52 22 42 24" fill="none" stroke="#34D399" stroke-linecap="round" stroke-width="2.5">
-        </path>
-        <polygon fill="#FBBF24" points="58,10 60,14 65,14 61,17 63,22 58,19 54,22 56,17 52,14 57,14">
-        </polygon>
-       </svg>
-      </div>
-      <div class="absolute bottom-24 -right-12 sm:-right-16 transform rotate-12 w-28 h-24">
-       <svg class="w-full h-full" fill="none" viewbox="0 0 90 70" xmlns="http://www.w3.org/2000/svg">
-        <path d="M15 45 C15 35 24 28 34 30 C38 20 48 15 58 18 C64 12 73 14 77 20 C84 21 89 27 88 35 C88 44 80 48 72 48 L22 48 C16 48 15 45 15 45 Z" fill="#CFFAFE" stroke="#06B6D4" stroke-linejoin="round" stroke-width="2">
-        </path>
-        <circle cx="24" cy="60" fill="#38BDF8" r="2.5">
-        </circle>
-        <circle cx="38" cy="62" fill="#F472B6" r="2">
-        </circle>
-        <circle cx="56" cy="58" fill="#FBBF24" r="3">
-        </circle>
-        <path d="M68 54 C72 50 78 54 75 60 C72 65 66 62 68 58" fill="none" stroke="#818CF8" stroke-linecap="round" stroke-width="2">
-        </path>
-       </svg>
-      </div>
-      <div class="absolute -bottom-6 left-6 transform rotate-6 w-32 h-16 sm:w-44 sm:h-20">
-       <svg class="w-full h-full" fill="none" viewbox="0 0 120 40" xmlns="http://www.w3.org/2000/svg">
-        <polygon fill="#FBBF24" points="20,12 22,17 27,17 23,20 25,25 20,22 16,25 18,20 14,17 19,17">
-        </polygon>
-        <polygon fill="#38BDF8" points="85,20 86,24 90,24 87,26 88,30 85,28 82,30 83,26 80,24 84,24">
-        </polygon>
-        <circle cx="50" cy="18" fill="#F472B6" r="3">
-        </circle>
-        <circle cx="62" cy="22" fill="#34D399" r="2">
-        </circle>
-        <circle cx="104" cy="15" fill="#F59E0B" r="2.5">
-        </circle>
-        <path d="M32 24 Q40 14 48 24 T64 24" fill="none" stroke="#93C5FD" stroke-dasharray="3 3" stroke-linecap="round" stroke-width="2">
-        </path>
-       </svg>
-      </div>
-     </div>
      <div class="bg-white rounded-3xl shadow-2xl shadow-blue-900/10 border border-slate-100/90 p-8 md:p-10" style="border-radius: 36px;">
       <!-- Header Card -->
       <div class="text-center pb-6 mb-6 border-b border-slate-100">
        <div class="mx-auto w-12 h-12 rounded-full bg-[#EFF7FC] border border-[#D7E3EE] flex items-center justify-center text-[#056BD2] mb-3" style="color: #0d72b5; border-color: rgba(13, 114, 181, 0.25); background-color: rgba(13, 114, 181, 0.08);">
         <svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22">
-         <circle cx="9" cy="7" r="3">
-         </circle>
-         <path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2">
-         </path>
-         <circle cx="17" cy="11" r="2.2">
-         </circle>
-         <path d="M19 21v-1.5a2.5 2.5 0 0 0-2.5-2.5h-1">
-         </path>
+         <circle cx="9" cy="7" r="3"></circle>
+         <path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"></path>
+         <circle cx="17" cy="11" r="2.2"></circle>
+         <path d="M19 21v-1.5a2.5 2.5 0 0 0-2.5-2.5h-1"></path>
         </svg>
        </div>
        <h2 class="text-xl md:text-2xl font-bold text-[#14497E] tracking-tight">
-        <p class="" data-pm-slice="1 1 []">
-         <strong>
-          Admissions Enquiry Form
-         </strong>
-        </p>
+        <strong>Admissions Enquiry Form</strong>
        </h2>
        <p class="text-slate-500 text-sm mt-1 max-w-md mx-auto">
-       </p>
-       <p class="" data-pm-slice="1 1 []">
-        Complete this form to receive information about JACOS
-                            programs, school fees, and the admissions process.
-       </p>
-       <p>
+        Complete this form to receive information about JACOS programs, school fees, and the admissions process.
        </p>
       </div>
+      <!-- PROGRESS STEP -->
+      <ol class="jacos-stepper" id="jacosStepper" aria-label="Form progress">
+       <li class="is-active" aria-current="step"><span class="jacos-step-dot">1</span><span class="jacos-step-label">Parent</span></li>
+       <li><span class="jacos-step-dot">2</span><span class="jacos-step-label">Student</span></li>
+       <li><span class="jacos-step-dot">3</span><span class="jacos-step-label">Enquiry</span></li>
+      </ol>
       <!-- Form -->
-      <form class="space-y-5" id="admissionForm" novalidate="">
-       <!-- Anti-spam (honeypot): hidden from people, bots usually fill it in -->
+      <form autocomplete="on" class="space-y-5" id="admissionForm" novalidate="">
        <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">
-        <label for="website">
-         Website
-        </label>
+        <label for="website">Website</label>
         <input autocomplete="off" id="website" name="website" tabindex="-1" type="text"/>
        </div>
+       <!-- STEP 1 -->
+       <div class="jacos-step is-active" data-step="1">
+       <p class="jacos-step-title">Parent / Guardian Details</p>
        <!-- 1. Parent / Guardian Name -->
        <div>
         <label class="block text-sm font-semibold text-[#14497E] mb-1.5" for="parentName">
-         Parent / Guardian Information Full Name
-         <span class="text-rose-500">
-          *
-         </span>
+         Parent / Guardian Information Full Name <span class="text-rose-500">*</span>
         </label>
-        <input class="form-input-custom rounded-xl" id="parentName" name="parentName" placeholder="Enter your full name" required="" type="text"/>
-        <p class="text-xs text-rose-500 mt-1 hidden" id="err-parentName">
-         Please enter the parent or guardian's full name.
-        </p>
+        <input class="form-input-custom rounded-xl" autocapitalize="words" autocomplete="name" enterkeyhint="next" id="parentName" name="parentName" placeholder="Enter your full name" required="" type="text"/>
+        <p class="text-xs text-rose-500 mt-1 hidden" id="err-parentName">Please enter the parent or guardian's full name.</p>
        </div>
        <!-- 2. WhatsApp Number -->
-       <div>
+       <div class="jacos-wa-field">
         <label class="block text-sm font-semibold text-[#14497E] mb-1.5" for="whatsappNumber">
-         WhatsApp Number
-         <span class="text-rose-500">
-          *
-         </span>
+         WhatsApp Number <span class="text-rose-500">*</span>
         </label>
-        <div class="relative flex items-center">
-         <div class="absolute left-3 flex items-center gap-1.5 pointer-events-none select-none text-slate-500">
+        <div class="relative flex items-center jacos-wa-input-wrap">
+         <div class="absolute left-3 flex items-center gap-1.5 pointer-events-none select-none text-slate-500 jacos-wa-prefix">
           <svg class="w-4 h-4 text-[#25D366]" fill="currentColor" viewbox="0 0 24 24">
-           <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.885-9.885 9.885m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.746.953 3.71 1.456 5.711 1.457h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 00-3.48-8.413z">
-           </path>
+           <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.885-9.885 9.885m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.746.953 3.71 1.456 5.711 1.457h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 00-3.48-8.413z"></path>
           </svg>
-          <span class="text-sm font-semibold text-slate-500">
-           +62
-          </span>
+          <span class="text-sm font-semibold text-slate-500">+62</span>
          </div>
-         <input class="form-input-custom rounded-xl" id="whatsappNumber" name="whatsappNumber" placeholder="812-3456-7890" required="" style="padding-left: 6rem;" type="tel"/>
+         <input aria-describedby="jacos-wa-hint" autocomplete="tel-national" class="form-input-custom rounded-xl" enterkeyhint="next" id="whatsappNumber" inputmode="tel" name="whatsappNumber" placeholder="812-3456-7890" required="" type="tel"/>
         </div>
-        <p class="text-xs text-slate-500 mt-1.5 flex items-center gap-1.5 font-normal">
+        <p class="text-xs text-slate-500 mt-1.5 flex items-center gap-1.5 font-normal jacos-wa-hint" id="jacos-wa-hint">
          <svg class="w-3.5 h-3.5 text-[#056BD2] flex-shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="color: #0d72b5;" viewbox="0 0 24 24">
-          <circle cx="12" cy="12" r="10">
-          </circle>
-          <line x1="12" x2="12" y1="16" y2="12">
-          </line>
-          <line x1="12" x2="12" y1="8" y2="8.01">
-          </line>
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" x2="12" y1="16" y2="12"></line>
+          <line x1="12" x2="12" y1="8" y2="8.01"></line>
          </svg>
-         <span class="whatsapp-info-text">
-  Admissions information will be sent to this number.
-</span>
+         <span class="whatsapp-info-text">Admissions information will be sent to this number.</span>
         </p>
-        <p class="text-xs text-rose-500 mt-1 hidden" id="err-whatsappNumber">
-         Please enter an active WhatsApp number.
-        </p>
+        <p class="text-xs text-rose-500 mt-1 hidden" id="err-whatsappNumber">Please enter an active WhatsApp number.</p>
+       </div>
+       <!-- 2b. Email Address -->
+       <div>
+        <label class="block text-sm font-semibold text-[#14497E] mb-1.5" for="email">
+         Email Address <span class="text-rose-500">*</span>
+        </label>
+        <input autocapitalize="off" autocomplete="email" class="form-input-custom rounded-xl" enterkeyhint="next" id="email" spellcheck="false" inputmode="email" name="email" placeholder="e.g., name@email.com" required="" type="email"/>
+        <p class="text-xs text-rose-500 mt-1 hidden" id="err-email">Please enter a valid email address.</p>
        </div>
        <!-- 3. City of Residence -->
        <div>
         <label class="block text-sm font-semibold text-[#14497E] mb-1.5" for="domicile">
-         City of Residence
-         <span class="text-rose-500">
-          *
-         </span>
+         City of Residence <span class="text-rose-500">*</span>
         </label>
-        <input class="form-input-custom rounded-xl" id="domicile" name="domicile" placeholder="e.g., South Jakarta, Depok, or South Tangerang" required="" type="text"/>
-        <p class="text-xs text-rose-500 mt-1 hidden" id="err-domicile">
-         Please enter your city of residence.
-        </p>
+        <input class="form-input-custom rounded-xl" autocapitalize="words" autocomplete="address-level2" enterkeyhint="next" id="domicile" name="domicile" placeholder="e.g., South Jakarta or Depok" required="" type="text"/>
+        <p class="text-xs text-rose-500 mt-1 hidden" id="err-domicile">Please enter your city of residence.</p>
        </div>
-       <!-- 4. Student's Name & Age (2 columns) -->
+       </div>
+       <!-- STEP 2 -->
+       <div class="jacos-step" data-step="2">
+       <p class="jacos-step-title">Student Details</p>
+       <!-- 4. Student's Name & Date of Birth -->
        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
          <label class="block text-sm font-semibold text-[#14497E] mb-1.5" for="childName">
-          Student’s Full Name
-          <span class="text-rose-500">
-           *
-          </span>
+          Student’s Full Name <span class="text-rose-500">*</span>
          </label>
-         <input class="form-input-custom rounded-xl" id="childName" name="childName" placeholder="Enter your child’s full name" required="" type="text"/>
-         <p class="text-xs text-rose-500 mt-1 hidden" id="err-childName">
-          Please enter the student's full name.
-         </p>
+         <input class="form-input-custom rounded-xl" autocapitalize="words" autocomplete="off" enterkeyhint="next" id="childName" name="childName" placeholder="Enter your child’s full name" required="" type="text"/>
+         <p class="text-xs text-rose-500 mt-1 hidden" id="err-childName">Please enter the student's full name.</p>
         </div>
         <div>
-        <label class="block text-sm font-semibold text-[#14497E] mb-1.5" for="dateOfBirth">
-  Date of Birth
-  <span class="text-red-500">*</span>
-</label>
-
-<div class="relative flex items-center">
-  <input
-    class="form-input-custom rounded-xl"
-    id="dateOfBirth"
-    name="dateOfBirth"
-    required=""
-    type="date"
-  />
-</div>
-
-<p class="text-xs text-rose-500 mt-1 hidden" id="err-dateOfBirth">
-  Please select your child's date of birth.
-</p>
+         <label class="block text-sm font-semibold text-[#14497E] mb-1.5" for="dateOfBirth">
+          Date of Birth <span class="text-rose-500">*</span>
+         </label>
+         <div class="relative flex items-center">
+          <input class="form-input-custom rounded-xl" id="dateOfBirth" min="2000-01-01" name="dateOfBirth" required="" type="date"/>
+         </div>
+         <p class="text-xs text-rose-500 mt-1 hidden" id="err-dateOfBirth">Please select your child's date of birth.</p>
         </div>
        </div>
-       <!-- 5. Program -->
-       <div>
-        <p class="text-xs text-rose-500 mt-1 hidden" id="err-programInterest">
-         Please select a program.
-        </p>
-       </div>
-       
-       <!-- 6. Current School (optional) -->
+       <!-- 6. Current School -->
        <div>
         <label class="block text-sm font-semibold text-[#14497E] mb-1.5" for="prevSchool">
-         Current
-                                School
-         <span class="text-xs text-slate-400 font-normal">
-          (Optional)
-         </span>
+         Current School <span class="text-rose-500">*</span>
         </label>
-        <input class="form-input-custom rounded-xl" id="prevSchool" name="prevSchool" placeholder="Enter your child’s current school or daycare, if applicable" type="text"/>
+        <input class="form-input-custom rounded-xl" autocapitalize="words" autocomplete="off" enterkeyhint="next" id="prevSchool" name="prevSchool" placeholder="School / daycare name, or “None”" required="" type="text"/>
+        <p class="text-xs text-rose-500 mt-1 hidden" id="err-prevSchool">Please enter your child’s current school (type “None” if not yet in school).</p>
        </div>
        <!-- 7. Academic Year -->
        <div>
         <label class="block text-sm font-semibold text-[#14497E] mb-2">
-         Academic Year
-         <span class="text-rose-500">
-          *
-         </span>
+         Academic Year <span class="text-rose-500">*</span>
         </label>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="academicYearGroup">
          <label class="flex items-center gap-3 p-3.5 border border-[#D7E3EE] rounded-xl hover:border-[#056BD2] hover:bg-[#EFF7FC]/40 cursor-pointer transition bg-slate-50/40">
           <input class="w-4 h-4 text-[#056BD2] focus:ring-[#056BD2] border-[#D7E3EE]" name="academicYear" type="radio" value="2027/2028"/>
-          <div>
-           <span class="text-sm font-semibold text-[#14497E] block leading-tight">
-            <p class="" data-pm-slice="1 1 []">
-             2027/2028
-            </p>
-           </span>
-          </div>
+          <span class="text-sm font-semibold text-[#14497E] block leading-tight">2027/2028</span>
          </label>
          <label class="flex items-center gap-3 p-3.5 border border-[#D7E3EE] rounded-xl hover:border-[#056BD2] hover:bg-[#EFF7FC]/40 cursor-pointer transition bg-slate-50/40">
           <input class="w-4 h-4 text-[#056BD2] focus:ring-[#056BD2] border-[#D7E3EE]" name="academicYear" type="radio" value="2028/2029"/>
-          <div>
-           <span class="text-sm font-semibold text-[#14497E] block leading-tight">
-            <p class="" data-pm-slice="1 1 []">
-             2028/2029
-            </p>
-           </span>
-          </div>
+          <span class="text-sm font-semibold text-[#14497E] block leading-tight">2028/2029</span>
          </label>
         </div>
-        <p class="text-xs text-rose-500 mt-1 hidden" id="err-academicYear">
-         Please select an academic year.
-        </p>
+        <p class="text-xs text-rose-500 mt-1 hidden" id="err-academicYear">Please select an academic year.</p>
        </div>
-       <!-- 8. Information Needed (2 columns) -->
+       </div>
+       <!-- STEP 3 -->
+       <div class="jacos-step" data-step="3">
+       <p class="jacos-step-title">Your Enquiry</p>
+       <!-- 8. Information Needed -->
        <div>
         <label class="block text-sm font-semibold text-[#14497E] mb-2">
-         <div class="">
-          Program / Grade Applying For Information Needed
-    
-         </div>
+         Information Needed <span class="text-rose-500">*</span>
         </label>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
          <label class="flex items-center gap-2.5 p-3 rounded-xl border border-[#D7E3EE] hover:bg-[#EFF7FC]/40 cursor-pointer text-sm text-slate-700 bg-slate-50/40 transition">
-          <input class="w-4 h-4 rounded text-[#056BD2] focus:ring-[#056BD2] border-[#D7E3EE]" name="infoNeeded" type="checkbox" value="Program & Curriculum"/>
-          <span class="">
-           Program & Curriculum
-          </span>
+          <input class="w-4 h-4 rounded text-[#056BD2] focus:ring-[#056BD2] border-[#D7E3EE]" name="infoNeeded" type="checkbox" value="Program &amp; Curriculum"/>
+          <span>Program &amp; Curriculum</span>
          </label>
          <label class="flex items-center gap-2.5 p-3 rounded-xl border border-[#D7E3EE] hover:bg-[#EFF7FC]/40 cursor-pointer text-sm text-slate-700 bg-slate-50/40 transition">
           <input class="w-4 h-4 rounded text-[#056BD2] focus:ring-[#056BD2] border-[#D7E3EE]" name="infoNeeded" type="checkbox" value="School Fees"/>
-          <span class="">
-           School Fees
-          </span>
+          <span>School Fees</span>
          </label>
          <label class="flex items-center gap-2.5 p-3 rounded-xl border border-[#D7E3EE] hover:bg-[#EFF7FC]/40 cursor-pointer text-sm text-slate-700 bg-slate-50/40 transition">
           <input class="w-4 h-4 rounded text-[#056BD2] focus:ring-[#056BD2] border-[#D7E3EE]" name="infoNeeded" type="checkbox" value="Admissions Process"/>
-          <span class="">
-           Admissions Process
-          </span>
+          <span>Admissions Process</span>
          </label>
          <label class="flex items-center gap-2.5 p-3 rounded-xl border border-[#D7E3EE] hover:bg-[#EFF7FC]/40 cursor-pointer text-sm text-slate-700 bg-slate-50/40 transition">
           <input class="w-4 h-4 rounded text-[#056BD2] focus:ring-[#056BD2] border-[#D7E3EE]" name="infoNeeded" type="checkbox" value="School Tour"/>
-          <span class="">
-           School Tour
-          </span>
+          <span>School Tour</span>
          </label>
         </div>
-        <p class="text-xs text-rose-500 mt-1 hidden" id="err-infoNeeded">
-         Please select at least one
-                                option.
-        </p>
+        <p class="text-xs text-rose-500 mt-1 hidden" id="err-infoNeeded">Please select at least one option.</p>
        </div>
        <!-- 9. Additional Questions -->
        <div>
         <label class="block text-sm font-semibold text-[#14497E] mb-1.5" for="additionalQuestions">
-         Additional Questions
-         <span class="text-xs text-slate-400 font-normal">
-          (Optional)
-         </span>
+         Additional Questions <span class="text-xs text-slate-400 font-normal">(Optional)</span>
         </label>
-        <textarea class="w-full rounded-xl border border-[#D7E3EE] bg-slate-50/70 focus:bg-white p-3.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-[#056BD2] focus:ring-2 focus:ring-blue-100 transition-all outline-none resize-none h-24" id="additionalQuestions" name="additionalQuestions" placeholder="Please let us know if you have any questions or specific information you need." rows="3"></textarea>
+        <textarea class="w-full rounded-xl border border-[#D7E3EE] bg-slate-50/70 focus:bg-white p-3.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-[#056BD2] focus:ring-2 focus:ring-blue-100 transition-all outline-none resize-none h-24" autocomplete="off" id="additionalQuestions" name="additionalQuestions" placeholder="Please let us know if you have any questions or specific information you need." rows="3"></textarea>
        </div>
        <!-- 10. How did you hear about JACOS -->
        <div>
@@ -877,40 +703,19 @@
          How did you hear about JACOS?
         </label>
         <select class="form-input-custom cursor-pointer rounded-xl" id="referralSource" name="referralSource">
-         <option disabled="" selected="" value="">
-          Select one
-         </option>
-         <option value="Instagram">
-          Instagram
-         </option>
-         <option value="Facebook">
-          Facebook
-         </option>
-         <option value="TikTok">
-          TikTok
-         </option>
-         <option value="Google Search">
-          Google Search
-         </option>
-         <option value="Google Maps">
-          Google Maps
-         </option>
-         <option value="Friend / Family Recommendation">
-          Friend / Family Recommendation
-         </option>
-         <option value="School Exhibition / Event">
-          School Exhibition / Event
-         </option>
-         <option value="Banner / Brochure">
-          Banner / Brochure
-         </option>
-         <option value="Other">
-          Other
-         </option>
+         <option disabled="" selected="" value="">Select one</option>
+         <option value="Instagram">Instagram</option>
+         <option value="Facebook">Facebook</option>
+         <option value="TikTok">TikTok</option>
+         <option value="Google Search">Google Search</option>
+         <option value="Google Maps">Google Maps</option>
+         <option value="Friend / Family Recommendation">Friend / Family Recommendation</option>
+         <option value="School Exhibition / Event">School Exhibition / Event</option>
+         <option value="Banner / Brochure">Banner / Brochure</option>
+         <option value="Other">Other</option>
         </select>
-        <!-- Conditional input -->
         <div class="mt-2.5 hidden" id="otherSourceWrapper">
-         <input class="form-input-custom text-sm rounded-xl" id="otherSourceText" placeholder="Please specify..." type="text"/>
+         <input class="form-input-custom text-sm rounded-xl" autocomplete="off" id="otherSourceText" placeholder="Please specify..." type="text"/>
         </div>
        </div>
        <!-- 11. Consent -->
@@ -918,26 +723,23 @@
         <label class="flex items-start gap-3 cursor-pointer">
          <input class="mt-1 w-4 h-4 rounded text-[#056BD2] focus:ring-[#056BD2] border-slate-300" id="agreementConsent" name="agreementConsent" required="" type="checkbox"/>
          <span class="consent-text text-sm text-slate-600 leading-snug">
-  I agree to be contacted by the JACOS Admissions Team via WhatsApp
-  <span class="text-rose-500">*</span>
-</span>
+          I agree to be contacted by the JACOS Admissions Team via WhatsApp <span class="text-rose-500">*</span>
+         </span>
         </label>
-        <p class="text-xs text-rose-500 mt-1 hidden" id="err-agreementConsent">
-         Please tick this box to continue.
-        </p>
+        <p class="text-xs text-rose-500 mt-1 hidden" id="err-agreementConsent">Please tick this box to continue.</p>
        </div>
-       <!-- SUBMIT BUTTON -->
-       <div class="pt-3">
-        <button class="w-full h-13 py-3.5 font-bold rounded-xl shadow-lg transition-all text-base flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70 disabled:cursor-wait" id="submitButton" style="background-color: rgb(255, 210, 37); color: rgb(11, 37, 69); box-shadow: rgba(255, 210, 37, 0.35) 0px 10px 15px -3px;" type="submit">
-         <span class="" id="submitLabel">
-          GET ADMISSION INFORMATION
-         </span>
-         <span class="text-lg" id="submitArrow">
-          →
-         </span>
+      </div>
+       <!-- NAVIGASI STEP -->
+       <div class="jacos-step-nav">
+        <button aria-label="Back to previous step" hidden id="stepBack" type="button"><span aria-hidden="true">←</span><span class="jacos-back-text">Back</span></button>
+        <button id="stepNext" type="button"><span>Next</span><span aria-hidden="true">→</span></button>
+        <button hidden id="submitButton" type="submit">
+         <span id="submitLabel">GET ADMISSION INFORMATION</span>
+         <span id="submitArrow" aria-hidden="true">→</span>
         </button>
-        <p class="hidden mt-3 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-center text-sm" id="formErrorMessage" role="alert">
-        </p>
+       </div>
+       <div class="jacos-form-foot">
+        <p class="hidden mt-3 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-center text-sm" id="formErrorMessage" role="alert"></p>
         <p class="text-center text-xs text-slate-400 mt-3 leading-relaxed">
          For admissions enquiries only. Applications are handled separately.
         </p>
@@ -947,419 +749,272 @@
     </section>
    </div>
   </main>
-  <!-- FOOTER -->
-  <!-- FOOTER JACOS PRIMARY SCHOOL -->
-  <style>
-   .jacos-footer {
-    width: 100%;
-    background: #F0F6FD;
-    padding: 46px 24px 40px;
-    font-family: 'Plus Jakarta Sans', Arial, sans-serif;
-    text-align: center;
-    box-sizing: border-box;
-}
-
-.jacos-footer * {
-    box-sizing: border-box;
-}
-
-.jacos-footer-inner {
-    max-width: 740px;
-    margin: 0 auto;
-}
-
-.jacos-footer-title {
-    margin: 0 0 4px;
-    color: #174B7E;
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 1.4;
-    letter-spacing: -0.5px;
-}
-
-.jacos-footer-subtitle {
-    margin: 0;
-    color: #087FC3;
-    font-size: 14px;
-    font-weight: 600;
-    line-height: 1.5;
-}
-
-.jacos-footer-divider {
-    height: 1px;
-    width: 100%;
-    background: #DFE8F2;
-    margin: 26px 0 24px;
-}
-
-.jacos-footer-links {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 7px 10px;
-    margin-bottom: 7px;
-}
-
-.jacos-footer-links a {
-    color: #637895;
-    font-size: 14px;
-    font-weight: 500;
-    line-height: 1.6;
-    text-decoration: none !important;
-    transition: color 0.2s ease;
-}
-
-.jacos-footer-links a:hover {
-    color: #087FC3;
-    text-decoration: none !important;
-}
-
-.jacos-footer-dot {
-    color: #8295AC;
-    font-size: 14px;
-}
-
-.jacos-footer-address {
-    margin: 0 0 7px;
-    color: #8799B0;
-    font-size: 13px;
-    line-height: 1.6;
-}
-
-.jacos-footer-copyright {
-    margin: 0;
-    color: #8799B0;
-    font-size: 13px;
-    line-height: 1.6;
-}
-
-/* TABLET */
-@media (max-width: 1024px) {
-    .jacos-footer {
-        padding: 42px 22px 36px;
-    }
-}
-
-/* MOBILE */
-@media (max-width: 767px) {
-    .jacos-footer {
-        padding: 36px 18px 32px;
-    }
-
-    .jacos-footer-title {
-        font-size: 18px;
-    }
-
-    .jacos-footer-subtitle {
-        font-size: 12px;
-    }
-
-    .jacos-footer-divider {
-        margin: 22px 0 20px;
-    }
-
-    .jacos-footer-links {
-        gap: 5px 8px;
-    }
-
-    .jacos-footer-links a,
-    .jacos-footer-dot {
-        font-size: 12px;
-    }
-
-    .jacos-footer-address,
-    .jacos-footer-copyright {
-        font-size: 12px;
-    }
-}
-/* DATE OF BIRTH - SAMAKAN FONT DENGAN CHILD NAME */
-
-.jacos-page #dateOfBirth {
-    font-family: 'Plus Jakarta Sans', sans-serif !important;
-    font-size: 18px !important;
-    font-weight: 400 !important;
-    line-height: normal !important;
-    color: #64748b !important;
-}
-
-.jacos-page #dateOfBirth::-webkit-datetime-edit {
-    font-family: 'Plus Jakarta Sans', sans-serif !important;
-    font-size: 18px !important;
-    font-weight: 400 !important;
-    color: #64748b !important;
-}
-
-.jacos-page #dateOfBirth::-webkit-datetime-edit-fields-wrapper {
-    font-family: 'Plus Jakarta Sans', sans-serif !important;
-    font-size: 18px !important;
-    font-weight: 400 !important;
-    color: #64748b !important;
-}
-
-.jacos-page #dateOfBirth::-webkit-datetime-edit-text,
-.jacos-page #dateOfBirth::-webkit-datetime-edit-day-field,
-.jacos-page #dateOfBirth::-webkit-datetime-edit-month-field,
-.jacos-page #dateOfBirth::-webkit-datetime-edit-year-field {
-    font-family: 'Plus Jakarta Sans', sans-serif !important;
-    font-size: 18px !important;
-    font-weight: 400 !important;
-    color: #64748b !important;
-}
-  </style>
   <footer class="jacos-footer">
    <div class="jacos-footer-inner">
-    <h2 class="jacos-footer-title">
-     Jakarta Cosmopolite Islamic School
-    </h2>
-    <p class="jacos-footer-subtitle">
-     PRIMARY SCHOOL
-    </p>
-    <div class="jacos-footer-divider">
-    </div>
+    <h2 class="jacos-footer-title">Jakarta Cosmopolite Islamic School</h2>
+    <p class="jacos-footer-subtitle">PRESCHOOL &amp; KINDERGARTEN</p>
+    <div class="jacos-footer-divider"></div>
     <nav aria-label="Footer Navigation" class="jacos-footer-links">
-     <a href="#">
-      Privacy Policy
-     </a>
-     <span class="jacos-footer-dot">
-      •
-     </span>
-     <a href="#">
-      Admissions Terms & Conditions
-     </a>
-     <span class="jacos-footer-dot">
-      •
-     </span>
-     <a href="https://salmon-cobra-820279.hostingersite.com/" rel="noopener noreferrer" target="_blank">
-      Official Website (salmon-cobra-820279.hostingersite.com)
-     </a>
-     <span class="jacos-footer-dot">
-      •
-     </span>
-     <a href="#">
-      Help & FAQ
-     </a>
+     <a href="#">Privacy Policy</a>
+     <span class="jacos-footer-dot">•</span>
+     <a href="#">Admissions Terms &amp; Conditions</a>
+     <span class="jacos-footer-dot">•</span>
+     <a href="https://jacos.sch.id">Official Website (jacos.sch.id)</a>
+     <span class="jacos-footer-dot">•</span>
+     <a href="#">Help &amp; FAQ</a>
     </nav>
-    <p class="jacos-footer-address">
-     Jl. Swadaya Raya RT 08/RW 01 No. 2,
-            Duren Sawit, East Jakarta
-    </p>
-    <p class="jacos-footer-copyright">
-     © 2026 Jakarta Cosmopolite Islamic School.
-            All rights reserved.
-    </p>
+    <p class="jacos-footer-address">Jl. Swadaya Raya RT 08/RW 01 No. 2, Duren Sawit, East Jakarta</p>
+    <p class="jacos-footer-copyright">© 2026 Jakarta Cosmopolite Islamic School. All rights reserved.</p>
    </div>
   </footer>
-  <script>
-   const CONFIG = {
-            APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbymkE4g2hiRair67pX3pJrqJhLgjlvxkV2ZnWR9KB3qtj2QvPju6XGrDIZHwo_Q7DEp/exec", // <-- Apps Script /exec URL
-            THANKS_URL: "https://jacos.id/kindergarten-thank-you",
-        };
-
-        function toggleOtherSource(val) {
-            document.getElementById('otherSourceWrapper').classList.toggle('hidden', val !== 'Other');
-        }
-
-        function setError(id, show) {
-            document.getElementById('err-' + id).classList.toggle('hidden', !show);
-            return !show;
-        }
-
-        function handleFormSubmit(e) {
-            e.preventDefault();
-            const val = (id) => document.getElementById(id).value.trim();
-            const digits = val('whatsappNumber').replace(/\D/g, '');
-
-            const checks = [
-                setError('parentName', !val('parentName')),
-                setError('whatsappNumber', digits.length < 8),
-                setError('domicile', !val('domicile')),
-                setError('childName', !val('childName')),
-             setError('dateOfBirth', !val('dateOfBirth')),
-                setError('academicYear', !document.querySelector('[name="academicYear"]:checked')),
-                setError('infoNeeded', !document.querySelector('[name="infoNeeded"]:checked')),
-                setError('agreementConsent', !document.getElementById('agreementConsent').checked),
-            ];
-
-            if (checks.every(Boolean)) {
-                submitForm();
-            } else {
-                const firstError = document.querySelector('[id^="err-"]:not(.hidden)');
-                if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }
-        }
-
-        let isSubmitting = false;
-
-        async function submitForm() {
-            if (isSubmitting) return;
-
-            const form = document.getElementById('admissionForm');
-            document.getElementById('formErrorMessage').classList.add('hidden');
-
-            const fd = new FormData(form);
-            const params = new URLSearchParams();
-         ['parentName', 'domicile', 'childName', 'dateOfBirth', 'prevSchool', 'academicYear', 'additionalQuestions', 'website']
-                .forEach((k) => params.append(k, (fd.get(k) || '').toString().trim()));
-
-            // This form is for Preschool & Kindergarten only (no program selector)
-            params.append('programInterest', 'Preschool & Kindergarten');
-
-            // The field already shows +62, so drop a leading 0 / 62 if the user typed it
-            const wa = (fd.get('whatsappNumber') || '').toString().replace(/\D/g, '').replace(/^(62|0)/, '');
-            params.append('whatsappNumber', '62' + wa);
-
-            params.append('infoNeeded', fd.getAll('infoNeeded').join(', '));
-
-            let source = (fd.get('referralSource') || '').toString();
-            const other = document.getElementById('otherSourceText').value.trim();
-            if (source === 'Other' && other) source += ': ' + other;
-            params.append('referralSource', source);
-
-            const url = new URL(window.location.href);
-            ['utm_source', 'utm_medium', 'utm_campaign'].forEach((k) => params.append(k, url.searchParams.get(k) || ''));
-            params.append('page', window.location.href);
-
-            setSubmitting(true);
-            try {
-                const res = await fetch(CONFIG.APPS_SCRIPT_URL, { method: 'POST', body: params });
-                const data = await res.json();
-                if (!data.ok) throw new Error(data.error || 'Submit failed');
-                window.location.href = CONFIG.THANKS_URL;
-            } catch (err) {
-                console.error(err);
-                showSubmitError('Sorry, the form could not be sent. Please check your internet connection and try again.');
-                setSubmitting(false);
-            }
-        }
-
-        function setSubmitting(on) {
-            isSubmitting = on;
-            document.getElementById('submitButton').disabled = on;
-            document.getElementById('submitLabel').innerHTML = on ? 'SENDING...' : 'GET ADMISSION INFORMATION&nbsp;';
-            document.getElementById('submitArrow').classList.toggle('hidden', on);
-        }
-
-        function showSubmitError(msg) {
-            const errorBox = document.getElementById('formErrorMessage');
-            errorBox.textContent = msg;
-            errorBox.classList.remove('hidden');
-            errorBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
-  </script>
  </div>
 </template>
 <script>
  (function () {
-  'use strict';
-  const mount = document.getElementById('jacos-admissions-mount');
-  const template = document.getElementById('jacos-admissions-template');
-  if (!mount || !template || mount.shadowRoot) return;
-  const root = mount.attachShadow({mode:'open'});
-  root.appendChild(template.content.cloneNode(true));
-  
-        const CONFIG = {
-            APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbymkE4g2hiRair67pX3pJrqJhLgjlvxkV2ZnWR9KB3qtj2QvPju6XGrDIZHwo_Q7DEp/exec", // <-- Apps Script /exec URL
-            THANKS_URL: "https://salmon-cobra-820279.hostingersite.com/kindergarten-thank-you",
-        };
+    'use strict';
+    const mount = document.getElementById('jacos-admissions-mount');
+    const template = document.getElementById('jacos-admissions-template');
+    if (!mount || !template || mount.shadowRoot) return;
+    const root = mount.attachShadow({mode:'open'});
+    root.appendChild(template.content.cloneNode(true));
 
-        function toggleOtherSource(val) {
-            root.getElementById('otherSourceWrapper').classList.toggle('hidden', val !== 'Other');
+    const CONFIG = {
+        APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbymkE4g2hiRair67pX3pJrqJhLgjlvxkV2ZnWR9KB3qtj2QvPju6XGrDIZHwo_Q7DEp/exec",
+        THANKS_URL: "https://jacos.sch.id/kindergarten-thank-you",
+    };
+
+    const OTHER_VALUE = 'Other';
+    const DRAFT_KEY = 'jacos-enquiry-draft-kinder';
+    const STEPS = [
+        ['parentName', 'whatsappNumber', 'email', 'domicile'],
+        ['childName', 'dateOfBirth', 'prevSchool', 'academicYear'],
+        ['infoNeeded', 'agreementConsent'],
+    ];
+    const DRAFT_FIELDS = ['parentName', 'whatsappNumber', 'email', 'domicile', 'childName', 'dateOfBirth', 'prevSchool', 'gradeApplying', 'additionalQuestions', 'referralSource', 'otherSourceText'];
+
+    const $ = (id) => root.getElementById(id);
+    const form = $('admissionForm');
+    const val = (id) => ($(id) ? $(id).value.trim() : '');
+    const checked = (name) => root.querySelector('[name="' + name + '"]:checked');
+    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    // Nomor tanpa awalan 0 / 62, mis. 81234567890
+    function waDigits() {
+        return val('whatsappNumber').replace(/\D/g, '').replace(/^(62|0)/, '');
+    }
+
+    function isValidDob(raw) {
+        const m = String(raw).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        if (!m) return false;
+        const d = new Date(+m[1], +m[2] - 1, +m[3]);
+        return d.getMonth() === +m[2] - 1 && d <= new Date() && d.getFullYear() >= 2000;
+    }
+
+    const VALIDATORS = {
+        parentName: () => val('parentName').length >= 2,
+        whatsappNumber: () => { const n = waDigits().length; return n >= 9 && n <= 13; },
+        email: () => EMAIL_RE.test(val('email')),
+        domicile: () => !!val('domicile'),
+        childName: () => !!val('childName'),
+        dateOfBirth: () => isValidDob(val('dateOfBirth')),
+        prevSchool: () => !!val('prevSchool'),
+        gradeApplying: () => !!val('gradeApplying'),
+        academicYear: () => !!checked('academicYear'),
+        infoNeeded: () => !!checked('infoNeeded'),
+        agreementConsent: () => $('agreementConsent').checked,
+    };
+
+    const fieldEl = (key) => $(key) || root.querySelector('[name="' + key + '"]');
+
+    function validateField(key) {
+        const ok = VALIDATORS[key]();
+        $('err-' + key).classList.toggle('hidden', ok);
+        const el = $(key);
+        if (el) el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+        return ok;
+    }
+
+    // map (bukan every) supaya semua error di step itu langsung kelihatan
+    const validateStep = (i) => STEPS[i].map(validateField).every(Boolean);
+
+    function focusFirstError(i) {
+        const key = STEPS[i].find((k) => !$('err-' + k).classList.contains('hidden'));
+        if (!key) return;
+        const el = fieldEl(key);
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        try { el.focus({ preventScroll: true }); } catch (_) {}
+    }
+
+    /* ---------- STEP ---------- */
+    const stepEls = Array.from(root.querySelectorAll('#admissionForm > .jacos-step'));
+    const stepperItems = Array.from(root.querySelectorAll('#jacosStepper li'));
+    const LAST = stepEls.length - 1;
+    let current = 0;
+
+    function goTo(i, scroll) {
+        current = i;
+        stepEls.forEach((el, n) => el.classList.toggle('is-active', n === i));
+        stepperItems.forEach((li, n) => {
+            li.classList.toggle('is-active', n === i);
+            li.classList.toggle('is-done', n < i);
+            li.querySelector('.jacos-step-dot').textContent = n < i ? '✓' : String(n + 1);
+            if (n === i) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+        });
+        $('stepBack').hidden = i === 0;
+        $('stepNext').hidden = i === LAST;
+        $('submitButton').hidden = i !== LAST;
+        $('formErrorMessage').classList.add('hidden');
+
+        if (scroll !== false) {
+            const top = $('jacosStepper').getBoundingClientRect().top;
+            if (top < 0 || top > window.innerHeight * 0.4) {
+                window.scrollTo({ top: window.scrollY + top - 16, behavior: 'smooth' });
+            }
+            if (window.dataLayer) window.dataLayer.push({ event: 'jacos_form_step', form_step: i + 1 });
         }
+    }
 
-        function setError(id, show) {
-            root.getElementById('err-' + id).classList.toggle('hidden', !show);
-            return !show;
-        }
+    function nextStep() {
+        if (!validateStep(current)) { focusFirstError(current); return; }
+        goTo(current + 1);
+    }
 
-        function handleFormSubmit(e) {
-            e.preventDefault();
-            const val = (id) => root.getElementById(id).value.trim();
-            const digits = val('whatsappNumber').replace(/\D/g, '');
+    $('stepNext').addEventListener('click', nextStep);
+    $('stepBack').addEventListener('click', () => goTo(current - 1));
+    stepperItems.forEach((li, n) => li.addEventListener('click', () => { if (n < current) goTo(n); }));
 
-            const checks = [
-                setError('parentName', !val('parentName')),
-                setError('whatsappNumber', digits.length < 8),
-                setError('domicile', !val('domicile')),
-                setError('childName', !val('childName')),
-               setError('dateOfBirth', !val('dateOfBirth')),
-                setError('academicYear', !root.querySelector('[name="academicYear"]:checked')),
-                setError('infoNeeded', !root.querySelector('[name="infoNeeded"]:checked')),
-                setError('agreementConsent', !root.getElementById('agreementConsent').checked),
-            ];
+    // Enter di keyboard HP = lanjut ke field berikutnya, bukan langsung submit
+    form.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter' || e.isComposing || current === LAST) return;
+        const t = e.target;
+        if (t.tagName !== 'INPUT' || t.type === 'checkbox' || t.type === 'radio') return;
+        e.preventDefault();
+        const inputs = Array.from(stepEls[current].querySelectorAll('input:not([type="radio"]):not([type="checkbox"]), select, textarea'));
+        const next = inputs[inputs.indexOf(t) + 1];
+        if (next) next.focus(); else nextStep();
+    });
 
-            if (checks.every(Boolean)) {
-                submitForm();
-            } else {
-                const firstError = root.querySelector('[id^="err-"]:not(.hidden)');
-                if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    /* ---------- AUTOFILL & DRAFT ---------- */
+    function saveDraft() {
+        try {
+            const d = {
+                academicYear: (checked('academicYear') || {}).value || '',
+                infoNeeded: Array.from(root.querySelectorAll('[name="infoNeeded"]:checked')).map((c) => c.value),
+            };
+            DRAFT_FIELDS.forEach((id) => { if ($(id)) d[id] = $(id).value; });
+            localStorage.setItem(DRAFT_KEY, JSON.stringify(d));
+        } catch (_) {}
+    }
+
+    function restoreDraft() {
+        let d = null;
+        try { d = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); } catch (_) {}
+        if (!d) return;
+        DRAFT_FIELDS.forEach((id) => { if ($(id) && d[id] && !$(id).value) $(id).value = d[id]; });
+        root.querySelectorAll('[name="academicYear"]').forEach((r) => { if (r.value === d.academicYear) r.checked = true; });
+        root.querySelectorAll('[name="infoNeeded"]').forEach((c) => { if ((d.infoNeeded || []).includes(c.value)) c.checked = true; });
+    }
+
+    function clearDraft() {
+        try { localStorage.removeItem(DRAFT_KEY); } catch (_) {}
+    }
+
+    function onEdit(e) {
+        const key = VALIDATORS[e.target.id] ? e.target.id : e.target.name;
+        const err = $('err-' + key);
+        if (err && !err.classList.contains('hidden')) validateField(key);
+        saveDraft();
+    }
+    form.addEventListener('input', onEdit);
+    form.addEventListener('change', onEdit);
+
+    // Rapikan nomor WA (hasil autofill / ketik 0812... / +62812...) jadi 812-3456-7890
+    $('whatsappNumber').addEventListener('blur', () => {
+        const d = waDigits();
+        if (d) $('whatsappNumber').value = d.replace(/^(\d{3})(\d{4})(\d{1,6})$/, '$1-$2-$3');
+    });
+
+    const today = new Date();
+    $('dateOfBirth').max = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+
+    function toggleOtherSource(v) {
+        $('otherSourceWrapper').classList.toggle('hidden', v !== OTHER_VALUE);
+    }
+    $('referralSource').addEventListener('change', (e) => toggleOtherSource(e.target.value));
+
+    /* ---------- SUBMIT ---------- */
+    function handleFormSubmit(e) {
+        e.preventDefault();
+        if (current < LAST) { nextStep(); return; }
+        for (let i = 0; i <= LAST; i++) {
+            if (!validateStep(i)) {
+                if (i !== current) goTo(i, false);
+                focusFirstError(i);
+                return;
             }
         }
+        submitForm();
+    }
 
-        let isSubmitting = false;
+    let isSubmitting = false;
 
-        async function submitForm() {
-            if (isSubmitting) return;
+    async function submitForm() {
+        if (isSubmitting) return;
+        $('formErrorMessage').classList.add('hidden');
 
-            const form = root.getElementById('admissionForm');
-            root.getElementById('formErrorMessage').classList.add('hidden');
+        const fd = new FormData(form);
+        const params = new URLSearchParams();
+        ['parentName', 'email', 'domicile', 'childName', 'dateOfBirth', 'prevSchool', 'academicYear', 'additionalQuestions', 'website']
+            .forEach((k) => params.append(k, (fd.get(k) || '').toString().trim()));
 
-            const fd = new FormData(form);
-            const params = new URLSearchParams();
-         ['parentName', 'domicile', 'childName', 'dateOfBirth', 'prevSchool', 'academicYear', 'additionalQuestions', 'website']
-                .forEach((k) => params.append(k, (fd.get(k) || '').toString().trim()));
+        params.append('programInterest', 'Preschool & Kindergarten');
+        params.append('whatsappNumber', '62' + waDigits());
+        params.append('infoNeeded', fd.getAll('infoNeeded').join(', '));
 
-            // This form is for Preschool & Kindergarten only (no program selector)
-            params.append('programInterest', 'Preschool & Kindergarten');
+        let source = (fd.get('referralSource') || '').toString();
+        const other = val('otherSourceText');
+        if (source === OTHER_VALUE && other) source += ': ' + other;
+        params.append('referralSource', source);
 
-            // The field already shows +62, so drop a leading 0 / 62 if the user typed it
-            const wa = (fd.get('whatsappNumber') || '').toString().replace(/\D/g, '').replace(/^(62|0)/, '');
-            params.append('whatsappNumber', '62' + wa);
+        const url = new URL(window.location.href);
+        ['utm_source', 'utm_medium', 'utm_campaign'].forEach((k) => params.append(k, url.searchParams.get(k) || ''));
+        params.append('page', window.location.href);
 
-            params.append('infoNeeded', fd.getAll('infoNeeded').join(', '));
-
-            let source = (fd.get('referralSource') || '').toString();
-            const other = root.getElementById('otherSourceText').value.trim();
-            if (source === 'Other' && other) source += ': ' + other;
-            params.append('referralSource', source);
-
-            const url = new URL(window.location.href);
-            ['utm_source', 'utm_medium', 'utm_campaign'].forEach((k) => params.append(k, url.searchParams.get(k) || ''));
-            params.append('page', window.location.href);
-
-            setSubmitting(true);
-            try {
-                const res = await fetch(CONFIG.APPS_SCRIPT_URL, { method: 'POST', body: params });
-                const data = await res.json();
-                if (!data.ok) throw new Error(data.error || 'Submit failed');
-                window.location.href = new URL(CONFIG.THANKS_URL, window.location.href).href;
-            } catch (err) {
-                console.error(err);
-                showSubmitError('Sorry, the form could not be sent. Please check your internet connection and try again.');
-                setSubmitting(false);
-            }
+        setSubmitting(true);
+        try {
+            const res = await fetch(CONFIG.APPS_SCRIPT_URL, { method: 'POST', body: params });
+            const data = await res.json();
+            if (!data.ok) throw new Error(data.error || 'Submit failed');
+            clearDraft();
+            window.location.href = new URL(CONFIG.THANKS_URL, window.location.href).href;
+        } catch (err) {
+            console.error(err);
+            showSubmitError('Sorry, the form could not be sent. Please check your internet connection and try again.');
+            setSubmitting(false);
         }
+    }
 
-        function setSubmitting(on) {
-            isSubmitting = on;
-            root.getElementById('submitButton').disabled = on;
-            root.getElementById('submitLabel').innerHTML = on ? 'SENDING...' : 'GET ADMISSION INFORMATION&nbsp;';
-            root.getElementById('submitArrow').classList.toggle('hidden', on);
-        }
+    function setSubmitting(on) {
+        isSubmitting = on;
+        $('submitButton').disabled = on;
+        $('stepBack').disabled = on;
+        $('submitLabel').textContent = on ? 'SENDING...' : 'GET ADMISSION INFORMATION';
+        $('submitArrow').classList.toggle('hidden', on);
+    }
 
-        function showSubmitError(msg) {
-            const errorBox = root.getElementById('formErrorMessage');
-            errorBox.textContent = msg;
-            errorBox.classList.remove('hidden');
-            errorBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
-    
-        // Event listeners scoped to this JACOS instance (no global functions).
-        root.getElementById('admissionForm').addEventListener('submit', handleFormSubmit);
-        root.getElementById('referralSource').addEventListener('change', (event) => toggleOtherSource(event.target.value));
-        const sendButton = root.getElementById('submitButton');
-        sendButton.addEventListener('mouseenter', () => sendButton.style.backgroundColor = '#f0c41b');
-        sendButton.addEventListener('mouseleave', () => sendButton.style.backgroundColor = '#ffd225');
+    function showSubmitError(msg) {
+        const box = $('formErrorMessage');
+        box.textContent = msg;
+        box.classList.remove('hidden');
+        box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
 
-})();
+    form.addEventListener('submit', handleFormSubmit);
+
+    restoreDraft();
+    toggleOtherSource($('referralSource').value);
+    goTo(0, false);
+ })();
 </script>
+</body>
+</html>

@@ -2,6 +2,12 @@
 <html lang="en" class="scroll-smooth">
 <head>
     @includeIf('partials.gtm-head')
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TR3S39XZ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Official Merchandise | Jakarta Cosmopolite Islamic School (JACOS)</title>
@@ -101,7 +107,7 @@
 
                 <!-- Programs Dropdown -->
                 <div class="relative group">
-                    <a href="{{ url('/programs') }}" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors inline-flex items-center gap-1.5">
+                    <a href="{{ url('#') }}" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors inline-flex items-center gap-1.5">
                         <span data-i18n="nav.programs">Programs</span>
                         <i class="ph-bold ph-caret-down text-xs transition-transform duration-300 group-hover:rotate-180"></i>
                     </a>

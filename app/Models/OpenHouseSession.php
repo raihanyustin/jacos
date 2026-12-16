@@ -69,7 +69,7 @@ class OpenHouseSession extends Model
     {
         static::created(function ($session) {
             // Membuat header kolom Excel/CSV secara otomatis
-            $header = "Kode Booking,Nama Orang Tua,WhatsApp,Email,Nama Siswa,Jenjang,Jumlah Kursi,Status,Waktu Daftar\n";
+            $header = "Kode Booking,Nama Orang Tua,WhatsApp,Email,Nama Siswa,Child's Date of Birth,School,Domicile,Jenjang,Jumlah Kursi,Status,Waktu Daftar\n";
             \Illuminate\Support\Facades\Storage::disk('local')->put("open_house/rekap_sesi_{$session->id}.csv", $header);
         });
     }

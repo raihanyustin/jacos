@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
+    @includeIf('partials.gtm-head')
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TR3S39XZ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jakarta Cosmopolite Islamic School (JACOS) | World Class Islamic School</title>
@@ -428,11 +435,20 @@
         .jacos-marquee-track:hover {
             animation-play-state: paused;
         }
+        
+        /* Kunci total iframe YouTube background agar kontrol player tidak muncul */
+        #jacos-yt-bg-player,
+        #hero-video-mode iframe {
+            pointer-events: none !important;
+            user-select: none !important;
+        }
     </style>
     @includeIf('partials.trilingual-support')
 </head>
 <body class="selection:bg-jacos-gold selection:text-jacos-indigo">
-    @include('partials.gtm-body')
+    @includeIf('partials.gtm-body')
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TR3S39XZ"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <!-- ==========================================================================
          SECTION 1: NAVBAR (DENGAN DROPDOWN OPEN HOUSE & SCREENING SISWA)
@@ -458,7 +474,7 @@
 
                 <!-- Programs Dropdown -->
                 <div class="relative group">
-                    <a href="{{ url('/programs') }}" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors inline-flex items-center gap-1.5">
+                    <a href="{{ url('#') }}" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors inline-flex items-center gap-1.5">
                         <span data-i18n="nav.programs">Programs</span>
                         <i class="ph-bold ph-caret-down text-xs transition-transform duration-300 group-hover:rotate-180"></i>
                     </a>
@@ -623,22 +639,24 @@
          - Features Video/Gallery switcher icons in center
          - Bottom quick links: Preschool & Kindergarten | Primary School
          ========================================================================== -->
-    <section id="home" class="relative w-full h-screen min-h-[680px] flex flex-col justify-between overflow-hidden bg-slate-900 select-none">
-        
-        <!-- 2.1 Background Media Layers -->
-        <div class="absolute inset-0 z-0">
-            <div id="hero-video-mode" class="relative w-full h-full transition-opacity duration-700 opacity-100">
-                <video autoplay muted loop playsinline class="w-full h-full object-cover object-center scale-105">
-                    <source src="{{ asset('Asset/NEW JACOS MARS.mp4') }}" type="video/mp4">
-                    Your browser does not support the video tag.
-                </video>
-                <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-jacos-indigo/30 to-black/90"></div>
-            </div>
-        </div>
+<section id="home" class="relative w-full h-screen min-h-[680px] flex flex-col justify-between overflow-hidden bg-slate-900 select-none">
+    
+    <!-- 2.1 Background Media Layers -->
+    <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none select-none bg-slate-900">
+        <div id="hero-video-mode" class="relative w-full h-full transition-opacity duration-700 opacity-100 overflow-hidden">
+            <video autoplay muted loop playsinline preload="auto"
+                   class="absolute inset-0 w-full h-full object-cover object-center">
+                <source src="{{ asset('Asset/Homepage_Video.mp4') }}" type="video/mp4">
+            </video>
 
-        <!-- Top Spacer for Fixed Navbar -->
-        <div class="h-24 relative z-10"></div>
-    </section>
+            <!-- Lapisan Pelindung & Gradasi -->
+            <div class="absolute inset-0 z-10 pointer-events-none bg-gradient-to-b from-black/80 via-jacos-indigo/30 to-black/90"></div>
+        </div>
+    </div>
+
+    <!-- Top Spacer for Fixed Navbar -->
+    <div class="h-24 relative z-10"></div>
+</section>
 
 
     <!-- ==========================================================================
@@ -660,7 +678,7 @@
                     Welcome to JACOS
                 </div>
 
-                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl text-jacos-blue leading-[1.15]">
+                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-4xl text-jacos-blue leading-[1.15]">
                     Jakarta Cosmopolite Islamic School
                 </h2>
 
@@ -682,7 +700,7 @@
 
             <!-- SISI DEPAN: hanya tombol Learn More yang membalik kartu -->
             <div class="jacos-stage-face jacos-stage-front bg-slate-900 flex flex-col justify-between p-7 sm:p-10 text-white">
-                <img src="Asset/Homepage/Preschool_Kindergarten.png"
+                <img src="Asset/Homepage/jacos_card_1.webp"
                      alt="Preschool & Kindergarten"
                      class="absolute inset-0 w-full h-full object-cover">
                 <div class="absolute inset-0 bg-gradient-to-t from-jacos-indigo via-jacos-indigo/55 to-black/30"></div>
@@ -691,12 +709,11 @@
                     <span class="px-4 py-2 rounded-full bg-jacos-gold text-jacos-indigo font-heading font-extrabold text-xs uppercase tracking-wider shadow">
                         AGES 2.5 – 6 YEARS
                     </span>
-                    <button type="button"
-                            onclick="document.getElementById('stage-card-early').classList.add('is-flipped')"
-                            class="px-5 py-2.5 rounded-full bg-white/20 hover:bg-jacos-gold hover:text-jacos-indigo backdrop-blur-md border border-white/40 text-white font-heading font-bold text-xs sm:text-sm inline-flex items-center gap-2 transition-all cursor-pointer shadow-lg">
-                        <i class="ph-bold ph-arrows-clockwise text-base"></i>
+                    <a href="https://jacos.sch.id/preschool-kindergarten"
+                         class="px-5 py-2.5 rounded-full bg-white/20 hover:bg-jacos-gold hover:text-jacos-indigo backdrop-blur-md border border-white/40 text-white font-heading font-bold text-xs sm:text-sm inline-flex items-center gap-2 transition-all cursor-pointer shadow-lg">
                         <span>Learn more</span>
-                    </button>
+                        <i class="ph-bold ph-arrow-right text-base"></i>
+                    </a>
                 </div>
 
                 <div class="relative z-10 mt-auto">
@@ -714,60 +731,6 @@
                     </div>
                 </div>
             </div>
-
-            <!-- SISI BELAKANG -->
-            <div class="jacos-stage-face jacos-stage-back bg-gradient-to-br from-jacos-indigo via-jacos-indigo to-jacos-blue p-7 sm:p-10 text-white border-2 border-jacos-gold flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center justify-between gap-4 pb-4 border-b border-white/15">
-                        <span class="px-3.5 py-1.5 rounded-full bg-jacos-gold text-jacos-indigo font-heading font-extrabold text-xs uppercase tracking-wider">
-                            Preschool &amp; Kindergarten
-                        </span>
-                        <button type="button"
-                                onclick="document.getElementById('stage-card-early').classList.remove('is-flipped')"
-                                class="px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 text-white font-heading font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer">
-                            <i class="ph-bold ph-arrow-u-up-left"></i>
-                            <span>Back</span>
-                        </button>
-                    </div>
-
-                    <h4 class="font-heading font-extrabold text-2xl sm:text-3xl text-jacos-gold mt-5">
-                        Key Learning Pillars
-                    </h4>
-                    <p class="text-white/85 text-sm mt-2 leading-relaxed">
-                        Dirancang khusus untuk menumbuhkan rasa ingin tahu, kemandirian, dan kecintaan anak pada Al-Qur'an sejak usia dini.
-                    </p>
-
-                    <ul class="mt-5 space-y-3 text-sm text-white/95">
-                        <li class="flex items-center gap-3">
-                            <i class="ph-fill ph-check-circle text-jacos-gold text-lg shrink-0"></i>
-                            <span>Islamic Habit, Daily Du'a &amp; Juz 30 Tahfiz Foundation</span>
-                        </li>
-                        <li class="flex items-center gap-3">
-                            <i class="ph-fill ph-check-circle text-jacos-gold text-lg shrink-0"></i>
-                            <span>Montessori-Inspired Sensory &amp; Motoric Play</span>
-                        </li>
-                        <li class="flex items-center gap-3">
-                            <i class="ph-fill ph-check-circle text-jacos-gold text-lg shrink-0"></i>
-                            <span>Trilingual Immersion (English, Arabic &amp; Bahasa Indonesia)</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="pt-5 border-t border-white/15 flex flex-wrap items-center gap-3">
-                    <a href="https://wa.me/6282140000477?text=Assalamu'alaikum%20JACOS,%20saya%20ingin%20mendaftar%20Book%20a%20Trial%20Class%20untuk%20Preschool/Kindergarten."
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="flex-1 py-3.5 px-5 rounded-xl bg-jacos-gold hover:bg-jacos-goldLight1 text-jacos-indigo font-heading font-extrabold text-xs uppercase tracking-wider text-center inline-flex items-center justify-center gap-2 shadow-lg transition-all">
-                        <span>Book a Trial Class</span>
-                        <i class="ph-bold ph-whatsapp-logo text-base"></i>
-                    </a>
-                    <a href="{{ url('/admission') }}"
-                       class="flex-1 py-3.5 px-5 rounded-xl bg-white/15 hover:bg-white hover:text-jacos-indigo text-white border border-white/30 font-heading font-extrabold text-xs uppercase tracking-wider text-center inline-flex items-center justify-center gap-2 transition-all">
-                        <span>Enquire Admission</span>
-                        <i class="ph-bold ph-arrow-right text-base"></i>
-                    </a>
-                </div>
-            </div>
         </div>
     </div>
 
@@ -777,7 +740,7 @@
 
             <!-- SISI DEPAN: hanya tombol Learn More yang membalik kartu -->
             <div class="jacos-stage-face jacos-stage-front bg-slate-900 flex flex-col justify-between p-7 sm:p-10 text-white">
-                <img src="Asset/Homepage/Primary_School.png"
+                <img src="Asset/Homepage/jacos_card_2.webp"
                      alt="Primary School"
                      class="absolute inset-0 w-full h-full object-cover">
                 <div class="absolute inset-0 bg-gradient-to-t from-jacos-indigo via-jacos-indigo/55 to-black/30"></div>
@@ -786,12 +749,11 @@
                     <span class="px-4 py-2 rounded-full bg-jacos-gold text-jacos-indigo font-heading font-extrabold text-xs uppercase tracking-wider shadow">
                         AGES 6 – 12 YEARS
                     </span>
-                    <button type="button"
-                            onclick="document.getElementById('stage-card-primary').classList.add('is-flipped')"
-                            class="px-5 py-2.5 rounded-full bg-white/20 hover:bg-jacos-gold hover:text-jacos-indigo backdrop-blur-md border border-white/40 text-white font-heading font-bold text-xs sm:text-sm inline-flex items-center gap-2 transition-all cursor-pointer shadow-lg">
-                        <i class="ph-bold ph-arrows-clockwise text-base"></i>
+                    <a href="https://jacos.sch.id/primary-school"
+                        class="px-5 py-2.5 rounded-full bg-white/20 hover:bg-jacos-gold hover:text-jacos-indigo backdrop-blur-md border border-white/40 text-white font-heading font-bold text-xs sm:text-sm inline-flex items-center gap-2 transition-all cursor-pointer shadow-lg">
                         <span>Learn more</span>
-                    </button>
+                        <i class="ph-bold ph-arrow-right text-base"></i>
+                    </a>
                 </div>
 
                 <div class="relative z-10 mt-auto">
@@ -805,62 +767,8 @@
                         Empowering future Muslim leaders through rigorous international STEAM academics, Qur'anic Tahfiz, and personalized talent incubation.
                     </p>
                     <div class="mt-6 pt-4 border-t border-white/20 text-jacos-gold font-heading font-extrabold text-xs uppercase tracking-widest">
-                        PRIMARY GRADES 1 – 6 &bull; CAMBRIDGE &amp; NATIONAL CURRICULUM
+                        PRIMARY GRADES 1 – 6 &bull; INTERNATIONAL CURRICULUM
                     </div>
-                </div>
-            </div>
-
-            <!-- SISI BELAKANG -->
-            <div class="jacos-stage-face jacos-stage-back bg-gradient-to-br from-jacos-indigo via-jacos-indigo to-jacos-blue p-7 sm:p-10 text-white border-2 border-jacos-gold flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center justify-between gap-4 pb-4 border-b border-white/15">
-                        <span class="px-3.5 py-1.5 rounded-full bg-jacos-gold text-jacos-indigo font-heading font-extrabold text-xs uppercase tracking-wider">
-                            Primary School (Grades 1–6)
-                        </span>
-                        <button type="button"
-                                onclick="document.getElementById('stage-card-primary').classList.remove('is-flipped')"
-                                class="px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 text-white font-heading font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer">
-                            <i class="ph-bold ph-arrow-u-up-left"></i>
-                            <span>Back</span>
-                        </button>
-                    </div>
-
-                    <h4 class="font-heading font-extrabold text-2xl sm:text-3xl text-jacos-gold mt-5">
-                        Primary Excellence Highlights
-                    </h4>
-                    <p class="text-white/85 text-sm mt-2 leading-relaxed">
-                        Memadukan kurikulum akademik berstandar global dengan pembinaan kepemimpinan Islam dan penguasaan teknologi masa depan.
-                    </p>
-
-                    <ul class="mt-5 space-y-3 text-sm text-white/95">
-                        <li class="flex items-center gap-3">
-                            <i class="ph-fill ph-check-circle text-jacos-gold text-lg shrink-0"></i>
-                            <span>Integrated Global STEAM, Coding &amp; Robotics Lab</span>
-                        </li>
-                        <li class="flex items-center gap-3">
-                            <i class="ph-fill ph-check-circle text-jacos-gold text-lg shrink-0"></i>
-                            <span>Structured Tahfiz Al-Qur'an &amp; Islamic Character Building</span>
-                        </li>
-                        <li class="flex items-center gap-3">
-                            <i class="ph-fill ph-check-circle text-jacos-gold text-lg shrink-0"></i>
-                            <span>Public Speaking, Entrepreneurship &amp; Global Diplomacy</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="pt-5 border-t border-white/15 flex flex-wrap items-center gap-3">
-                    <a href="https://wa.me/6282140000477?text=Assalamu'alaikum%20JACOS,%20saya%20ingin%20mendaftar%20Book%20a%20Trial%20Class%20untuk%20Primary%20School."
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="flex-1 py-3.5 px-5 rounded-xl bg-jacos-gold hover:bg-jacos-goldLight1 text-jacos-indigo font-heading font-extrabold text-xs uppercase tracking-wider text-center inline-flex items-center justify-center gap-2 shadow-lg transition-all">
-                        <span>Book a Trial Class</span>
-                        <i class="ph-bold ph-whatsapp-logo text-base"></i>
-                    </a>
-                    <a href="{{ url('/admission') }}"
-                       class="flex-1 py-3.5 px-5 rounded-xl bg-white/15 hover:bg-white hover:text-jacos-indigo text-white border border-white/30 font-heading font-extrabold text-xs uppercase tracking-wider text-center inline-flex items-center justify-center gap-2 transition-all">
-                        <span>Enquire Admission</span>
-                        <i class="ph-bold ph-arrow-right text-base"></i>
-                    </a>
                 </div>
             </div>
         </div>
@@ -901,7 +809,7 @@
     <article class="reveal-on-scroll reveal-delay-100 bg-white rounded-3xl p-6 shadow-editorial border border-slate-100 hover:border-jacos-blue/40 transition-all duration-500 flex flex-col h-full group">
         <div class="flex flex-col items-center text-center pb-5 border-b border-slate-100">
             <div class="w-20 h-20 rounded-2xl overflow-hidden bg-jacos-indigo shrink-0 border-2 border-jacos-blueLight2 shadow-md mb-4">
-                <img src="Asset/Petinggi/Dr. Nawar Ariffin.jpg" 
+                <img src="Asset/Petinggi/dr. Nawar Ariffin.jpg" 
                      alt="Dr. Nawar Ariffin" 
                      class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                      onerror="this.src='https://placehold.co/200x200/2F3181/FFFFFF?text=NA'">
@@ -1406,7 +1314,7 @@
 
                 <!-- CARD 02 -->
                 <div class="program-expand-card shadow-editorial group" onclick="activateProgramCard(this)">
-                    <img src="Asset/Homepage/Global_Communication.jpg" 
+                    <img src="Asset/Homepage/Global_Communication.JPG" 
                          alt="Trilingual Mastery at JACOS" 
                          class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105">
                     <div class="absolute inset-0 bg-gradient-to-t from-jacos-blue via-jacos-blue/80 to-jacos-indigo/55"></div>
@@ -1494,7 +1402,7 @@
 
                 <!-- CARD 04 -->
                 <div class="program-expand-card shadow-editorial group" onclick="activateProgramCard(this)">
-                    <img src="Asset/Homepage/Well_Being.jpg" 
+                    <img src="Asset/Homepage/Well_Being.JPG" 
                          alt="Social-Emotional Intelligent Development" 
                          class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105">
                     <div class="absolute inset-0 bg-gradient-to-t from-jacos-blue via-jacos-blue/80 to-jacos-indigo/55"></div>
@@ -1538,7 +1446,7 @@
 
                 <!-- CARD 05 -->
                 <div class="program-expand-card shadow-editorial group" onclick="activateProgramCard(this)">
-                    <img src="Asset/Homepage/Home_Synergy.jpg" 
+                    <img src="Asset/Homepage/Home_Synergy.JPG" 
                          alt="Family Program Enrichment" 
                          class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105">
                     <div class="absolute inset-0 bg-gradient-to-t from-jacos-indigo via-jacos-indigo/80 to-jacos-blue/45"></div>
@@ -2292,6 +2200,75 @@
                 navigator.sendBeacon('{{ route("track.analytic") }}', data);
             }
         });
+        
+        // ----------------------------------------------------------------------
+        // YOUTUBE BACKGROUND AUTOPLAY CONTROLLER (YOUTUBE IFRAME API)
+        // ----------------------------------------------------------------------
+        const JACOS_MARS_YOUTUBE_ID = 'sJkP8VOj70U';
+
+        function initJacosHeroYouTube() {
+            const playerEl = document.getElementById('jacos-yt-bg-player');
+            if (!playerEl || !window.YT || !window.YT.Player) return;
+
+            new YT.Player('jacos-yt-bg-player', {
+                width: '100%',
+                height: '100%',
+                videoId: JACOS_MARS_YOUTUBE_ID,
+                host: 'https://www.youtube.com',
+                playerVars: {
+                    autoplay: 1,
+                    mute: 1,
+                    controls: 0,
+                    disablekb: 1,
+                    fs: 0,
+                    iv_load_policy: 3,
+                    modestbranding: 1,
+                    playsinline: 1,
+                    rel: 0,
+                    loop: 1,
+                    playlist: JACOS_MARS_YOUTUBE_ID,
+                    origin: window.location.origin
+                },
+                events: {
+                 onReady: function (event) {
+                     event.target.mute();
+                     event.target.playVideo();
+                 },
+                 onStateChange: function (event) {
+                     const iframeEl = document.getElementById('jacos-yt-bg-player');
+
+                     if (event.data === YT.PlayerState.PLAYING) {
+                         // Tampilkan video setelah ikon kontrol awal YouTube (1.2 detik) menghilang
+                         setTimeout(() => {
+                             if (iframeEl) {
+                                 iframeEl.classList.remove('opacity-0');
+                                 iframeEl.classList.add('opacity-100');
+                             }
+                         }, 1200);
+                     }
+
+                     // Ulangi video dari awal saat selesai
+                     if (event.data === YT.PlayerState.ENDED) {
+                         event.target.seekTo(0);
+                         event.target.playVideo();
+                     }
+
+                     // Paksa jalan jika tertahan di status unstarted/paused
+                     if (event.data === YT.PlayerState.UNSTARTED || event.data === YT.PlayerState.PAUSED) {
+                         event.target.mute();
+                         event.target.playVideo();
+                     }
+                 }
+             }
+            });
+        }
+
+        if (!window.YT) {
+            const ytTag = document.createElement('script');
+            ytTag.src = 'https://www.youtube.com/iframe_api';
+            document.head.appendChild(ytTag);
+        }
+        window.onYouTubeIframeAPIReady = initJacosHeroYouTube;
     </script>
     @include('partials.trilingual')
 </body>

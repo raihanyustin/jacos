@@ -14,6 +14,9 @@ class OpenHouseBooking extends Model
         'whatsapp',
         'email',
         'student_name',
+        'child_dob',
+        'school',
+        'domicile',
         'target_level',
         'seat_numbers',
         'seats_count',
@@ -22,6 +25,7 @@ class OpenHouseBooking extends Model
     ];
 
     protected $casts = [
+        'child_dob'   => 'date',
         'seats_count' => 'integer',
     ];
 

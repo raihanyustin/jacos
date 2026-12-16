@@ -2,9 +2,15 @@
 <html lang="en" class="scroll-smooth">
 <head>
     @includeIf('partials.gtm-head')
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TR3S39XZ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Open House Registration — Jakarta Cosmopolite Islamic School (JACOS)</title>
+    <title>Open House Registration | Jakarta Cosmopolite Islamic School (JACOS)</title>
     <link rel="icon" type="image/png" href="{{ asset('Asset/LOGO-JACOS.png') }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -86,7 +92,7 @@
 
                 <!-- Programs Dropdown -->
                 <div class="relative group">
-                    <a href="{{ url('/programs') }}" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors inline-flex items-center gap-1.5">
+                    <a href="{{ url('#') }}" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors inline-flex items-center gap-1.5">
                         <span data-i18n="nav.programs">Programs</span>
                         <i class="ph-bold ph-caret-down text-xs transition-transform duration-300 group-hover:rotate-180"></i>
                     </a>
@@ -360,9 +366,9 @@
                 <p class="text-slate-500 text-sm mt-2">Silakan hubungi WhatsApp Admisi kami untuk menjadwalkan kunjungan sekolah.</p>
             </div>
         @else
-            <form action="{{ route('open-house.book') }}" method="POST" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <form id="open-house-form" action="{{ route('open-house.book') }}" method="POST" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 @csrf
-
+                <input type="hidden" name="submission_token" value="{{ \Illuminate\Support\Str::uuid() }}">
                 <!-- KOLOM KIRI (6 KOLOM): PILIH JADWAL SESI & JUMLAH KEHADIRAN (1 ATAU 2 ORANG) -->
                 <div class="lg:col-span-6 space-y-8">
                     
@@ -390,7 +396,7 @@
                                                 <span class="px-2.5 py-0.5 rounded-full bg-red-100 text-red-700 font-heading font-bold text-xs">Kuota Penuh</span>
                                             @else
                                                 <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-heading font-bold text-xs">
-                                                    Tersedia {{ $s->remaining_seats }} Kursi
+                                                    Limited Seats
                                                 </span>
                                             @endif
                                         </div>
@@ -494,6 +500,34 @@
                                    placeholder="Nama lengkap anak"
                                    class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-jacos-blue outline-none text-sm">
                         </div>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block font-heading font-bold text-xs uppercase tracking-wider text-jacos-indigo mb-1.5">
+                                    Child's Date of Birth *
+                                </label>
+                                <input type="date" name="child_dob" value="{{ old('child_dob') }}" required
+                                       class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-jacos-blue outline-none text-sm bg-white">
+                            </div>
+
+                            <div>
+                                <label class="block font-heading font-bold text-xs uppercase tracking-wider text-jacos-indigo mb-1.5">
+                                    School *
+                                </label>
+                                <input type="text" name="school" value="{{ old('school') }}" required
+                                       placeholder="Asal sekolah (isi '-' jika belum sekolah)"
+                                       class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-jacos-blue outline-none text-sm">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block font-heading font-bold text-xs uppercase tracking-wider text-jacos-indigo mb-1.5">
+                                Domicile *
+                            </label>
+                            <input type="text" name="domicile" value="{{ old('domicile') }}" required
+                                   placeholder="Contoh: Duren Sawit, Jakarta Timur"
+                                   class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-jacos-blue outline-none text-sm">
+                        </div>
 
                         <div>
                             <label class="block font-heading font-bold text-xs uppercase tracking-wider text-jacos-indigo mb-1.5">
@@ -516,10 +550,10 @@
                                       class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-jacos-blue outline-none text-sm">{{ old('notes') }}</textarea>
                         </div>
 
-                        <button type="submit"
-                                class="w-full py-4 px-6 rounded-2xl bg-jacos-gold hover:bg-jacos-goldLight1 text-jacos-indigo font-heading font-extrabold text-sm uppercase tracking-wider shadow-lg transition-all flex items-center justify-center gap-2">
-                            <i class="ph-bold ph-paper-plane-tilt text-lg"></i>
-                            <span>Konfirmasi &amp; Kirim E-Ticket ke Email</span>
+                        <button type="submit" id="submit-booking-btn"
+                                class="w-full py-4 px-6 rounded-2xl bg-jacos-gold hover:bg-jacos-goldLight1 text-jacos-indigo font-heading font-extrabold text-sm uppercase tracking-wider shadow-lg transition-all flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
+                            <i id="submit-btn-icon" class="ph-bold ph-paper-plane-tilt text-lg"></i>
+                            <span id="submit-btn-text">Konfirmasi &amp; Kirim E-Ticket ke Email</span>
                         </button>
                     </div>
                 </div>
@@ -581,6 +615,39 @@
             }
         });
     </script>
+    <script>
+    const bookingForm = document.getElementById('open-house-form');
+    const submitBtn = document.getElementById('submit-booking-btn');
+    const submitBtnText = document.getElementById('submit-btn-text');
+    const submitBtnIcon = document.getElementById('submit-btn-icon');
+    let isSubmitting = false;
+
+    if (bookingForm && submitBtn) {
+        bookingForm.addEventListener('submit', function (e) {
+            if (isSubmitting) {
+                e.preventDefault();
+                return false;
+            }
+            if (!bookingForm.checkValidity()) {
+                return;
+            }
+            isSubmitting = true;
+            submitBtn.disabled = true;
+            submitBtnIcon.className = 'ph-bold ph-spinner-gap text-lg animate-spin';
+            submitBtnText.textContent = 'Memproses Pendaftaran...';
+        });
+
+        // Reset tombol jika user menekan tombol Back di browser
+        window.addEventListener('pageshow', function (event) {
+            if (event.persisted) {
+                isSubmitting = false;
+                submitBtn.disabled = false;
+                submitBtnIcon.className = 'ph-bold ph-paper-plane-tilt text-lg';
+                submitBtnText.textContent = 'Konfirmasi & Kirim E-Ticket ke Email';
+            }
+        });
+    }
+</script>
 
     @includeIf('partials.trilingual')
 </body>

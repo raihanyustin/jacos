@@ -144,21 +144,66 @@ class OpenHouseSessionResource extends Resource
             ->actions([
                 // Tombol Download Excel/CSV Rekap
                 Tables\Actions\Action::make('download_csv')
-                    ->label('Unduh Excel')
-                    ->icon('heroicon-o-document-arrow-down')
-                    ->color('success')
-                    ->action(function (OpenHouseSession $record) {
-                        $path = "open_house/rekap_sesi_{$record->id}.csv";
-                        if (\Illuminate\Support\Facades\Storage::disk('local')->exists($path)) {
-                            return response()->download(storage_path("app/private/{$path}"));
-                        }
-                        // Jika menggunakan Laravel versi lama, pakai: storage_path("app/{$path}")
-                        
-                        \Filament\Notifications\Notification::make()
-                            ->title('File belum tersedia / masih kosong.')
-                            ->danger()
-                            ->send();
-                    }),
+    ->label('Unduh Excel')
+    ->icon('heroicon-o-document-arrow-down')
+    ->color('success')
+    ->action(function (OpenHouseSession $record) {
+        $bookings = $record->bookings()->orderBy('id')->get();
+
+        if ($bookings->isEmpty()) {
+            \Filament\Notifications\Notification::make()
+                ->title('Belum ada data pendaftar pada sesi ini.')
+                ->danger()
+                ->send();
+
+            return null;
+        }
+
+        $filename = "rekap_sesi_{$record->id}.csv";
+
+        return response()->streamDownload(function () use ($bookings) {
+            $handle = fopen('php://output', 'w');
+
+            // UTF-8 BOM agar karakter rapi saat dibuka di Microsoft Excel
+            fwrite($handle, "\xEF\xBB\xBF");
+
+            fputcsv($handle, [
+                'Kode Booking',
+                'Nama Orang Tua',
+                'WhatsApp',
+                'Email',
+                'Nama Siswa',
+                "Child's Date of Birth",
+                'School',
+                'Domicile',
+                'Jenjang',
+                'Jumlah Kursi',
+                'Status',
+                'Waktu Daftar',
+            ]);
+
+            foreach ($bookings as $booking) {
+                fputcsv($handle, [
+                    $booking->booking_code,
+                    $booking->parent_name,
+                    $booking->whatsapp,
+                    $booking->email,
+                    $booking->student_name,
+                    $booking->child_dob ? $booking->child_dob->format('d-m-Y') : '-',
+                    $booking->school ?? '-',
+                    $booking->domicile ?? '-',
+                    $booking->target_level,
+                    $booking->seats_count,
+                    $booking->status,
+                    $booking->created_at?->format('d-m-Y H:i'),
+                ]);
+            }
+
+            fclose($handle);
+        }, $filename, [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+        ]);
+    }),
                 Tables\Actions\EditAction::make(),
                 Tables\Actions\DeleteAction::make(),
             ]);

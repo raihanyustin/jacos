@@ -3,6 +3,14 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TR3S39XZ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+    
     <title>Link Hub JACOS - Jakarta Cosmopolite Islamic School</title>
     <style>body{margin:0}
 /* ==========================================================
@@ -1620,7 +1628,7 @@ section[aria-label="Jenjang Pendidikan"] article img {
                             <p class=""></p>
                         </div>
                         <a class="mt-5 w-full h-12 inline-flex items-center justify-center px-4 rounded-2xl text-sm font-extrabold tracking-wide text-[#003B75] shadow-md hover:shadow-lg hover:brightness-95 transition-all duration-200"
-                            style="background-color: rgb(255, 210, 37);" href="https://salmon-cobra-820279.hostingersite.com/kindergarten-admissions/" target="_blank" rel="noopener noreferrer">
+                            style="background-color: rgb(255, 210, 37);" href="{{ route('admission.kindergarten') }}">
                             <p class=""><strong>Apply for Preschool &amp; Kindergarten</strong></p>
                         </a>
                     </div>
@@ -1633,7 +1641,7 @@ section[aria-label="Jenjang Pendidikan"] article img {
                         class="w-full aspect-[4/3] rounded-2xl overflow-hidden bg-[#DDF3FF]/40 mb-4 shadow-sm relative flex-shrink-0 z-10">
                         <img alt="Kegiatan Belajar Siswa Primary School JACOS"
                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                            src="https://salmon-cobra-820279.hostingersite.com/wp-content/uploads/2026/10/JACOS-CONNECT-648-X-518-1.webp">
+                            src="Asset/jacos_primary_connect.jpg">
                     </div>
                     <div class="flex flex-col flex-1 justify-between items-start w-full z-10">
                         <div class="w-full">
@@ -1649,7 +1657,7 @@ section[aria-label="Jenjang Pendidikan"] article img {
                             <p class=""></p>
                         </div>
                         <a class="mt-5 w-full h-12 inline-flex items-center justify-center px-4 rounded-2xl text-sm font-extrabold tracking-wide text-white bg-[#0d72b5] hover:bg-[#0b5f97] shadow-md hover:shadow-lg transition-all duration-200"
-                            href="https://salmon-cobra-820279.hostingersite.com/primary-admissions/" target="_blank" rel="noopener noreferrer">
+                            href="{{ route('admission.primary') }}">
                             <p data-pm-slice="1 1 []" class=""><strong>Apply for Primary School</strong></p>
                         </a>
                     </div>
@@ -2107,7 +2115,7 @@ section[aria-label="Jenjang Pendidikan"] article img {
                     </div>
                 </div><a
                     class="w-full text-center py-2 px-2 bg-jacos-orange active:bg-[#d8560d] text-white rounded-xl font-bold text-xs shadow-sm transition-colors duration-150 flex items-center justify-center mt-3"
-                    data-purpose="cta-preschool" href="https://salmon-cobra-820279.hostingersite.com/kindergarten-admissions/" target="_blank" rel="noopener noreferrer" role="button"
+                    data-purpose="cta-preschool" href="{{ route('admission.kindergarten') }}" role="button"
                     style="background-color: rgb(255, 210, 37); color: rgb(30, 41, 59);"><span class="">Apply</span></a>
             </article>
             <!-- Card 2: Primary School -->
@@ -2129,7 +2137,7 @@ section[aria-label="Jenjang Pendidikan"] article img {
                     </div>
                 </div><a
                     class="w-full text-center py-2 px-2 bg-jacos-blue active:bg-[#0052b0] text-white rounded-xl font-bold text-xs shadow-sm transition-colors duration-150 flex items-center justify-center mt-3"
-                    data-purpose="cta-primary" href="https://salmon-cobra-820279.hostingersite.com/primary-admissions/" target="_blank" rel="noopener noreferrer" role="button"
+                    data-purpose="cta-primary" href="{{ route('admission.primary') }}" role="button"
                     style="background-color: rgb(13, 114, 181);"><span class="text-white">Apply</span></a>
             </article>
         </section>

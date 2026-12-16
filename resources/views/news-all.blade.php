@@ -2,9 +2,20 @@
 <html lang="id" class="scroll-smooth">
 <head>
     @includeIf('partials.gtm-head')
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TR3S39XZ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>All News &amp; Articles — Jakarta Cosmopolite Islamic School (JACOS)</title>
+    @include('partials.seo-meta', [
+        'seoTitle'       => 'Semua Berita & Artikel — Jakarta Cosmopolite Islamic School (JACOS)',
+        'seoDescription' => 'Arsip lengkap kegiatan siswa, prestasi, inovasi kurikulum, dan wawasan parenting Jakarta Cosmopolite Islamic School.',
+        'seoCanonical'   => url('/news/all'),
+    ])
     <link rel="icon" type="image/png" href="{{ asset('Asset/LOGO-JACOS.png') }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,6 +73,8 @@
 </head>
 <body class="nhs-watermark-bg min-h-screen flex flex-col justify-between selection:bg-jacos-gold selection:text-jacos-indigo">
     @includeIf('partials.gtm-body')
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TR3S39XZ"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <!-- ==========================================================================
          SECTION 1: NAVBAR (DENGAN DROPDOWN OPEN HOUSE & SCREENING SISWA)
@@ -87,7 +100,7 @@
 
                 <!-- Programs Dropdown -->
                 <div class="relative group">
-                    <a href="{{ url('/programs') }}" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors inline-flex items-center gap-1.5">
+                    <a href="{{ url('#') }}" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors inline-flex items-center gap-1.5">
                         <span data-i18n="nav.programs">Programs</span>
                         <i class="ph-bold ph-caret-down text-xs transition-transform duration-300 group-hover:rotate-180"></i>
                     </a>
@@ -279,7 +292,7 @@
 
             <div class="relative w-full sm:w-80">
                 <i class="ph-bold ph-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                <input type="text" id="search-all-news" placeholder="Cari judul berita atau kategori..."
+                <input type="text" id="search-all-news" placeholder="Cari judul berita, tag, atau kategori..."
                        class="w-full pl-11 pr-4 py-3 rounded-2xl bg-white border border-slate-200 focus:border-jacos-blue outline-none text-sm shadow-sm">
             </div>
         </div>
@@ -301,19 +314,25 @@
                         $imgUrl = $newsItem->image
                             ? (str_starts_with($newsItem->image, 'http') || str_starts_with($newsItem->image, 'Asset/') ? asset($newsItem->image) : asset('storage/' . $newsItem->image))
                             : 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80';
+                        $imgAlt = !empty($newsItem->image_alt) ? $newsItem->image_alt : $newsItem->title;
                         $artLink = !empty($newsItem->external_url) ? $newsItem->external_url : null;
+                        $artUrl  = $newsItem->link_url;
                         $artDate = optional($newsItem->published_at ?? $newsItem->created_at)->translatedFormat('d F Y');
+                        $tagsList = is_array($newsItem->tags) ? $newsItem->tags : (is_string($newsItem->tags) ? array_filter(array_map('trim', explode(',', $newsItem->tags))) : []);
                     @endphp
 
                     <article id="all-article-{{ $newsItem->id }}"
-                             data-title="{{ strtolower($newsItem->title . ' ' . ($newsItem->category ?? '')) }}"
-                             data-redirect-url="{{ $artLink }}"
+                             data-title="{{ strtolower($newsItem->title . ' ' . ($newsItem->category ?? '') . ' ' . implode(' ', $tagsList)) }}"
                              class="news-card-item bg-white rounded-3xl border border-slate-200/90 hover:border-jacos-blue shadow-editorial overflow-hidden flex flex-col justify-between group transition-all duration-300 hover:-translate-y-2">
                         <div>
-                            <!-- Thumbnail -->
-                            <div class="relative h-56 overflow-hidden bg-slate-100 cursor-pointer"
-                                 @if($artLink) onclick="window.open('{{ $artLink }}', '_blank')" @else onclick="openArticleReader('all-article-{{ $newsItem->id }}')" @endif>
-                                <img data-article-image src="{{ $imgUrl }}" alt="{{ $newsItem->title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <!-- Thumbnail dengan Alt Teks Gambar -->
+                            <div class="relative h-56 overflow-hidden bg-slate-100 cursor-pointer">
+                                <img data-article-image
+                                     src="{{ $imgUrl }}"
+                                     alt="{{ $imgAlt }}"
+                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <a href="{{ $artUrl }}" @if($artLink) target="_blank" rel="noopener noreferrer" @endif
+                                   class="absolute inset-0 z-10" aria-hidden="true" tabindex="-1"></a>
                                 
                                 @if(!empty($newsItem->badge) || !empty($newsItem->category))
                                     <span data-article-badge class="absolute top-4 left-4 px-3 py-1 rounded-full bg-jacos-indigo/90 text-jacos-gold font-heading font-extrabold text-[10px] uppercase tracking-wider">
@@ -327,36 +346,32 @@
                                     {{ $artDate }}
                                 </span>
                                 <h3 data-article-title
-                                    @if($artLink) onclick="window.open('{{ $artLink }}', '_blank')" @else onclick="openArticleReader('all-article-{{ $newsItem->id }}')" @endif
                                     class="cursor-pointer font-heading font-extrabold text-lg text-jacos-indigo group-hover:text-jacos-blue transition-colors line-clamp-2">
-                                    {{ $newsItem->title }}
+                                    <a href="{{ $artUrl }}" @if($artLink) target="_blank" rel="noopener noreferrer" @endif>{{ $newsItem->title }}</a>
                                 </h3>
                                 <p class="text-slate-600 text-xs sm:text-sm mt-2.5 line-clamp-3 leading-relaxed">
                                     {{ $newsItem->excerpt ?? \Illuminate\Support\Str::limit(strip_tags($newsItem->body ?? ''), 130) }}
                                 </p>
 
-                                <!-- Isi Lengkap Berita untuk Modal -->
-                                <div data-article-body class="hidden">
-                                    {!! $newsItem->body !!}
-                                </div>
+                                @if(count($tagsList) > 0)
+                                    <div class="mt-3.5 flex flex-wrap gap-1.5">
+                                        @foreach(array_slice($tagsList, 0, 3) as $tag)
+                                            <span class="px-2.5 py-0.5 rounded-full bg-jacos-blue/10 text-jacos-blue font-heading font-bold text-[10px]">
+                                                #{{ $tag }}
+                                            </span>
+                                        @endforeach
+                                    </div>
+                                @endif
                             </div>
                         </div>
 
                         <!-- JIKA ADA LINK MAKA REDIRECT, JIKA TIDAK MAKA LIHAT LENGKAP BERITA -->
                         <div class="px-6 pb-6 pt-3 border-t border-slate-100 flex items-center justify-between">
-                            @if($artLink)
-                                <a href="{{ $artLink }}" target="_blank" rel="noopener noreferrer"
+                            <a href="{{ $artUrl }}" @if($artLink) target="_blank" rel="noopener noreferrer" @endif
                                    class="inline-flex items-center gap-2 font-heading font-extrabold text-xs uppercase tracking-wider text-jacos-blue group-hover:text-jacos-indigo">
                                     <span>Baca Selengkapnya</span>
-                                    <i class="ph-bold ph-arrow-up-right"></i>
+                                    <i class="ph-bold {{ $artLink ? 'ph-arrow-up-right' : 'ph-arrow-right' }}"></i>
                                 </a>
-                            @else
-                                <button type="button" onclick="openArticleReader('all-article-{{ $newsItem->id }}')"
-                                        class="inline-flex items-center gap-2 font-heading font-extrabold text-xs uppercase tracking-wider text-jacos-blue group-hover:text-jacos-indigo">
-                                    <span>Baca Selengkapnya</span>
-                                    <i class="ph-bold ph-arrow-right"></i>
-                                </button>
-                            @endif
                         </div>
                     </article>
                 @endforeach
@@ -372,42 +387,7 @@
         @endif
     </main>
 
-    <!-- ==========================================================================
-         SECTION 4: FULL ARTICLE READER MODAL (UNTUK BERITA TANPA LINK REDIRECT)
-         ========================================================================== -->
-    <div id="article-reader-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-jacos-indigo/80 backdrop-blur-sm p-4 overflow-y-auto">
-        <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border-2 border-jacos-gold my-auto">
-            
-            <div class="relative h-64 sm:h-72 bg-slate-900 shrink-0">
-                <img id="reader-modal-image" src="" alt="Article Cover" class="w-full h-full object-cover object-center">
-                <div class="absolute inset-0 bg-gradient-to-t from-jacos-indigo via-jacos-indigo/50 to-black/30"></div>
-
-                <button type="button" onclick="closeArticleReader()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/50 hover:bg-jacos-gold text-white hover:text-jacos-indigo flex items-center justify-center transition-colors">
-                    <i class="ph-bold ph-x text-lg"></i>
-                </button>
-
-                <div class="absolute bottom-5 left-6 right-6 text-white">
-                    <div class="flex flex-wrap items-center gap-3 mb-2">
-                        <span id="reader-modal-badge" class="px-3 py-1 rounded-full bg-jacos-gold text-jacos-indigo font-heading font-extrabold text-[11px] uppercase tracking-wider"></span>
-                        <span id="reader-modal-date" class="text-xs font-heading font-semibold text-jacos-goldLight2"></span>
-                    </div>
-                    <h3 id="reader-modal-title" class="font-heading font-extrabold text-xl sm:text-2xl leading-snug"></h3>
-                </div>
-            </div>
-
-            <div id="reader-modal-body" class="p-6 sm:p-9 overflow-y-auto space-y-4 text-slate-700 text-sm sm:text-base leading-relaxed">
-            </div>
-
-            <div class="px-6 py-4 sm:px-9 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-end gap-4 shrink-0">
-                <button type="button" onclick="closeArticleReader()" class="px-5 py-2.5 rounded-xl bg-jacos-indigo hover:bg-jacos-blue text-white font-heading font-extrabold text-xs uppercase tracking-wider transition-colors">
-                    Tutup Berita
-                </button>
-            </div>
-
-        </div>
-    </div>
-
-    <footer class="bg-[#1E205E] text-white py-8 border-t-4 border-jacos-gold">
+        <footer class="bg-[#1E205E] text-white py-8 border-t-4 border-jacos-gold">
         <div class="max-w-[1360px] mx-auto px-6 sm:px-10 lg:px-16 flex flex-col sm:flex-row items-center justify-between text-xs text-white/70 gap-4">
             <p>© 2026 Jakarta Cosmopolite Islamic School (JACOS). All Rights Reserved.</p>
             <a href="{{ url('/news') }}" class="text-jacos-gold hover:underline font-heading font-bold">&larr; Kembali ke News</a>
@@ -417,46 +397,21 @@
     <script>
         const searchNewsInput = document.getElementById('search-all-news');
         if (searchNewsInput) {
-            searchNewsInput.addEventListener('input', function () {
-                const q = this.value.toLowerCase().trim();
+            const applyNewsSearch = () => {
+                const q = searchNewsInput.value.toLowerCase().trim();
                 document.querySelectorAll('.news-card-item').forEach(card => {
                     const title = card.getAttribute('data-title') || '';
                     card.style.display = (q === '' || title.includes(q)) ? 'flex' : 'none';
                 });
-            });
-        }
+            };
+            searchNewsInput.addEventListener('input', applyNewsSearch);
 
-        function openArticleReader(articleId) {
-            const articleEl = document.getElementById(articleId);
-            if (!articleEl) return;
-
-            const redirectUrl = (articleEl.getAttribute('data-redirect-url') || '').trim();
-            if (redirectUrl !== '') {
-                window.open(redirectUrl, '_blank', 'noopener,noreferrer');
-                return;
+            // Link tag di halaman artikel mengarah ke /news/all?q=nama-tag
+            const presetQuery = new URLSearchParams(window.location.search).get('q');
+            if (presetQuery) {
+                searchNewsInput.value = presetQuery;
+                applyNewsSearch();
             }
-
-            const imgSrc = articleEl.querySelector('[data-article-image]')?.getAttribute('src') || '';
-            const badgeText = articleEl.querySelector('[data-article-badge]')?.textContent.trim() || 'News & Articles';
-            const dateText = articleEl.querySelector('[data-article-date]')?.textContent.trim() || '';
-            const titleText = articleEl.querySelector('[data-article-title]')?.textContent.trim() || '';
-            const bodyHtml = articleEl.querySelector('[data-article-body]')?.innerHTML || '';
-
-            document.getElementById('reader-modal-image').src = imgSrc;
-            document.getElementById('reader-modal-badge').textContent = badgeText;
-            document.getElementById('reader-modal-date').textContent = dateText;
-            document.getElementById('reader-modal-title').textContent = titleText;
-            document.getElementById('reader-modal-body').innerHTML = bodyHtml;
-
-            const modal = document.getElementById('article-reader-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeArticleReader() {
-            const modal = document.getElementById('article-reader-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
         }
 
         const mainNavbar = document.getElementById('main-navbar');

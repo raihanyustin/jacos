@@ -51,6 +51,19 @@ class OpenHouseBookingResource extends Resource
                         Forms\Components\TextInput::make('student_name')
                             ->label('Nama Calon Siswa')
                             ->required(),
+                            
+                        Forms\Components\DatePicker::make('child_dob')
+                            ->label("Child's Date of Birth")
+                            ->native(false)
+                            ->displayFormat('d M Y'),
+
+                        Forms\Components\TextInput::make('school')
+                            ->label('School')
+                            ->maxLength(255),
+
+                        Forms\Components\TextInput::make('domicile')
+                            ->label('Domicile')
+                            ->maxLength(255),
 
                         Forms\Components\Select::make('target_level')
                             ->label('Jenjang yang Diminati')
@@ -127,6 +140,22 @@ class OpenHouseBookingResource extends Resource
                 Tables\Columns\TextColumn::make('student_name')
                     ->label('Calon Siswa')
                     ->searchable(),
+                    
+                Tables\Columns\TextColumn::make('child_dob')
+                    ->label("Child's Date of Birth")
+                    ->date('d M Y')
+                    ->sortable()
+                    ->toggleable(),
+
+                Tables\Columns\TextColumn::make('school')
+                    ->label('School')
+                    ->searchable()
+                    ->toggleable(),
+
+                Tables\Columns\TextColumn::make('domicile')
+                    ->label('Domicile')
+                    ->searchable()
+                    ->toggleable(),
 
                 Tables\Columns\TextColumn::make('target_level')
                     ->label('Jenjang')

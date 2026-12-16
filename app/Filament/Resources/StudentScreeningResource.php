@@ -3,38 +3,45 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\StudentScreeningResource\Pages;
+use App\Mail\ScreeningConfirmationMail;
+use App\Models\ScreeningSetting;
 use App\Models\StudentScreening;
 use Filament\Forms;
 use Filament\Forms\Form;
+use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 
 class StudentScreeningResource extends Resource
 {
     protected static ?string $model = StudentScreening::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-clipboard-document-check';
+    protected static ?string $navigationIcon = 'heroicon-o-users';
     protected static ?string $navigationLabel = 'Data Screening Siswa';
     protected static ?string $modelLabel = 'Konfirmasi Observasi Siswa';
     protected static ?string $pluralModelLabel = 'Data Screening & Observasi Siswa';
     protected static ?string $navigationGroup = 'JACOS Activity';
-    protected static ?int $navigationSort = 3;
+    protected static ?int $navigationSort = 4;
 
     public static function form(Form $form): Form
     {
-        $sessionOptions = [
-            'Sesi 1 Primary (08.00-10.00 WIB)' => 'Sesi 1 Primary (08.00-10.00 WIB)',
-        ];
-        foreach (StudentScreening::preschoolSessionsConfig() as $key => $info) {
-            $sessionOptions[$key] = "{$info['label']} — {$info['time']} (Kuota {$info['quota']})";
-        }
-
         return $form
             ->schema([
                 Forms\Components\Section::make('Data Konfirmasi Observasi Kesiapan Belajar (2027/2028)')
                     ->schema([
+                        Forms\Components\Select::make('screening_setting_id')
+                            ->label('Gelombang / Batch Screening')
+                            ->relationship('screeningSetting', 'title')
+                            ->default(fn () => ScreeningSetting::current()->id)
+                            ->required()
+                            ->native(false)
+                            ->searchable()
+                            ->preload(),
+
                         Forms\Components\TextInput::make('confirmation_code')
                             ->label('Kode Konfirmasi')
                             ->default(fn () => 'OBS-JACOS-' . strtoupper(substr(uniqid(), -5)))
@@ -48,22 +55,20 @@ class StudentScreeningResource extends Resource
 
                         Forms\Components\Select::make('target_level')
                             ->label('2. Jenjang Pendidikan yang Dituju')
-                            ->options([
-                                'Preschool 1 (P1)'       => 'Preschool 1 (P1)',
-                                'Preschool 2 (P2)'       => 'Preschool 2 (P2)',
-                                'Kindergarten 1 (K1)'    => 'Kindergarten 1 (K1)',
-                                'Kindergarten 2 (K2)'    => 'Kindergarten 2 (K2)',
-                                'Primary School Grade 1' => 'Primary School Grade 1',
-                                'Primary School Grade 4' => 'Primary School Grade 4',
-                            ])
+                            ->options(function (?StudentScreening $record): array {
+                                $options = [
+                                    'Preschool & Kindergarten' => 'Preschool & Kindergarten',
+                                    'Primary School Grade 1'   => 'Primary School Grade 1',
+                                ];
+
+                                if ($record && $record->target_level && !isset($options[$record->target_level])) {
+                                    $options[$record->target_level] = $record->target_level . ' (Data Lama)';
+                                }
+
+                                return $options;
+                            })
                             ->required()
                             ->native(false),
-
-                        Forms\Components\Select::make('selected_session')
-                            ->label('Jadwal Sesi Observasi yang Dipilih')
-                            ->options($sessionOptions)
-                            ->native(false)
-                            ->searchable(),
 
                         Forms\Components\TextInput::make('parent_name')
                             ->label('3. Nama Lengkap Orang Tua / Wali')
@@ -82,7 +87,7 @@ class StudentScreeningResource extends Resource
                             ->maxLength(255),
 
                         Forms\Components\Select::make('attendance_status')
-                            ->label('5. Konfirmasi Kehadiran (Sabtu, 21 Nov 2026)')
+                            ->label('5. Konfirmasi Kehadiran')
                             ->options([
                                 'Hadir'       => 'Ya, Hadir',
                                 'Tidak Hadir' => 'Tidak, Berhalangan Hadir',
@@ -117,6 +122,14 @@ class StudentScreeningResource extends Resource
     {
         return $table
             ->columns([
+                Tables\Columns\TextColumn::make('screeningSetting.title')
+                    ->label('Gelombang')
+                    ->badge()
+                    ->color('primary')
+                    ->sortable()
+                    ->searchable()
+                    ->placeholder('Batch Sebelumnya'),
+
                 Tables\Columns\TextColumn::make('confirmation_code')
                     ->label('Kode')
                     ->searchable()
@@ -137,14 +150,21 @@ class StudentScreeningResource extends Resource
                     ->sortable(),
 
                 Tables\Columns\TextColumn::make('selected_session')
-                    ->label('Sesi Pilihan')
+                    ->label('Sesi (Data Lama)')
                     ->badge()
                     ->color('warning')
-                    ->placeholder('-'),
+                    ->placeholder('-')
+                    ->toggleable(isToggledHiddenByDefault: true),
 
                 Tables\Columns\TextColumn::make('parent_name')
                     ->label('Nama Orang Tua')
                     ->searchable(),
+
+                Tables\Columns\TextColumn::make('email')
+                    ->label('Email')
+                    ->searchable()
+                    ->copyable()
+                    ->toggleable(isToggledHiddenByDefault: true),
 
                 Tables\Columns\TextColumn::make('whatsapp')
                     ->label('WhatsApp')
@@ -168,33 +188,118 @@ class StudentScreeningResource extends Resource
             ])
             ->defaultSort('id', 'desc')
             ->filters([
+                Tables\Filters\SelectFilter::make('screening_setting_id')
+                    ->label('Gelombang Screening')
+                    ->relationship('screeningSetting', 'title')
+                    ->preload(),
+
                 Tables\Filters\SelectFilter::make('attendance_status')
                     ->label('Status Kehadiran')
                     ->options([
                         'Hadir'       => 'Hadir',
                         'Tidak Hadir' => 'Tidak Hadir',
                     ]),
+
                 Tables\Filters\SelectFilter::make('target_level')
                     ->label('Jenjang')
                     ->options([
-                        'Preschool 1 (P1)'       => 'Preschool 1 (P1)',
-                        'Preschool 2 (P2)'       => 'Preschool 2 (P2)',
-                        'Kindergarten 1 (K1)'    => 'Kindergarten 1 (K1)',
-                        'Kindergarten 2 (K2)'    => 'Kindergarten 2 (K2)',
-                        'Primary School Grade 1' => 'Primary School Grade 1',
-                        'Primary School Grade 4' => 'Primary School Grade 4',
+                        'Preschool & Kindergarten' => 'Preschool & Kindergarten',
+                        'Primary School Grade 1'   => 'Primary School Grade 1',
+                        'Preschool 1 (P1)'         => 'Preschool 1 (P1) (Lama)',
+                        'Preschool 2 (P2)'         => 'Preschool 2 (P2) (Lama)',
+                        'Kindergarten 1 (K1)'      => 'Kindergarten 1 (K1) (Lama)',
+                        'Kindergarten 2 (K2)'      => 'Kindergarten 2 (K2) (Lama)',
+                        'Primary School Grade 4'   => 'Primary School Grade 4 (Lama)',
                     ]),
             ])
             ->headerActions([
                 Tables\Actions\Action::make('export_excel')
-                    ->label('Download Excel (.xls)')
+                    ->label('Download Semua Rekap (.csv)')
                     ->icon('heroicon-o-arrow-down-tray')
                     ->color('success')
                     ->url(fn (): string => route('screening.export.excel'), shouldOpenInNewTab: true),
             ])
             ->actions([
+                Tables\Actions\Action::make('resend_email')
+                    ->label('Kirim Ulang Email')
+                    ->icon('heroicon-o-envelope')
+                    ->color('info')
+                    ->requiresConfirmation()
+                    ->modalHeading('Kirim Ulang Konfirmasi via Email?')
+                    ->modalDescription(fn (StudentScreening $record): string => "Email konfirmasi observasi akan dikirim ulang ke {$record->email} untuk {$record->student_name} (Orang Tua: {$record->parent_name}).")
+                    ->modalSubmitActionLabel('Ya, Kirim Email')
+                    ->action(function (StudentScreening $record) {
+                        if (empty($record->email)) {
+                            Notification::make()
+                                ->title('Alamat email peserta kosong.')
+                                ->danger()
+                                ->send();
+                            return;
+                        }
+
+                        try {
+                            $record->loadMissing('screeningSetting');
+                            Mail::to($record->email)->send(new ScreeningConfirmationMail($record));
+
+                            Notification::make()
+                                ->title('Email konfirmasi berhasil dikirim ulang!')
+                                ->body("Terkirim ke {$record->email} ({$record->student_name}).")
+                                ->success()
+                                ->send();
+                        } catch (\Throwable $e) {
+                            Log::error("Gagal kirim ulang email screening #{$record->id}: " . $e->getMessage());
+
+                            Notification::make()
+                                ->title('Gagal mengirim email konfirmasi.')
+                                ->body('Periksa konfigurasi SMTP atau log Laravel: ' . $e->getMessage())
+                                ->danger()
+                                ->send();
+                        }
+                    }),
+
                 Tables\Actions\EditAction::make(),
                 Tables\Actions\DeleteAction::make(),
+            ])
+            ->bulkActions([
+                Tables\Actions\BulkActionGroup::make([
+                    Tables\Actions\BulkAction::make('bulk_resend_email')
+                        ->label('Kirim Ulang Email Terpilih')
+                        ->icon('heroicon-o-envelope')
+                        ->color('info')
+                        ->requiresConfirmation()
+                        ->modalHeading('Kirim Ulang Email ke Semua Peserta Terpilih?')
+                        ->modalDescription('Email konfirmasi observasi akan dikirim ulang ke seluruh peserta yang Anda centang.')
+                        ->modalSubmitActionLabel('Ya, Kirim Semua')
+                        ->deselectRecordsAfterCompletion()
+                        ->action(function (Collection $records) {
+                            $sent = 0;
+                            $failed = 0;
+
+                            $records->loadMissing('screeningSetting');
+
+                            foreach ($records as $record) {
+                                if (empty($record->email)) {
+                                    $failed++;
+                                    continue;
+                                }
+
+                                try {
+                                    Mail::to($record->email)->send(new ScreeningConfirmationMail($record));
+                                    $sent++;
+                                } catch (\Throwable $e) {
+                                    $failed++;
+                                    Log::error("Gagal bulk kirim ulang email screening #{$record->id}: " . $e->getMessage());
+                                }
+                            }
+
+                            Notification::make()
+                                ->title("Selesai: {$sent} email terkirim" . ($failed > 0 ? ", {$failed} gagal." : '.'))
+                                ->color($failed > 0 ? 'warning' : 'success')
+                                ->send();
+                        }),
+
+                    Tables\Actions\DeleteBulkAction::make(),
+                ]),
             ]);
     }
 
@@ -207,14 +312,13 @@ class StudentScreeningResource extends Resource
         ];
     }
 
+    public static function canAccess(): bool
+    {
+        return auth()->user()?->canAccessJacosActivity() ?? false;
+    }
 
-public static function canAccess(): bool
-{
-    return auth()->user()?->canAccessJacosActivity() ?? false;
-}
-
-public static function canViewAny(): bool
-{
-    return static::canAccess();
-}
+    public static function canViewAny(): bool
+    {
+        return static::canAccess();
+    }
 }

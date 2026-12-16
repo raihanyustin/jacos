@@ -1,10 +1,21 @@
 <!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
 <head>
+    @includeIf('partials.gtm-head')
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TR3S39XZ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>News & Articles | Jakarta Cosmopolite Islamic School (JACOS)</title>
-    <meta name="description" content="Updated JACOS Articles, News, and Academic Forums from Jakarta Cosmopolite Islamic School (jacos.sch.id/news/).">
+    @include('partials.seo-meta', [
+        'seoTitle'       => 'News & Articles | Jakarta Cosmopolite Islamic School (JACOS)',
+        'seoDescription' => 'Latest academic forums, national leadership summits, official institutional milestones, and joyful campus stories from JACOS.',
+        'seoCanonical'   => url('/news'),
+    ])
     <link rel="icon" type="image/png" href="{{ asset('Asset/LOGO-JACOS.png') }}">
 
     <!-- 01. BRAND GUIDELINE TYPOGRAPHY (JACOS 2026) -->
@@ -133,6 +144,8 @@
 </head>
 <body class="selection:bg-jacos-gold selection:text-jacos-indigo">
     @includeIf('partials.gtm-body')
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TR3S39XZ"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <!-- ==========================================================================
          SECTION 1: NAVBAR (DENGAN DROPDOWN OPEN HOUSE & SCREENING SISWA)
@@ -158,7 +171,7 @@
 
                 <!-- Programs Dropdown -->
                 <div class="relative group">
-                    <a href="{{ url('/programs') }}" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors inline-flex items-center gap-1.5">
+                    <a href="{{ url('#') }}" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors inline-flex items-center gap-1.5">
                         <span data-i18n="nav.programs">Programs</span>
                         <i class="ph-bold ph-caret-down text-xs transition-transform duration-300 group-hover:rotate-180"></i>
                     </a>
@@ -355,23 +368,27 @@
                     $featImg = $featuredNews->image
                         ? (str_starts_with($featuredNews->image, 'http') || str_starts_with($featuredNews->image, 'Asset/') ? asset($featuredNews->image) : asset('storage/' . $featuredNews->image))
                         : 'https://jacos.sch.id/wp-content/uploads/2026/02/DSC9686-1536x864.jpg';
+                    $featAlt = !empty($featuredNews->image_alt) ? $featuredNews->image_alt : $featuredNews->title;
                     $featDate = $featuredNews->published_at
                         ? \Carbon\Carbon::parse($featuredNews->published_at)->format('F d, Y')
                         : 'February 21, 2026';
                     $featLink = !empty($featuredNews->external_url) ? $featuredNews->external_url : null;
+                    $featUrl  = $featuredNews->link_url;
+                    $featTags = is_array($featuredNews->tags) ? $featuredNews->tags : (is_string($featuredNews->tags) ? array_filter(array_map('trim', explode(',', $featuredNews->tags))) : []);
                 @endphp
 
                 <article id="news-article-featured"
                          data-category="{{ $featuredNews->category ?? 'summit' }}"
-                         data-redirect-url="{{ $featLink }}"
                          class="reveal-on-scroll rounded-[2rem] bg-gradient-to-br from-jacos-indigo via-jacos-indigo to-jacos-blue text-white shadow-editorial border-2 border-jacos-gold overflow-hidden grid grid-cols-1 lg:grid-cols-12 group">
                     
                     <!-- Left Image Column (7 cols) -->
                     <div class="lg:col-span-7 relative min-h-[320px] sm:min-h-[420px] overflow-hidden bg-slate-900">
                         <img data-article-image src="{{ $featImg }}" 
-                             alt="{{ $featuredNews->title }}" 
+                             alt="{{ $featAlt }}" 
                              class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                              onerror="this.src='https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&q=85'">
+                        <a href="{{ $featUrl }}" @if($featLink) target="_blank" rel="noopener noreferrer" @endif
+                           class="absolute inset-0 z-10" aria-hidden="true" tabindex="-1"></a>
                         <div class="absolute inset-0 bg-gradient-to-t from-jacos-indigo/90 via-transparent to-black/30 lg:bg-gradient-to-r lg:from-transparent lg:to-jacos-indigo/90"></div>
 
                         <div class="absolute top-5 left-5 flex flex-wrap items-center gap-2">
@@ -387,40 +404,34 @@
                             <div class="flex items-center gap-2.5 text-jacos-gold font-heading font-bold text-xs uppercase tracking-widest mb-3">
                                 <i class="ph-fill ph-calendar-blank text-base"></i>
                                 <time data-article-date datetime="{{ $featuredNews->published_at }}">{{ $featDate }}</time>
-                                @if(!empty($featuredNews->location))
-                                    <span>&bull;</span>
-                                    <span>{{ $featuredNews->location }}</span>
-                                @endif
                             </div>
 
                             <h2 data-article-title class="font-heading font-extrabold text-2xl sm:text-3xl text-white leading-snug group-hover:text-jacos-gold transition-colors">
-                                {{ $featuredNews->title }}
+                                <a href="{{ $featUrl }}" @if($featLink) target="_blank" rel="noopener noreferrer" @endif class="hover:underline decoration-jacos-gold underline-offset-4">{{ $featuredNews->title }}</a>
                             </h2>
 
                             <p data-article-excerpt class="font-body text-white/85 text-sm sm:text-base leading-relaxed mt-4">
                                 {{ $featuredNews->excerpt }}
                             </p>
 
-                            <div data-article-body class="hidden">
-                                {!! $featuredNews->body !!}
-                            </div>
+                            @if(count($featTags) > 0)
+                                <div class="mt-4 flex flex-wrap gap-1.5">
+                                    @foreach($featTags as $tag)
+                                        <span class="px-3 py-1 rounded-full bg-white/15 text-jacos-gold font-heading font-bold text-[11px]">
+                                            #{{ $tag }}
+                                        </span>
+                                    @endforeach
+                                </div>
+                            @endif
                         </div>
 
                         <!-- JIKA ADA LINK MAKA REDIRECT, JIKA TIDAK MAKA LIHAT LENGKAP BERITA -->
                         <div class="mt-8 pt-6 border-t border-white/15 flex flex-wrap items-center justify-between gap-4">
-                            @if($featLink)
-                                <a data-article-url href="{{ $featLink }}" target="_blank" rel="noopener noreferrer"
-                                   class="px-6 py-3.5 rounded-xl bg-jacos-gold hover:bg-jacos-goldLight1 text-jacos-indigo font-heading font-extrabold text-xs uppercase tracking-wider transition-all flex items-center gap-2 shadow-lg">
-                                    <span>Read More &raquo;</span>
-                                    <i class="ph-bold ph-arrow-up-right text-base"></i>
-                                </a>
-                            @else
-                                <button type="button" onclick="openArticleReader('news-article-featured')"
-                                        class="px-6 py-3.5 rounded-xl bg-jacos-gold hover:bg-jacos-goldLight1 text-jacos-indigo font-heading font-extrabold text-xs uppercase tracking-wider transition-all flex items-center gap-2 shadow-lg">
-                                    <span>Read More &raquo;</span>
-                                    <i class="ph-bold ph-book-open-text text-base"></i>
-                                </button>
-                            @endif
+                            <a data-article-url href="{{ $featUrl }}" @if($featLink) target="_blank" rel="noopener noreferrer" @endif
+                               class="px-6 py-3.5 rounded-xl bg-jacos-gold hover:bg-jacos-goldLight1 text-jacos-indigo font-heading font-extrabold text-xs uppercase tracking-wider transition-all flex items-center gap-2 shadow-lg">
+                                <span>Read More &raquo;</span>
+                                <i class="ph-bold {{ $featLink ? 'ph-arrow-up-right' : 'ph-book-open-text' }} text-base"></i>
+                            </a>
                         </div>
                     </div>
 
@@ -493,6 +504,7 @@
                             $artImg = $article->image
                                 ? (str_starts_with($article->image, 'http') || str_starts_with($article->image, 'Asset/') ? asset($article->image) : asset('storage/' . $article->image))
                                 : 'https://jacos.sch.id/wp-content/uploads/2026/02/DSC9686-1024x576.jpg';
+                            $artAlt = !empty($article->image_alt) ? $article->image_alt : $article->title;
                             $artDate = $article->published_at
                                 ? \Carbon\Carbon::parse($article->published_at)->format('F d, Y')
                                 : 'February 21, 2026';
@@ -500,20 +512,22 @@
                                 ? 'bg-jacos-indigo text-jacos-gold border border-jacos-gold/40'
                                 : 'bg-jacos-gold text-jacos-indigo';
                             $artLink = !empty($article->external_url) ? $article->external_url : null;
+                            $artUrl  = $article->link_url;
+                            $artTags = is_array($article->tags) ? $article->tags : (is_string($article->tags) ? array_filter(array_map('trim', explode(',', $article->tags))) : []);
                         @endphp
 
                         <article id="grid-article-{{ $article->id }}"
                                  data-category="{{ $article->category ?? 'summit' }}"
-                                 data-redirect-url="{{ $artLink }}"
                                  class="news-card-item reveal-on-scroll reveal-delay-100 bg-white rounded-[2rem] shadow-editorial border border-slate-100 hover:border-jacos-blue/50 overflow-hidden flex flex-col justify-between group transition-all duration-500 hover:-translate-y-2">
                             <div>
-                                <!-- Article Thumbnail -->
-                                <div class="relative h-60 overflow-hidden bg-slate-900 cursor-pointer"
-                                     @if($artLink) onclick="window.open('{{ $artLink }}', '_blank')" @else onclick="openArticleReader('grid-article-{{ $article->id }}')" @endif>
+                                <!-- Article Thumbnail dengan Alt Teks Gambar -->
+                                <div class="relative h-60 overflow-hidden bg-slate-900 cursor-pointer">
                                     <img data-article-image src="{{ $artImg }}" 
-                                         alt="{{ $article->title }}" 
+                                         alt="{{ $artAlt }}" 
                                          class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-110"
                                          onerror="this.src='https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80'">
+                                    <a href="{{ $artUrl }}" @if($artLink) target="_blank" rel="noopener noreferrer" @endif
+                                       class="absolute inset-0 z-10" aria-hidden="true" tabindex="-1"></a>
                                     <div class="absolute inset-0 bg-gradient-to-t from-jacos-indigo/85 via-transparent to-black/20"></div>
 
                                     <!-- Category Tag -->
@@ -533,35 +547,33 @@
                                 <!-- Article Card Content -->
                                 <div class="p-7 sm:p-8">
                                     <h3 data-article-title
-                                        @if($artLink) onclick="window.open('{{ $artLink }}', '_blank')" @else onclick="openArticleReader('grid-article-{{ $article->id }}')" @endif
                                         class="cursor-pointer font-heading font-extrabold text-xl text-jacos-indigo leading-snug group-hover:text-jacos-blue transition-colors line-clamp-3">
-                                        {{ $article->title }}
+                                        <a href="{{ $artUrl }}" @if($artLink) target="_blank" rel="noopener noreferrer" @endif>{{ $article->title }}</a>
                                     </h3>
 
                                     <p data-article-excerpt class="font-body text-slate-600 text-sm leading-relaxed mt-3.5 line-clamp-3">
                                         {{ $article->excerpt }}
                                     </p>
 
-                                    <div data-article-body class="hidden">
-                                        {!! $article->body !!}
-                                    </div>
+                                    @if(count($artTags) > 0)
+                                        <div class="mt-4 flex flex-wrap gap-1.5">
+                                            @foreach(array_slice($artTags, 0, 3) as $tag)
+                                                <span class="px-2.5 py-0.5 rounded-full bg-jacos-blue/10 text-jacos-blue font-heading font-bold text-[10px]">
+                                                    #{{ $tag }}
+                                                </span>
+                                            @endforeach
+                                        </div>
+                                    @endif
                                 </div>
                             </div>
 
-                            <!-- Card Footer Action: Jika Ada Link Maka Redirect, Jika Tidak Maka Buka Modal Berita Lengkap -->
+                            <!-- Card Footer Action -->
                             <div class="px-7 pb-7 sm:px-8 sm:pb-8 pt-2 flex items-center justify-between border-t border-slate-100 mt-2">
-                                @if($artLink)
-                                    <a data-article-url href="{{ $artLink }}" target="_blank" rel="noopener noreferrer"
+                                <a data-article-url href="{{ $artUrl }}" @if($artLink) target="_blank" rel="noopener noreferrer" @endif
                                        class="font-heading font-extrabold text-xs uppercase tracking-wider text-jacos-blue hover:text-jacos-indigo flex items-center gap-1.5 py-2 transition-colors">
                                         <span>Read More &raquo;</span>
-                                        <i class="ph-bold ph-arrow-up-right text-sm"></i>
+                                        @if($artLink)<i class="ph-bold ph-arrow-up-right text-sm"></i>@endif
                                     </a>
-                                @else
-                                    <button type="button" onclick="openArticleReader('grid-article-{{ $article->id }}')"
-                                            class="font-heading font-extrabold text-xs uppercase tracking-wider text-jacos-blue hover:text-jacos-indigo flex items-center gap-1.5 py-2 transition-colors">
-                                        <span>Read More &raquo;</span>
-                                    </button>
-                                @endif
                             </div>
                         </article>
                     @endforeach
@@ -633,41 +645,6 @@
     </section>
 
     <!-- ==========================================================================
-         SECTION 5: FULL ARTICLE READER MODAL
-         ========================================================================== -->
-    <div id="article-reader-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-jacos-indigo/80 backdrop-blur-sm p-4 overflow-y-auto">
-        <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border-2 border-jacos-gold my-auto">
-            
-            <div class="relative h-64 sm:h-72 bg-slate-900 shrink-0">
-                <img id="reader-modal-image" src="" alt="Article Cover" class="w-full h-full object-cover object-center">
-                <div class="absolute inset-0 bg-gradient-to-t from-jacos-indigo via-jacos-indigo/50 to-black/30"></div>
-
-                <button type="button" onclick="closeArticleReader()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/50 hover:bg-jacos-gold text-white hover:text-jacos-indigo flex items-center justify-center transition-colors">
-                    <i class="ph-bold ph-x text-lg"></i>
-                </button>
-
-                <div class="absolute bottom-5 left-6 right-6 text-white">
-                    <div class="flex flex-wrap items-center gap-3 mb-2">
-                        <span id="reader-modal-badge" class="px-3 py-1 rounded-full bg-jacos-gold text-jacos-indigo font-heading font-extrabold text-[11px] uppercase tracking-wider"></span>
-                        <span id="reader-modal-date" class="text-xs font-heading font-semibold text-jacos-goldLight2"></span>
-                    </div>
-                    <h3 id="reader-modal-title" class="font-heading font-extrabold text-xl sm:text-2xl leading-snug"></h3>
-                </div>
-            </div>
-
-            <div id="reader-modal-body" class="p-6 sm:p-9 overflow-y-auto space-y-4 text-slate-700 text-sm sm:text-base leading-relaxed">
-            </div>
-
-            <div class="px-6 py-4 sm:px-9 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-end gap-4 shrink-0">
-                <button type="button" onclick="closeArticleReader()" class="px-5 py-2.5 rounded-xl bg-jacos-indigo hover:bg-jacos-blue text-white font-heading font-extrabold text-xs uppercase tracking-wider transition-colors">
-                    Close Article
-                </button>
-            </div>
-
-        </div>
-    </div>
-
-    <!-- ==========================================================================
          SECTION 6: OFFICIAL FOOTER
          ========================================================================== -->
     <footer id="footer-contact" class="bg-jacos-blue text-white pt-20 pb-12 border-t-4 border-jacos-gold">
@@ -690,7 +667,7 @@
                         <i class="ph-fill ph-whatsapp-logo text-xl"></i>
                         <span>WhatsApp Admissions</span>
                     </a>
-                    <a href="{{ url('/programs') }}" class="px-6 py-3.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-heading font-bold text-sm uppercase tracking-wider transition-all">
+                    <a href="{{ url('#') }}" class="px-6 py-3.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-heading font-bold text-sm uppercase tracking-wider transition-all">
                         Explore Programs
                     </a>
                 </div>
@@ -731,7 +708,7 @@
                     <h4 class="font-heading font-bold text-xs uppercase tracking-[0.2em] text-jacos-gold">Navigation</h4>
                     <ul class="space-y-2.5 text-sm text-white/80">
                         <li><a href="{{ url('/') }}" class="hover:text-jacos-gold transition-colors">Home</a></li>
-                        <li><a href="{{ url('/programs') }}" class="hover:text-jacos-gold transition-colors">Programs</a></li>
+                        <li><a href="{{ url('#') }}" class="hover:text-jacos-gold transition-colors">Programs</a></li>
                         <li><a href="{{ url('/news') }}" class="text-jacos-gold font-semibold">News</a></li>
                         <li><a href="{{ url('/news/all') }}" class="hover:text-jacos-gold transition-colors">All News</a></li>
                         <li><a href="{{ url('/career') }}" class="hover:text-jacos-gold transition-colors">Career</a></li>
@@ -745,15 +722,10 @@
                         @if(isset($articles) && $articles->count() > 0)
                             @foreach($articles->take(4) as $recent)
                                 <li>
-                                    @if(!empty($recent->external_url))
-                                        <a href="{{ $recent->external_url }}" target="_blank" rel="noopener noreferrer" class="hover:text-jacos-gold transition-colors line-clamp-1">
-                                            {{ $recent->title }}
-                                        </a>
-                                    @else
-                                        <a href="#updated-jacos-articles" onclick="openArticleReader('grid-article-{{ $recent->id }}')" class="hover:text-jacos-gold transition-colors line-clamp-1">
-                                            {{ $recent->title }}
-                                        </a>
-                                    @endif
+                                    @php $recentLink = $recent->link_url; @endphp
+                                    <a href="{{ $recentLink }}" @if($recent->has_redirect) target="_blank" rel="noopener noreferrer" @endif class="hover:text-jacos-gold transition-colors line-clamp-1">
+                                        {{ $recent->title }}
+                                    </a>
                                 </li>
                             @endforeach
                         @endif
@@ -869,40 +841,6 @@
             if (emptyState) {
                 emptyState.classList.toggle('hidden', visibleCount > 0);
             }
-        }
-
-        // JIKA ARTIKEL MEMILIKI LINK REDIRECT MAKA LANGSUNG REDIRECT, JIKA TIDAK BUKA MODAL BERITA LENGKAP
-        function openArticleReader(articleId) {
-            const articleEl = document.getElementById(articleId);
-            if (!articleEl) return;
-
-            const redirectUrl = (articleEl.getAttribute('data-redirect-url') || '').trim();
-            if (redirectUrl !== '') {
-                window.open(redirectUrl, '_blank', 'noopener,noreferrer');
-                return;
-            }
-
-            const imgSrc = articleEl.querySelector('[data-article-image]')?.getAttribute('src') || '';
-            const badgeText = articleEl.querySelector('[data-article-badge]')?.textContent.trim() || 'News & Articles';
-            const dateText = articleEl.querySelector('[data-article-date]')?.textContent.trim() || '';
-            const titleText = articleEl.querySelector('[data-article-title]')?.textContent.trim() || '';
-            const bodyHtml = articleEl.querySelector('[data-article-body]')?.innerHTML || '';
-
-            document.getElementById('reader-modal-image').src = imgSrc;
-            document.getElementById('reader-modal-badge').textContent = badgeText;
-            document.getElementById('reader-modal-date').textContent = dateText;
-            document.getElementById('reader-modal-title').textContent = titleText;
-            document.getElementById('reader-modal-body').innerHTML = bodyHtml;
-
-            const modal = document.getElementById('article-reader-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeArticleReader() {
-            const modal = document.getElementById('article-reader-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
         }
 
         function initSmoothScrollReveal() {
