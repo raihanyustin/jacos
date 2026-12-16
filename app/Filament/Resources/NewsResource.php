@@ -106,6 +106,7 @@ class NewsResource extends Resource
                 Forms\Components\FileUpload::make('image')
                     ->label('Gambar Utama Berita')
                     ->image()
+                    ->maxSize(5120) // 5 MB; file lebih besar ditolak dengan pesan error, bukan gagal diam-diam
                     ->directory('news')
                     ->columnSpanFull(),
 
