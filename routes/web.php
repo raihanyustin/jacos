@@ -124,12 +124,10 @@ Route::get('/celebrating-individuality', function (Request $request) {
 })->name('individuality');
 Route::get('/CelebratingIndividuality', fn () => redirect()->route('individuality'));
 
-Route::get('/programs', function () {
-    jacos_track_page('Programs', '/programs');
-    $programs = Program::orderBy('sort_order')->get();
-    return view('programs', compact('programs'));
-})->name('programs');
-Route::get('/Programs', fn () => redirect()->route('programs'));
+// Halaman Programs lama sudah diganti menu dropdown Preschool & Primary.
+// URL lama (termasuk yang sudah terindeks Google) diarahkan permanen ke bagian jenjang di homepage.
+Route::get('/programs', fn () => redirect()->to(url('/') . '#welcome-jacos', 301))->name('programs');
+Route::get('/Programs', fn () => redirect()->to(url('/') . '#welcome-jacos', 301));
 
 Route::get('/news', function () {
     jacos_track_page('News', '/news');
