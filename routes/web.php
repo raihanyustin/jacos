@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use App\Http\Controllers\NewsArticleController;
+use App\Http\Controllers\SitemapController;
 use App\Mail\OpenHouseTicketMail;
 use App\Mail\ScreeningConfirmationMail;
 use App\Models\IndividualityProfile;
@@ -578,3 +579,6 @@ Route::get('/news/{news:slug}', [NewsArticleController::class, 'show'])
 
 Route::get('/sitemap-articles.xml', [NewsArticleController::class, 'sitemap'])
     ->name('sitemap.articles');
+
+Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
+Route::get('/sitemap-pages.xml', [SitemapController::class, 'pages'])->name('sitemap.pages');
