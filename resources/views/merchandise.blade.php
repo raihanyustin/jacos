@@ -10,8 +10,11 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Official Merchandise | Jakarta Cosmopolite Islamic School (JACOS)</title>
-    <meta name="description" content="Shop official JACOS Merchandise: T-Shirts, Hoodies, Sweaters, Caps, and Stickers. Direct link to our official E-Commerce store.">
+    @include('partials.seo-meta', [
+        'seoTitle' => 'Official Merchandise | Jakarta Cosmopolite Islamic School (JACOS)',
+        'seoDescription' => 'Shop official JACOS Merchandise: T-Shirts, Hoodies, Sweaters, Caps, and Stickers. Direct link to our official E-Commerce store.',
+        'seoCanonical' => url('/merchandise'),
+    ])
     <link rel="icon" type="image/png" href="{{ asset('Asset/LOGO-JACOS.png') }}">
 
     <!-- Fonts: Montserrat, Inter & IBM Plex Sans Arabic -->

@@ -10,8 +10,11 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jakarta Cosmopolite Islamic School (JACOS) | World Class Islamic School</title>
-    <meta name="description" content="Jakarta Cosmopolite Islamic School (JACOS) - Giving Birth to a Globally Competitive Islamic Generation. Preschool, Kindergarten, and Primary School in East Jakarta.">
+    @include('partials.seo-meta', [
+        'seoTitle' => 'Jakarta Cosmopolite Islamic School (JACOS) | World Class Islamic School',
+        'seoDescription' => 'Jakarta Cosmopolite Islamic School (JACOS) - Giving Birth to a Globally Competitive Islamic Generation. Preschool, Kindergarten, and Primary School in East Jakarta.',
+        'seoCanonical' => url('/'),
+    ])
     <link rel="icon" type="image/png" href="{{ asset('Asset/LOGO-JACOS.png') }}">
 
     <!-- ==========================================================================
@@ -678,9 +681,9 @@
                     Welcome to JACOS
                 </div>
 
-                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-4xl text-jacos-blue leading-[1.15]">
+                <h1 class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-4xl text-jacos-blue leading-[1.15]">
                     Jakarta Cosmopolite Islamic School
-                </h2>
+                </h1>
 
                 <p class="font-heading font-bold text-xs sm:text-sm uppercase tracking-widest text-jacos-indigoLight1 mt-4">
                     Nurturing Faith &bull; Building Character &bull; Inspiring Joyful Learning
@@ -695,7 +698,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
 
     <!-- CARD 1: PRESCHOOL & KINDERGARTEN -->
-    <div id="stage-card-early" class="jacos-stage-card jacos-stage-perspective reveal-on-scroll reveal-delay-100 h-[500px] sm:h-[540px]">
+    <div id="stage-card-early" class="jacos-stage-card jacos-stage-perspective reveal-on-scroll reveal-delay-100 h-[580px] sm:h-[600px]">
         <div class="jacos-stage-inner shadow-editorial rounded-[2.25rem]">
 
             <!-- SISI DEPAN: hanya tombol Learn More yang membalik kartu -->
@@ -706,11 +709,11 @@
                 <div class="absolute inset-0 bg-gradient-to-t from-jacos-indigo via-jacos-indigo/55 to-black/30"></div>
 
                 <div class="relative z-10 flex items-center justify-between gap-4">
-                    <span class="px-4 py-2 rounded-full bg-jacos-gold text-jacos-indigo font-heading font-extrabold text-xs uppercase tracking-wider shadow">
+                    <span class="px-3 sm:px-4 py-2 rounded-full bg-jacos-gold text-jacos-indigo font-heading font-extrabold text-[11px] sm:text-xs uppercase tracking-wider shadow whitespace-nowrap">
                         AGES 2.5 – 6 YEARS
                     </span>
                     <a href="https://jacos.sch.id/preschool-kindergarten"
-                         class="px-5 py-2.5 rounded-full bg-white/20 hover:bg-jacos-gold hover:text-jacos-indigo backdrop-blur-md border border-white/40 text-white font-heading font-bold text-xs sm:text-sm inline-flex items-center gap-2 transition-all cursor-pointer shadow-lg">
+                         class="px-4 sm:px-5 py-2.5 rounded-full bg-white/20 hover:bg-jacos-gold hover:text-jacos-indigo backdrop-blur-md border border-white/40 text-white font-heading font-bold text-xs sm:text-sm inline-flex items-center gap-2 transition-all cursor-pointer shadow-lg whitespace-nowrap">
                         <span>Learn more</span>
                         <i class="ph-bold ph-arrow-right text-base"></i>
                     </a>
@@ -729,13 +732,17 @@
                     <div class="mt-6 pt-4 border-t border-white/20 text-jacos-gold font-heading font-extrabold text-xs uppercase tracking-widest">
                         PRESCHOOL (P1–P2) &bull; KINDERGARTEN (K1–K2)
                     </div>
+                    <a href="{{ url('/kindergarten-admissions') }}"
+                       class="mt-5 w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-jacos-gold hover:bg-white text-jacos-indigo font-heading font-extrabold text-sm sm:text-base shadow-lg transition-colors">
+                        Apply Now
+                    </a>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- CARD 2: PRIMARY SCHOOL -->
-    <div id="stage-card-primary" class="jacos-stage-card jacos-stage-perspective reveal-on-scroll reveal-delay-200 h-[500px] sm:h-[540px]">
+    <div id="stage-card-primary" class="jacos-stage-card jacos-stage-perspective reveal-on-scroll reveal-delay-200 h-[580px] sm:h-[600px]">
         <div class="jacos-stage-inner shadow-editorial rounded-[2.25rem]">
 
             <!-- SISI DEPAN: hanya tombol Learn More yang membalik kartu -->
@@ -746,11 +753,11 @@
                 <div class="absolute inset-0 bg-gradient-to-t from-jacos-indigo via-jacos-indigo/55 to-black/30"></div>
 
                 <div class="relative z-10 flex items-center justify-between gap-4">
-                    <span class="px-4 py-2 rounded-full bg-jacos-gold text-jacos-indigo font-heading font-extrabold text-xs uppercase tracking-wider shadow">
+                    <span class="px-3 sm:px-4 py-2 rounded-full bg-jacos-gold text-jacos-indigo font-heading font-extrabold text-[11px] sm:text-xs uppercase tracking-wider shadow whitespace-nowrap">
                         AGES 6 – 12 YEARS
                     </span>
                     <a href="https://jacos.sch.id/primary-school"
-                        class="px-5 py-2.5 rounded-full bg-white/20 hover:bg-jacos-gold hover:text-jacos-indigo backdrop-blur-md border border-white/40 text-white font-heading font-bold text-xs sm:text-sm inline-flex items-center gap-2 transition-all cursor-pointer shadow-lg">
+                        class="px-4 sm:px-5 py-2.5 rounded-full bg-white/20 hover:bg-jacos-gold hover:text-jacos-indigo backdrop-blur-md border border-white/40 text-white font-heading font-bold text-xs sm:text-sm inline-flex items-center gap-2 transition-all cursor-pointer shadow-lg whitespace-nowrap">
                         <span>Learn more</span>
                         <i class="ph-bold ph-arrow-right text-base"></i>
                     </a>
@@ -769,6 +776,10 @@
                     <div class="mt-6 pt-4 border-t border-white/20 text-jacos-gold font-heading font-extrabold text-xs uppercase tracking-widest">
                         PRIMARY GRADES 1 – 6 &bull; INTERNATIONAL CURRICULUM
                     </div>
+                    <a href="{{ url('/primary-admissions') }}"
+                       class="mt-5 w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-jacos-blue hover:bg-white hover:text-jacos-indigo text-white font-heading font-extrabold text-sm sm:text-base shadow-lg border border-white/30 transition-colors">
+                        Apply Now
+                    </a>
                 </div>
             </div>
         </div>
@@ -981,12 +992,12 @@
 </div>
 
             <!-- 4.4 VISION & MISSION SUB-SECTION -->
-            <div class="reveal-on-scroll mt-16 lg:mt-20 rounded-[2rem] bg-gradient-to-br from-jacos-indigo via-jacos-indigo to-jacos-blue p-8 sm:p-12 lg:p-14 text-white shadow-editorial border-2 border-jacos-gold/60 relative overflow-hidden">
+            <div class="reveal-on-scroll mt-16 lg:mt-20 rounded-[2rem] bg-gradient-to-br from-jacos-indigo via-jacos-indigo to-jacos-blue p-5 sm:p-12 lg:p-14 text-white shadow-editorial border-2 border-jacos-gold/60 relative overflow-hidden">
                 <div class="absolute -right-16 -bottom-16 w-80 h-80 rounded-full bg-white/5 blur-2xl pointer-events-none"></div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10">
                     
-                    <div class="lg:col-span-5 bg-white/10 backdrop-blur-md rounded-3xl p-7 sm:p-9 border border-white/20">
+                    <div class="lg:col-span-5 bg-white/10 backdrop-blur-md rounded-3xl p-6 sm:p-9 border border-white/20">
                         <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-jacos-gold text-jacos-indigo font-heading font-extrabold text-xs uppercase tracking-widest mb-4">
                             <i class="ph-fill ph-eye text-sm"></i>
                             <span>Our Vision</span>
@@ -997,7 +1008,7 @@
                         <p class="text-white/90 text-sm sm:text-base leading-relaxed mt-4">
                             To become a world class Islamic educational institution that nurtures noble character (<em>Akhlaqul Karimah</em>), spiritual depth rooted in the Qur'an and Sunnah, academic and STEAM excellence, and cosmopolitan leadership.
                         </p>
-                        <div class="mt-6 pt-5 border-t border-white/15 flex items-center gap-3 text-xs font-heading font-bold uppercase tracking-widest text-jacos-goldLight1">
+                        <div class="mt-6 pt-5 border-t border-white/15 flex flex-wrap items-center gap-x-2 sm:gap-x-3 gap-y-1 text-[11px] sm:text-xs font-heading font-bold uppercase tracking-wider sm:tracking-widest text-jacos-goldLight1">
                             <span>Progressive</span>
                             <span>&bull;</span>
                             <span>Islamic</span>

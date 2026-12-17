@@ -10,8 +10,11 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Celebrating Individuality | Jakarta Cosmopolite Islamic School (JACOS)</title>
-    <meta name="description" content="We value and celebrate the unique potential of every student and educator at Jakarta Cosmopolite Islamic School (JACOS).">
+    @include('partials.seo-meta', [
+        'seoTitle' => 'Celebrating Individuality | Jakarta Cosmopolite Islamic School (JACOS)',
+        'seoDescription' => 'We value and celebrate the unique potential of every student and educator at Jakarta Cosmopolite Islamic School (JACOS).',
+        'seoCanonical' => url('/celebrating-individuality'),
+    ])
     <link rel="icon" type="image/png" href="{{ asset('Asset/LOGO-JACOS.png') }}">
 
     <!-- ==========================================================================

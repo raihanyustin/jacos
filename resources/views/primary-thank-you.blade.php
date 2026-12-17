@@ -24,7 +24,12 @@
       })();
     </script>
     
-    <title>Thank You — Primary School Admissions | JACOS</title>
+    @include('partials.seo-meta', [
+        'seoTitle' => 'Thank You — Primary School Admissions | JACOS',
+        'seoDescription' => 'Thank you for your interest in JACOS Primary School. Our admissions team will contact you shortly.',
+        'seoCanonical' => url('/primary-thank-you'),
+        'seoRobots' => 'noindex, nofollow',
+    ])
     <link rel="icon" type="image/png" href="{{ asset('Asset/LOGO-JACOS.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
