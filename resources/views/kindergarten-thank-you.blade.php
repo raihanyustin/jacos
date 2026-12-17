@@ -11,6 +11,17 @@
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
     </script>
+    <script>
+      // Data pelanggan Meta (hash SHA-256) dari form admissions, dikirim sekali lalu dihapus.
+      (function () {
+        try {
+          var raw = sessionStorage.getItem('jacos_meta_ud');
+          if (!raw) return;
+          sessionStorage.removeItem('jacos_meta_ud');
+          window.dataLayer.push({ event: 'jacos_lead_userdata', meta_ud: JSON.parse(raw) });
+        } catch (e) {}
+      })();
+    </script>
     
     <title>Thank You — Preschool &amp; Kindergarten Admissions | JACOS</title>
     <link rel="icon" type="image/png" href="{{ asset('Asset/LOGO-JACOS.png') }}">
