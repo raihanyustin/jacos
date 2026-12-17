@@ -779,5 +779,6 @@
     sendButton.addEventListener('mouseleave', () => sendButton.style.backgroundColor = '#ffd225');
  })();
 </script>
+@include('partials.wa-float', ['waText' => "Assalamu'alaikum JACOS, saya ingin bertanya mengenai Primary School."])
 </body>
 </html>

@@ -2282,5 +2282,6 @@
         window.onYouTubeIframeAPIReady = initJacosHeroYouTube;
     </script>
     @include('partials.trilingual')
+@include('partials.wa-float')
 </body>
 </html>

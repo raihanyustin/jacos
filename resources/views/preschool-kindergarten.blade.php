@@ -2804,25 +2804,6 @@
       color: rgba(255, 255, 255, 0.6);
     }
 
-    /* WhatsApp melayang */
-    .wa-mengambang {
-      position: fixed;
-      right: 20px;
-      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
-      z-index: 30;
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      background: #25D366;
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-size: 1.6rem;
-      text-decoration: none;
-      box-shadow: 0 10px 24px rgba(37, 211, 102, 0.45);
-      animation: denyut 2.4s ease-in-out infinite;
-    }
-
     /* ================= VISUAL FOTO ================= */
     .logo img {
       height: 46px;
@@ -5586,8 +5567,6 @@
     </div>
   </footer>
 
-  <a class="wa-mengambang" href="https://wa.me/6282140000477" target="_blank" rel="noopener"
-    aria-label="Chat with Admissions on WhatsApp">💬</a>
 
   <script>
     // 1. Hero headline animation: each word rises in turn
@@ -7431,6 +7410,7 @@
       }, { passive: true });
     })();
   </script>
+@include('partials.wa-float', ['waText' => "Assalamu'alaikum JACOS, saya ingin bertanya mengenai Preschool & Kindergarten."])
 </body>
 
 </html>

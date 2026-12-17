@@ -2806,55 +2806,6 @@
       color: rgba(255, 255, 255, 0.6);
     }
 
-    /* WhatsApp melayang */
-    /* Sama dengan tombol .fab di jacos.sch.id */
-    .wa-mengambang {
-      position: fixed;
-      right: 24px;
-      bottom: calc(24px + env(safe-area-inset-bottom, 0px));
-      z-index: 60;
-      width: 92px;
-      height: 92px;
-      border-radius: 50%;
-      background: #fff;
-      border: 2px solid var(--kuning);
-      display: grid;
-      place-items: center;
-      text-decoration: none;
-      box-shadow: 0 15px 35px rgba(47, 49, 129, 0.22);
-      transition: transform 0.25s ease;
-    }
-    .wa-mengambang:hover { transform: scale(1.06); }
-    .wa-mengambang i {
-      display: grid;
-      place-items: center;
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      background: var(--kuning);
-      color: var(--navy);
-      margin-top: -8px;
-    }
-    .wa-mengambang i svg { width: 32px; height: 32px; }
-    .wa-mengambang span {
-      position: absolute;
-      bottom: 10px;
-      font-family: var(--judul);
-      font-size: 7.5px;
-      font-weight: 800;
-      color: var(--navy);
-      white-space: nowrap;
-    }
-    @media (max-width: 980px) {
-      .wa-mengambang { width: 68px; height: 68px; }
-      .wa-mengambang i { width: 48px; height: 48px; margin-top: 0; }
-      .wa-mengambang i svg { width: 26px; height: 26px; }
-      .wa-mengambang span { display: none; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .wa-mengambang { transition: none; }
-      .wa-mengambang:hover { transform: none; }
-    }
 
     /* ================= VISUAL FOTO ================= */
     .logo img {
@@ -6041,11 +5992,6 @@
     </div>
   </footer>
 
-  <a class="wa-mengambang" href="https://wa.me/6282140000477?text=Assalamu%27alaikum%20JACOS%2C%20saya%20ingin%20bertanya%20mengenai%20Primary%20School." target="_blank" rel="noopener"
-    aria-label="Chat with Admissions on WhatsApp">
-    <i aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm5.82 14.01c-.25.69-1.44 1.32-1.99 1.36-.51.05-.99.24-3.33-.69-2.82-1.11-4.6-3.99-4.74-4.18-.14-.18-1.13-1.5-1.13-2.86 0-1.36.71-2.03.97-2.31.25-.28.55-.35.74-.35l.53.01c.17.01.4-.06.62.48.25.6.83 2.06.9 2.21.07.15.12.32.02.51-.09.18-.14.3-.28.46-.14.16-.29.36-.42.48-.14.14-.28.29-.12.57.16.28.72 1.19 1.55 1.93 1.07.95 1.96 1.25 2.24 1.39.28.14.44.12.6-.07.16-.18.69-.81.88-1.09.18-.28.37-.23.62-.14.25.09 1.6.76 1.88.9.28.14.46.21.53.32.07.12.07.67-.18 1.36Z"/></svg></i>
-    <span>CHAT US</span>
-  </a>
 
   <script>
     // 1. Hero headline animation
@@ -6886,6 +6832,7 @@
         });
     </script>
   @includeIf('partials.trilingual')
+@include('partials.wa-float', ['waText' => "Assalamu'alaikum JACOS, saya ingin bertanya mengenai Primary School."])
 </body>
 
 </html>

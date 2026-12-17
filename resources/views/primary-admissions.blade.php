@@ -1196,5 +1196,6 @@ html, body, :host, .jacos-page {
     goTo(0, false);
  })();
 </script>
+@include('partials.wa-float', ['waText' => "Assalamu'alaikum JACOS, saya ingin bertanya mengenai Primary School."])
 </body>
 </html>
