@@ -931,11 +931,40 @@
             const data = await res.json();
             if (!data.ok) throw new Error(data.error || 'Submit failed');
             clearDraft();
+            await saveMetaUserData(fd);
             window.location.href = new URL(CONFIG.THANKS_URL, window.location.href).href;
         } catch (err) {
             console.error(err);
             showSubmitError('Sorry, the form could not be sent. Please check your internet connection and try again.');
             setSubmitting(false);
+        }
+    }
+
+    /* ---------- META: data pelanggan (hash SHA-256) untuk halaman thank-you ---------- */
+    async function sha256Hex(text) {
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+        return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    // Hanya data orang tua. Yang disimpan cuma hash, bukan data mentah.
+    async function saveMetaUserData(fd) {
+        try {
+            const email = (fd.get('email') || '').toString().trim().toLowerCase();
+            const phone = waDigits() ? '62' + waDigits() : '';
+            const firstName = ((fd.get('parentName') || '').toString().trim().split(/\s+/)[0] || '').toLowerCase();
+            const ud = {};
+            if (email) ud.em = await sha256Hex(email);
+            if (phone) ud.ph = await sha256Hex(phone);
+            if (firstName) ud.fn = await sha256Hex(firstName);
+            if (!Object.keys(ud).length) return;
+            // Cookie (bukan sessionStorage) supaya tetap terbaca kalau form dibuka di www.jacos.sch.id,
+            // karena halaman thank-you selalu di jacos.sch.id. Berlaku maks. 10 menit.
+            const domain = /(^|\.)jacos\.sch\.id$/.test(location.hostname) ? '; domain=.jacos.sch.id' : '';
+            document.cookie = 'jacos_meta_ud=' + encodeURIComponent(JSON.stringify(ud))
+                + '; path=/; max-age=600; samesite=lax' + (location.protocol === 'https:' ? '; secure' : '') + domain;
+        } catch (err) {
+            // Jangan sampai menghalangi redirect ke halaman thank-you.
+            console.warn(err);
         }
     }
 
