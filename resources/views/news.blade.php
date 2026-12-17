@@ -860,5 +860,6 @@
         window.addEventListener('DOMContentLoaded', initSmoothScrollReveal);
     </script>
     @includeIf('partials.trilingual')
+@include('partials.wa-float')
 </body>
 </html>

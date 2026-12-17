@@ -654,5 +654,6 @@
 </script>
 
     @includeIf('partials.trilingual')
+@include('partials.wa-float', ['waText' => "Assalamu'alaikum JACOS, saya ingin bertanya mengenai Open House."])
 </body>
 </html>

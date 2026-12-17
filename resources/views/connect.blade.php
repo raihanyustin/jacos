@@ -2499,5 +2499,6 @@ document.addEventListener("click", function(event) {
 });
 </script>
 
+@include('partials.wa-float')
 </body>
 </html>

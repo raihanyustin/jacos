@@ -652,5 +652,6 @@
     </script>
 
     @includeIf('partials.trilingual')
+@include('partials.wa-float')
 </body>
 </html>

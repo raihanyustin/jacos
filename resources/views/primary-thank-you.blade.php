@@ -144,5 +144,6 @@
         }
     })();
 </script>
+@include('partials.wa-float')
 </body>
 </html>
