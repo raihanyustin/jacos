@@ -123,7 +123,7 @@
 
                 <!-- Programs Dropdown -->
                 <div class="relative group">
-                    <a href="{{ url('/programs') }}" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors inline-flex items-center gap-1.5">
+                    <a href="{{ url('#') }}" class="nav-item nav-link-underlined text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors inline-flex items-center gap-1.5">
                         <span data-i18n="nav.programs">Programs</span>
                         <i class="ph-bold ph-caret-down text-xs transition-transform duration-300 group-hover:rotate-180"></i>
                     </a>

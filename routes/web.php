@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use App\Http\Controllers\NewsArticleController;
+use App\Http\Controllers\SitemapController;
 use App\Mail\OpenHouseTicketMail;
 use App\Mail\ScreeningConfirmationMail;
 use App\Models\IndividualityProfile;
@@ -124,12 +125,10 @@ Route::get('/celebrating-individuality', function (Request $request) {
 })->name('individuality');
 Route::get('/CelebratingIndividuality', fn () => redirect()->route('individuality'));
 
-Route::get('/programs', function () {
-    jacos_track_page('Programs', '/programs');
-    $programs = Program::orderBy('sort_order')->get();
-    return view('programs', compact('programs'));
-})->name('programs');
-Route::get('/Programs', fn () => redirect()->route('programs'));
+// Halaman Programs lama sudah diganti menu dropdown Preschool & Primary.
+// URL lama (termasuk yang sudah terindeks Google) diarahkan permanen ke bagian jenjang di homepage.
+Route::get('/programs', fn () => redirect()->to(url('/') . '#welcome-jacos', 301))->name('programs');
+Route::get('/Programs', fn () => redirect()->to(url('/') . '#welcome-jacos', 301));
 
 Route::get('/news', function () {
     jacos_track_page('News', '/news');
@@ -580,3 +579,6 @@ Route::get('/news/{news:slug}', [NewsArticleController::class, 'show'])
 
 Route::get('/sitemap-articles.xml', [NewsArticleController::class, 'sitemap'])
     ->name('sitemap.articles');
+
+Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
+Route::get('/sitemap-pages.xml', [SitemapController::class, 'pages'])->name('sitemap.pages');

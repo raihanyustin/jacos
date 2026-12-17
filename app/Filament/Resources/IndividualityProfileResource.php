@@ -52,6 +52,7 @@ class IndividualityProfileResource extends Resource
                     ->label('Photo 1:1 (Square)')
                     ->required()
                     ->image()
+                    ->maxSize(5120) // 5 MB; file lebih besar ditolak dengan pesan error, bukan gagal diam-diam
                     ->imageEditor()
                     ->imageEditorAspectRatios(['1:1'])
                     ->imageCropAspectRatio('1:1')

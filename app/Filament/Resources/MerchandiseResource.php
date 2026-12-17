@@ -81,6 +81,7 @@ class MerchandiseResource extends Resource
                         Forms\Components\FileUpload::make('image')
                             ->label('Foto Produk (Wajib Square 1:1 — Bisa Lebih dari 1 Foto)')
                             ->image()
+                            ->maxSize(5120) // 5 MB; file lebih besar ditolak dengan pesan error, bukan gagal diam-diam
                             ->multiple()
                             ->reorderable()
                             ->appendFiles()

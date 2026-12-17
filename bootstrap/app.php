@@ -17,10 +17,4 @@ $app = Application::configure(basePath: dirname(__DIR__))
         //
     })->create();
 
-if (isset($_ENV['VERCEL']) || isset($_SERVER['VERCEL']) || env('VERCEL')) {
-    $app->useStoragePath('/tmp/storage');
-}
-
 return $app;
-
-    

@@ -109,6 +109,7 @@ class EditProfilePage extends BaseEditProfile
                         FileUpload::make('custom_avatar')
                             ->label('Atau Upload Foto Profil Kustom Baru')
                             ->image()
+                            ->maxSize(5120) // 5 MB; file lebih besar ditolak dengan pesan error, bukan gagal diam-diam
                             ->avatar()
                             ->imageEditor()
                             ->directory('admin-avatars')

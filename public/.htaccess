@@ -5,6 +5,10 @@
 
     RewriteEngine On
 
+    # Redirect www ke domain utama (path & query string/UTM ikut terbawa)
+    RewriteCond %{HTTP_HOST} ^www\.jacos\.sch\.id$ [NC]
+    RewriteRule ^ https://jacos.sch.id%{REQUEST_URI} [L,R=301]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]

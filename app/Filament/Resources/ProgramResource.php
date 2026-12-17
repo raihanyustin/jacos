@@ -60,6 +60,7 @@ class ProgramResource extends Resource
                     ->columnSpanFull(),
                 Forms\Components\FileUpload::make('image')
                     ->image()
+                    ->maxSize(5120) // 5 MB; file lebih besar ditolak dengan pesan error, bukan gagal diam-diam
                     ->directory('programs')
                     ->helperText('Ukuran rekomendasi: 800x500 px')
                     ->columnSpanFull(),

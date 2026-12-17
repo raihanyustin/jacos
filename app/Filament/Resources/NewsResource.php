@@ -20,7 +20,6 @@ use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Support\Str;
-use RalphJSmit\Filament\SEO\SEO;
 
 class NewsResource extends Resource
 {
@@ -107,6 +106,7 @@ class NewsResource extends Resource
                 Forms\Components\FileUpload::make('image')
                     ->label('Gambar Utama Berita')
                     ->image()
+                    ->maxSize(5120) // 5 MB; file lebih besar ditolak dengan pesan error, bukan gagal diam-diam
                     ->directory('news')
                     ->columnSpanFull(),
 
@@ -230,15 +230,6 @@ class NewsResource extends Resource
                             ->columnSpanFull(),
                     ])
                     ->collapsible(),
-
-                // Paket SEO bawaan (ralphjsmit). Halaman News TIDAK membaca data dari sini;
-                // semua kolom SEO yang dipakai halaman ada di "Pengaturan SEO" di atas.
-                Section::make('SEO Lanjutan (paket SEO — opsional)')
-                    ->schema([
-                        SEO::make(),
-                    ])
-                    ->collapsible()
-                    ->collapsed(),
             ]);
     }
 
