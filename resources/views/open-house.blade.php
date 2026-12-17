@@ -10,7 +10,11 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Open House Registration | Jakarta Cosmopolite Islamic School (JACOS)</title>
+    @include('partials.seo-meta', [
+        'seoTitle' => 'Open House Registration | Jakarta Cosmopolite Islamic School (JACOS)',
+        'seoDescription' => 'Book a session at the JACOS Open House in Duren Sawit, East Jakarta. Tour the campus, meet our teachers and learn about Preschool, Kindergarten and Primary School admissions.',
+        'seoCanonical' => url('/open-house'),
+    ])
     <link rel="icon" type="image/png" href="{{ asset('Asset/LOGO-JACOS.png') }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">

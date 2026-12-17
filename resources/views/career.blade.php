@@ -10,8 +10,11 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Career & Opportunities | Jakarta Cosmopolite Islamic School (JACOS)</title>
-    <meta name="description" content="Join our visionary team of educators and professionals at Jakarta Cosmopolite Islamic School (JACOS). We're hiring Primary Teacher and accepting Talent Pool applications.">
+    @include('partials.seo-meta', [
+        'seoTitle' => 'Career & Opportunities | Jakarta Cosmopolite Islamic School (JACOS)',
+        'seoDescription' => 'Join our visionary team of educators and professionals at Jakarta Cosmopolite Islamic School (JACOS). We\'re hiring Primary Teacher and accepting Talent Pool applications.',
+        'seoCanonical' => url('/career'),
+    ])
     <link rel="icon" type="image/png" href="{{ asset('Asset/LOGO-JACOS.png') }}">
 
     <!-- ==========================================================================

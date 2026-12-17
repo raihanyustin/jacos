@@ -12,7 +12,11 @@
       gtag('js', new Date());
     </script>
 
-    <title>Preschool &amp; Kindergarten Admissions — Jakarta Cosmopolite Islamic School (JACOS)</title>
+    @include('partials.seo-meta', [
+        'seoTitle' => 'Preschool & Kindergarten Admissions — Jakarta Cosmopolite Islamic School (JACOS)',
+        'seoDescription' => 'Register your interest for JACOS Preschool & Kindergarten (ages 2.5 to 6), Duren Sawit, East Jakarta. Fill in the short enquiry form and our admissions team will contact you.',
+        'seoCanonical' => url('/kindergarten-admissions'),
+    ])
     <link rel="icon" type="image/png" href="https://jacos.sch.id/Asset/LOGO-JACOS.png">
     <link href="https://fonts.googleapis.com" rel="preconnect"/>
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>

@@ -2,9 +2,14 @@
 <html lang="en">
 
 <head>
+  @includeIf('partials.gtm-head')
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JACOS Preschool & Kindergarten — Draft (English)</title>
+    @include('partials.seo-meta', [
+        'seoTitle' => 'Preschool & Kindergarten | Jakarta Cosmopolite Islamic School (JACOS)',
+        'seoDescription' => 'JACOS Preschool & Kindergarten, Duren Sawit, East Jakarta. Joyful Islamic early childhood education for ages 2.5 to 6, with trilingual learning in English, Arabic and Indonesian. Admissions 2027/2028 now open.',
+        'seoCanonical' => url('/preschool-kindergarten'),
+    ])
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -4375,6 +4380,7 @@
 </head>
 
 <body>
+  @includeIf('partials.gtm-body')
 
 
   <header id="main-navbar"

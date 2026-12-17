@@ -11,7 +11,11 @@
       gtag('js', new Date());
     </script>
     
-    <title>Link Hub JACOS - Jakarta Cosmopolite Islamic School</title>
+    @include('partials.seo-meta', [
+        'seoTitle' => 'Link Hub JACOS - Jakarta Cosmopolite Islamic School',
+        'seoDescription' => 'Official links of Jakarta Cosmopolite Islamic School (JACOS): admissions, WhatsApp, brochure and social media in one place.',
+        'seoCanonical' => url('/connect'),
+    ])
     <style>body{margin:0}
 /* ==========================================================
    JACOS LINK HUB - RESPONSIVE FINAL (DESKTOP / TABLET / MOBILE)
