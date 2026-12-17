@@ -1158,7 +1158,12 @@ html, body, :host, .jacos-page {
             if (email) ud.em = await sha256Hex(email);
             if (phone) ud.ph = await sha256Hex(phone);
             if (firstName) ud.fn = await sha256Hex(firstName);
-            if (Object.keys(ud).length) sessionStorage.setItem('jacos_meta_ud', JSON.stringify(ud));
+            if (!Object.keys(ud).length) return;
+            // Cookie (bukan sessionStorage) supaya tetap terbaca kalau form dibuka di www.jacos.sch.id,
+            // karena halaman thank-you selalu di jacos.sch.id. Berlaku maks. 10 menit.
+            const domain = /(^|\.)jacos\.sch\.id$/.test(location.hostname) ? '; domain=.jacos.sch.id' : '';
+            document.cookie = 'jacos_meta_ud=' + encodeURIComponent(JSON.stringify(ud))
+                + '; path=/; max-age=600; samesite=lax' + (location.protocol === 'https:' ? '; secure' : '') + domain;
         } catch (err) {
             // Jangan sampai menghalangi redirect ke halaman thank-you.
             console.warn(err);
