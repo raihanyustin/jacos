@@ -311,7 +311,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <!-- 1.3 Pojok Kanan: Contact Us + Bahasa + Hamburger -->
             <div class="flex items-center justify-end space-x-4 shrink-0 z-10">
                 <a href="{{ url('/connect') }}" data-i18n="nav.contact" class="nav-item nav-link-underlined hidden lg:inline-block text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
-                    Contact Us
+                    Connect
                 </a>
 
                 <div class="relative" id="lang-switcher-container">
@@ -379,7 +379,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     </div>
                 </div>
                 <a href="https://jacos.sch.id/merchandise" data-i18n="nav.merchandise" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Merchandise</a>
-                <a href="{{ url('/connect') }}" data-i18n="nav.contact" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Contact Us</a>
+                <a href="{{ url('/connect') }}" data-i18n="nav.contact" class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Connect</a>
             </div>
         </div>
     </header>
@@ -1087,9 +1087,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         "ar": "ملاحظة الاستعداد للتعلم 2027/2028"
     },
     "nav.contact": {
-        "en": "Contact Us",
-        "id": "Hubungi Kami",
-        "ar": "اتصل بنا"
+        "en": "Connect",
+        "id": "Connect",
+        "ar": "تواصل"
     }
 };
 

@@ -5395,7 +5395,7 @@
       <div class="flex items-center justify-end space-x-4 shrink-0 z-10">
         <a href="{{ url('/connect') }}" data-i18n="nav.contact"
           class="nav-item nav-link-underlined hidden lg:inline-block text-white font-heading font-semibold text-sm tracking-wide hover:text-jacos-gold transition-colors">
-          Contact Us
+          Connect
         </a>
 
         <div class="relative" id="lang-switcher-container">
@@ -5505,7 +5505,7 @@
         <a href="{{ url('/merchandise') }}" data-i18n="nav.merchandise"
           class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Merchandise</a>
         <a href="{{ url('/connect') }}" data-i18n="nav.contact"
-          class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Contact Us</a>
+          class="mobile-nav-link py-2 border-b border-slate-100 hover:text-jacos-blue">Connect</a>
       </div>
     </div>
   </header>
@@ -6083,7 +6083,7 @@
       "nav.open_house_sub": {"en": "Campus Tour, Talkshow & E-Ticket", "id": "Tur Kampus, Talkshow & E-Ticket", "ar": "جولة بالحرم المدرسي، ندوة حوارية وتذكرة إلكترونية"},
       "nav.screening_title": {"en": "2. Student Screening (Observation)", "id": "2. Screening Siswa (Observasi)", "ar": "2. ملاحظة وتقييم الطلاب"},
       "nav.screening_sub": {"en": "Learning Readiness Observation 2027/2028", "id": "Observasi Kesiapan Belajar 2027/2028", "ar": "ملاحظة الاستعداد للتعلم 2027/2028"},
-      "nav.contact": {"en": "Contact Us", "id": "Hubungi Kami", "ar": "اتصل بنا"}
+      "nav.contact": {"en": "Connect", "id": "Connect", "ar": "تواصل"}
     };
     const JACOS_PAGE_DICT = {
  "Open Admissions 2027/2028 · Duren Sawit, East Jakarta": {
