@@ -3571,6 +3571,806 @@
         padding-top: 160px !important;
       }
     }
+
+    .flip-titik {
+      display: none;
+    }
+
+    /* =====================================================================
+       REVISI 1 (25 Nov 2026)
+       A. Desktop: skala & lebar disamakan dengan halaman Primary School
+          (container lebih lebar, judul & teks lebih besar, jarak section lebih lega)
+       B. Mobile: section tetap kiri-kanan / slider supaya tidak banyak scroll
+       ===================================================================== */
+
+    /* ---------- A. DESKTOP ---------- */
+    @media (min-width: 861px) {
+      .wadah {
+        max-width: 1288px;
+        padding-inline: 24px;
+      }
+
+      .kepala {
+        max-width: 1240px;
+      }
+
+      section {
+        padding-block: 72px;
+      }
+
+      .banner-section {
+        padding-block: 0 72px;
+      }
+
+      .pilar {
+        padding-block: 0 48px;
+      }
+
+      .flip-section {
+        padding-top: 48px;
+      }
+
+      .kepala {
+        margin-bottom: 44px;
+      }
+
+      .kepala h2 {
+        font-size: clamp(1.75rem, 3vw, 2.5rem);
+        font-weight: 800;
+        letter-spacing: -0.01em;
+      }
+
+      .kepala p {
+        font-size: 1.0625rem;
+        max-width: 720px;
+      }
+
+      .label {
+        font-size: 0.82rem;
+      }
+
+      /* Hero */
+      .hero {
+        min-height: 680px;
+      }
+
+      .hero-teks {
+        max-width: 620px;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.2rem, 3.8vw, 3.25rem);
+        font-weight: 800;
+        line-height: 1.15;
+        letter-spacing: -0.01em;
+      }
+
+      .hero p.lead {
+        font-size: 1.125rem;
+        line-height: 1.7;
+      }
+
+      .hero-kecil {
+        font-size: 0.85rem;
+      }
+
+      .hero-aksi {
+        max-width: 480px;
+      }
+
+      /* Lima pilar */
+      .pilar-item {
+        padding: 28px 22px;
+      }
+
+      .pilar-item h3 {
+        font-size: 1.1rem;
+      }
+
+      .pilar-item p {
+        font-size: 0.95rem;
+      }
+
+      /* Flip cards */
+      .flip-section .kepala .flip-keterangan {
+        font-size: 1.0625rem;
+      }
+
+      .foto-kartu {
+        --w: 320px;
+        --h: 400px;
+      }
+
+      /* Filosofi */
+      .filosofi p {
+        font-size: 1.0625rem;
+      }
+
+      .keluarga-grid {
+        gap: 64px;
+      }
+
+      /* Jenjang */
+      .jenjang {
+        padding: 40px;
+      }
+
+      .jenjang h3 {
+        font-size: 1.85rem;
+      }
+
+      .jenjang>p {
+        font-size: 1.0625rem;
+      }
+
+      .kelas b {
+        font-size: 1.05rem;
+      }
+
+      .jadwal-kelas {
+        font-size: 0.86rem;
+      }
+
+      .ceklis li {
+        font-size: 1rem;
+      }
+
+      /* Program unggulan */
+      .program-grid {
+        gap: 24px;
+      }
+
+      .program {
+        padding: 30px;
+      }
+
+      .program h3 {
+        font-size: 1.18rem;
+      }
+
+      .program p {
+        font-size: 1rem;
+      }
+
+      /* Bahasa */
+      .bahasa-grid {
+        gap: 24px;
+      }
+
+      .bahasa-kartu {
+        padding: 26px 26px 28px;
+      }
+
+      .bahasa-kartu .sapa {
+        font-size: 1.45rem;
+      }
+
+      .bahasa-kartu .bahasa-teks {
+        font-size: 0.98rem;
+      }
+
+      /* Sehari di JACOS */
+      .hari-wrap {
+        gap: 64px;
+      }
+
+      .aktivitas b {
+        font-size: 1.05rem;
+      }
+
+      .aktivitas .ket {
+        font-size: 0.95rem;
+      }
+
+      /* Mengapa */
+      .mengapa-grid {
+        gap: 24px;
+      }
+
+      .mengapa-kartu {
+        padding: 32px 28px;
+      }
+
+      .mengapa-kartu h3 {
+        font-size: 1.18rem;
+      }
+
+      .mengapa-kartu p {
+        font-size: 1rem;
+      }
+      /* Carousel Our Programs: ikut lebar container baru */
+      .karosel-luar {
+        --tepi: max(24px, calc((100vw - 1288px) / 2 + 24px));
+      }
+
+      .program-kartu {
+        flex-basis: calc((min(1288px, 100vw) - 48px - 24px) / 2.3);
+      }
+    }
+
+
+    /* Revisi: baris di kartu Preschool & Kindergarten sejajar (judul, kotak kelas, bullet) */
+    @supports (grid-template-rows: subgrid) {
+      .jenjang-grid {
+        row-gap: 0;
+      }
+
+      .jenjang {
+        display: grid;
+        grid-template-rows: subgrid;
+        grid-row: span 5;
+        align-content: start;
+      }
+
+      .jenjang>* {
+        min-width: 0;
+      }
+
+      .jenjang .usia {
+        justify-self: start;
+        align-self: start;
+      }
+
+      .jenjang h3 {
+        align-self: start;
+      }
+
+      .jenjang .ceklis {
+        display: contents;
+      }
+
+      .jenjang .ceklis li {
+        margin-bottom: 8px;
+      }
+    }
+
+    @supports (grid-template-rows: subgrid) {
+      @media (min-width: 861px) {
+        .jenjang {
+          grid-row: span 9;
+        }
+      }
+    }
+
+    /* Revisi: isi kartu Facilities sejajar (label, judul, deskripsi) */
+    @supports (grid-template-rows: subgrid) {
+      .ruang-grid {
+        row-gap: 0 !important;
+        align-items: stretch;
+      }
+
+      .ruang {
+        display: grid;
+        grid-template-rows: subgrid;
+        grid-row: span 4;
+        margin-bottom: 20px;
+      }
+
+      .ruang .isi {
+        display: contents;
+      }
+
+      .ruang .isi>* {
+        padding-inline: 20px;
+      }
+
+      .ruang .tag {
+        padding-top: 18px;
+      }
+
+      .ruang h3 {
+        margin: 0;
+        padding-top: 4px;
+        padding-bottom: 4px;
+      }
+
+      .ruang p {
+        padding-bottom: 18px;
+      }
+
+      @media (max-width: 860px) {
+        .ruang {
+          margin-bottom: 10px;
+        }
+
+        .ruang .isi>* {
+          padding-inline: 12px;
+        }
+
+        .ruang .tag {
+          padding-top: 10px;
+        }
+
+        .ruang p {
+          padding-bottom: 14px;
+        }
+      }
+    }
+
+    /* Revisi: kartu School Tour sejajar (judul sejajar, link YouTube sejajar di bawah) */
+    @media (max-width: 860px) {
+      .video-grid {
+        align-items: stretch;
+      }
+
+      .video-kartu .video-info {
+        flex: 1;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+      }
+
+      .video-kartu .link-yt {
+        margin-top: auto;
+        padding-top: 4px;
+      }
+    }
+
+    /* Halaman tidak boleh ketarik ke kiri-kanan di HP */
+    .artikel-grid,
+    .karosel,
+    .flip-grid,
+    .alur,
+    .filter {
+      position: relative;
+    }
+
+    html,
+    body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    @supports (overflow-x: clip) {
+
+      html,
+      body {
+        overflow-x: clip;
+      }
+    }
+
+    /* ---------- B. MOBILE & TABLET KECIL ---------- */
+    @media (max-width: 860px) {
+
+      /* 2. Flip cards: slider, kartu sebelah tetap mengintip */
+      .flip-grid {
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 16px;
+        margin-inline: -20px;
+        padding: 26px 20px 30px;
+        scroll-padding-inline: 20px;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .flip-grid::-webkit-scrollbar {
+        display: none;
+      }
+
+      .foto-kartu {
+        --w: 70vw;
+        --h: calc(var(--w) * 1.25);
+        scroll-snap-align: start;
+      }
+
+      .foto-kartu:nth-child(1) {
+        --miring: -3deg;
+      }
+
+      .foto-kartu:nth-child(3) {
+        --miring: 3deg;
+      }
+
+      .flip-titik {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 4px;
+      }
+
+      .flip-titik span {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: var(--garis);
+        transition: width 0.3s, background 0.3s;
+      }
+
+      .flip-titik span.aktif {
+        width: 22px;
+        background: var(--navy);
+      }
+
+      /* 3. Filosofi: judul, foto di atas, deskripsi di bawah */
+      .filosofi .keluarga-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .filosofi .keluarga-grid>div:first-child {
+        display: contents;
+      }
+
+      .filosofi .kepala {
+        grid-row: 1;
+        margin-bottom: 16px;
+      }
+
+      .filosofi .foto-bingkai {
+        grid-row: 2;
+        margin: 0 0 20px;
+      }
+
+      /* 4. Jenjang (Programmes): Preschool kiri, Kindergarten kanan */
+      .jenjang-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .jenjang {
+        padding: 16px 12px;
+        border-radius: 18px;
+        grid-row: span 10;
+      }
+
+      .jenjang .kelas,
+      .jenjang .ceklis {
+        display: contents;
+      }
+
+      .jenjang .kelas div {
+        margin-bottom: 8px;
+      }
+
+      .jenjang .kelas div:last-child {
+        margin-bottom: 14px;
+      }
+
+      .jenjang .ceklis li {
+        margin-bottom: 7px;
+      }
+
+      .jenjang::before {
+        width: 90px;
+        height: 90px;
+        right: -34px;
+        top: -34px;
+      }
+
+      .jenjang .usia {
+        font-size: 0.68rem;
+        padding: 4px 9px;
+      }
+
+      .jenjang h3 {
+        font-size: 1.1rem;
+        margin: 10px 0 6px;
+      }
+
+      .jenjang>p {
+        font-size: 0.78rem;
+        line-height: 1.5;
+        margin-bottom: 12px;
+      }
+
+      .kelas {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+
+      .kelas div {
+        padding: 9px 10px;
+        border-radius: 12px;
+      }
+
+      .kelas b {
+        font-size: 0.78rem;
+        line-height: 1.3;
+      }
+
+      .kelas small {
+        font-size: 0.72rem;
+      }
+
+      .jadwal-kelas {
+        font-size: 0.68rem;
+        margin-top: 4px;
+      }
+
+      .jenjang .ceklis li {
+        font-size: 0.76rem;
+        line-height: 1.45;
+      }
+
+      .jenjang .ceklis li {
+        padding-left: 20px;
+      }
+
+      .jenjang .ceklis li::before {
+        width: 14px;
+        height: 14px;
+        font-size: 0.52rem;
+        top: 2px;
+      }
+
+      /* 5. Program unggulan: 2 kolom */
+      .program-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .program {
+        padding: 16px 14px;
+        border-radius: 16px;
+      }
+
+      .program .ikon {
+        font-size: 1.5rem;
+      }
+
+      .program h3 {
+        font-size: 0.9rem;
+        margin: 8px 0 4px;
+      }
+
+      .program p {
+        font-size: 0.78rem;
+        line-height: 1.5;
+      }
+
+      /* 6. Bahasa: tiga kartu sejajar */
+      .bahasa-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        max-width: none;
+        gap: 8px;
+      }
+
+      .bahasa-kartu {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+        gap: 2px;
+        padding: 14px 8px 16px;
+        border-radius: 16px;
+      }
+
+      .bahasa-ilustrasi {
+        grid-row: auto;
+        width: 52px;
+        height: 52px;
+        padding: 7px;
+        margin-bottom: 6px;
+      }
+
+      .bahasa-kartu .sapa {
+        font-size: 0.88rem;
+      }
+
+      .bahasa-kartu .sapa.arab {
+        text-align: center;
+        font-size: 1rem;
+      }
+
+      .bahasa-kartu h3 {
+        font-size: 0.6rem;
+        letter-spacing: 0.06em;
+        margin-bottom: 6px;
+      }
+
+      .bahasa-kartu .bahasa-teks {
+        font-size: 0.72rem;
+        line-height: 1.45;
+      }
+
+      /* 7. Sehari di JACOS: foto di atas, jadwal di bawah */
+      .tab-jenjang button {
+        font-size: 0.8rem;
+        padding: 8px 14px;
+      }
+
+      .hari-foto {
+        margin-top: 18px;
+      }
+
+      /* 8. Mengapa: 2 × 2 */
+      .mengapa-grid,
+      .mengapa .mengapa-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .mengapa-kartu {
+        padding: 16px 14px;
+        border-radius: 16px;
+      }
+
+      .mengapa-kartu h3 {
+        font-size: 0.9rem;
+        margin-bottom: 6px;
+      }
+
+      .mengapa-kartu p {
+        font-size: 0.78rem;
+        line-height: 1.5;
+      }
+      /* 9. Fasilitas: 2 kolom, filter satu baris digeser */
+      .filter {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        scrollbar-width: none;
+        margin: 0 -20px 20px;
+        padding: 2px 20px;
+        gap: 6px;
+      }
+
+      .filter::-webkit-scrollbar {
+        display: none;
+      }
+
+      .filter button {
+        flex: none;
+        font-size: 0.78rem;
+        padding: 7px 14px;
+      }
+
+      .ruang-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .ruang {
+        border-radius: 16px;
+      }
+
+      .ruang .isi {
+        padding: 10px 12px 14px;
+      }
+
+      .ruang .tag {
+        font-size: 0.6rem;
+      }
+
+      .ruang h3 {
+        font-size: 0.86rem;
+        line-height: 1.3;
+      }
+
+      .ruang p {
+        font-size: 0.74rem;
+        line-height: 1.45;
+      }
+      /* 10. School Tour: dua video kiri-kanan */
+      .video-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .video-kartu {
+        padding: 6px;
+        border-radius: 16px;
+      }
+
+      .video-kartu .pemutar {
+        border-radius: 12px;
+      }
+
+      .video-info {
+        padding: 8px 4px 4px;
+        gap: 4px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .judul-video {
+        font-size: 0.78rem;
+      }
+
+      .link-yt {
+        font-size: 0.72rem;
+      }
+
+      /* 11. Admissions: 5 langkah tetap berjajar seperti desktop, digeser */
+      #pendaftaran {
+        padding-top: 32px !important;
+      }
+
+      .alur {
+        grid-template-columns: repeat(5, 128px);
+        gap: 6px;
+        max-width: none;
+        margin-inline: -20px;
+        padding: 4px 20px 8px;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x proximity;
+        scrollbar-width: none;
+      }
+
+      .alur::-webkit-scrollbar {
+        display: none;
+      }
+
+      .langkah,
+      .langkah:nth-of-type(even) {
+        display: block;
+        text-align: center;
+        padding: 0 4px;
+        scroll-snap-align: start;
+      }
+
+      .langkah:nth-of-type(even) {
+        padding-top: 40px;
+      }
+
+      .langkah .bulat {
+        width: 50px;
+        height: 50px;
+        margin: 0 auto 10px;
+        font-size: 1.1rem;
+      }
+
+      .langkah h3 {
+        margin: 0 0 4px;
+        font-size: 0.84rem;
+      }
+
+      .langkah p {
+        font-size: 0.74rem;
+        line-height: 1.45;
+      }
+
+      /* 12. Testimoni: video di atas, dua cerita orang tua kiri-kanan */
+      .testi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .testi-kartu {
+        padding: 14px 12px;
+        border-radius: 16px;
+        justify-content: space-between;
+      }
+
+      .testi-kartu::before {
+        font-size: 2rem;
+        top: 4px;
+        right: 10px;
+      }
+
+      .testi-kartu p {
+        font-size: 0.78rem;
+        line-height: 1.5;
+        padding-right: 10px;
+        margin-bottom: 10px;
+      }
+
+      .testi-kartu .ortu {
+        gap: 8px;
+      }
+
+      .testi-kartu .avatar {
+        width: 32px;
+        height: 32px;
+        flex: none;
+        font-size: 0.85rem;
+      }
+
+      .testi-kartu b {
+        font-size: 0.78rem;
+      }
+
+      .testi-kartu small {
+        font-size: 0.68rem;
+        line-height: 1.3;
+        display: block;
+      }
+    }
   </style>
 </head>
 
@@ -3952,6 +4752,7 @@
           </div>
         </article>
       </div>
+      <div class="flip-titik" aria-hidden="true"><span class="aktif"></span><span></span><span></span></div>
     </div>
   </section>
 
@@ -6600,6 +7401,29 @@
       karosel.addEventListener('scroll', simpanKartu, { passive: true });
       window.addEventListener('resize', () => { lompatInstan(awalTengah + kartuAktif); });
     }
+  </script>
+<script>
+    /* Revisi 1: indikator slider flip cards (mobile) */
+    (function () {
+      const grid = document.querySelector('.flip-grid');
+      const titik = document.querySelectorAll('.flip-titik span');
+      if (!grid || !titik.length) return;
+      const kartu = [...grid.querySelectorAll('.foto-kartu')];
+      let jeda;
+      grid.addEventListener('scroll', () => {
+        cancelAnimationFrame(jeda);
+        jeda = requestAnimationFrame(() => {
+          const tengah = grid.getBoundingClientRect().left + grid.clientWidth / 2;
+          let idx = 0, jarak = Infinity;
+          kartu.forEach((k, i) => {
+            const r = k.getBoundingClientRect();
+            const d = Math.abs(r.left + r.width / 2 - tengah);
+            if (d < jarak) { jarak = d; idx = i; }
+          });
+          titik.forEach((t, i) => t.classList.toggle('aktif', i === idx));
+        });
+      }, { passive: true });
+    })();
   </script>
 </body>
 

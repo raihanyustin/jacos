@@ -12,7 +12,7 @@
       gtag('js', new Date());
     </script>
 
-    <title>Preschool &amp; Kindergarten Admissions | Jakarta Cosmopolite Islamic School (JACOS)</title>
+    <title>Preschool &amp; Kindergarten Admissions — Jakarta Cosmopolite Islamic School (JACOS)</title>
     <link rel="icon" type="image/png" href="https://jacos.sch.id/Asset/LOGO-JACOS.png">
     <link href="https://fonts.googleapis.com" rel="preconnect"/>
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -449,18 +449,12 @@
 }
 
 /* ============================================================
-   FORM 3 LANGKAH (STEP) + AUTOFILL
+   FORM 2 LANGKAH (STEP) + AUTOFILL
    ============================================================ */
-.jacos-page .jacos-stepper{display:flex;align-items:flex-start;list-style:none;margin:0 0 30px;padding:0;}
-.jacos-page .jacos-stepper li{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px;position:relative;text-align:center;}
-.jacos-page .jacos-stepper li + li::before{content:"";position:absolute;top:18px;left:calc(-50% + 26px);right:calc(50% + 26px);height:2px;border-radius:2px;background:#D7E3EE;transition:background .25s ease;}
-.jacos-page .jacos-stepper li.is-active::before,.jacos-page .jacos-stepper li.is-done::before{background:#0d72b5;}
+.jacos-page .jacos-stepper{display:flex;gap:6px;list-style:none;margin:0 0 24px;padding:0;}
+.jacos-page .jacos-stepper li{flex:1 1 0;height:3px;border-radius:3px;background:#E8EEF4;transition:background .3s ease;}
+.jacos-page .jacos-stepper li.is-active,.jacos-page .jacos-stepper li.is-done{background:#9CC6E3;}
 .jacos-page .jacos-stepper li.is-done{cursor:pointer;}
-.jacos-page .jacos-stepper .jacos-step-dot{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;background:#fff;border:2px solid #D7E3EE;color:#94a3b8;transition:all .25s ease;}
-.jacos-page .jacos-stepper li.is-active .jacos-step-dot{background:#0d72b5;border-color:#0d72b5;color:#fff;box-shadow:0 0 0 5px rgba(13,114,181,.14);}
-.jacos-page .jacos-stepper li.is-done .jacos-step-dot{background:#EFF7FC;border-color:#0d72b5;color:#0d72b5;}
-.jacos-page .jacos-stepper .jacos-step-label{font-size:14px;font-weight:600;line-height:1.3;color:#94a3b8;}
-.jacos-page .jacos-stepper li.is-active .jacos-step-label,.jacos-page .jacos-stepper li.is-done .jacos-step-label{color:#14497E;}
 
 .jacos-page #admissionForm > .jacos-step{display:none;flex-direction:column;gap:24px;margin-top:0 !important;}
 .jacos-page #admissionForm > .jacos-step.is-active{display:flex;animation:jacosStepIn .28s ease;}
@@ -487,11 +481,7 @@
 .jacos-page #jacos-form-card #admissionForm .jacos-step-nav #submitButton:disabled{opacity:.7;cursor:wait;}
 
 @media (max-width: 767px){
-  .jacos-page .jacos-stepper{margin-bottom:22px;}
-  .jacos-page .jacos-stepper li{gap:6px;}
-  .jacos-page .jacos-stepper li + li::before{top:15px;left:calc(-50% + 22px);right:calc(50% + 22px);}
-  .jacos-page .jacos-stepper .jacos-step-dot{width:32px;height:32px;font-size:13px;}
-  .jacos-page .jacos-stepper .jacos-step-label{font-size:12px;}
+  .jacos-page .jacos-stepper{margin-bottom:18px;}
   .jacos-page #admissionForm > .jacos-step{gap:18px;}
   .jacos-page #admissionForm .jacos-step-title{font-size:11px;}
   .jacos-page #admissionForm > .jacos-step-nav{margin-top:24px !important;gap:10px;}
@@ -552,9 +542,8 @@
       </div>
       <!-- PROGRESS STEP -->
       <ol class="jacos-stepper" id="jacosStepper" aria-label="Form progress">
-       <li class="is-active" aria-current="step"><span class="jacos-step-dot">1</span><span class="jacos-step-label">Parent</span></li>
-       <li><span class="jacos-step-dot">2</span><span class="jacos-step-label">Student</span></li>
-       <li><span class="jacos-step-dot">3</span><span class="jacos-step-label">Enquiry</span></li>
+       <li class="is-active" aria-current="step" aria-label="Parent details"></li>
+       <li aria-label="Student details"></li>
       </ol>
       <!-- Form -->
       <form autocomplete="on" class="space-y-5" id="admissionForm" novalidate="">
@@ -661,35 +650,6 @@
         </div>
         <p class="text-xs text-rose-500 mt-1 hidden" id="err-academicYear">Please select an academic year.</p>
        </div>
-       </div>
-       <!-- STEP 3 -->
-       <div class="jacos-step" data-step="3">
-       <p class="jacos-step-title">Your Enquiry</p>
-       <!-- 8. Information Needed -->
-       <div>
-        <label class="block text-sm font-semibold text-[#14497E] mb-2">
-         Information Needed <span class="text-rose-500">*</span>
-        </label>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-         <label class="flex items-center gap-2.5 p-3 rounded-xl border border-[#D7E3EE] hover:bg-[#EFF7FC]/40 cursor-pointer text-sm text-slate-700 bg-slate-50/40 transition">
-          <input class="w-4 h-4 rounded text-[#056BD2] focus:ring-[#056BD2] border-[#D7E3EE]" name="infoNeeded" type="checkbox" value="Program &amp; Curriculum"/>
-          <span>Program &amp; Curriculum</span>
-         </label>
-         <label class="flex items-center gap-2.5 p-3 rounded-xl border border-[#D7E3EE] hover:bg-[#EFF7FC]/40 cursor-pointer text-sm text-slate-700 bg-slate-50/40 transition">
-          <input class="w-4 h-4 rounded text-[#056BD2] focus:ring-[#056BD2] border-[#D7E3EE]" name="infoNeeded" type="checkbox" value="School Fees"/>
-          <span>School Fees</span>
-         </label>
-         <label class="flex items-center gap-2.5 p-3 rounded-xl border border-[#D7E3EE] hover:bg-[#EFF7FC]/40 cursor-pointer text-sm text-slate-700 bg-slate-50/40 transition">
-          <input class="w-4 h-4 rounded text-[#056BD2] focus:ring-[#056BD2] border-[#D7E3EE]" name="infoNeeded" type="checkbox" value="Admissions Process"/>
-          <span>Admissions Process</span>
-         </label>
-         <label class="flex items-center gap-2.5 p-3 rounded-xl border border-[#D7E3EE] hover:bg-[#EFF7FC]/40 cursor-pointer text-sm text-slate-700 bg-slate-50/40 transition">
-          <input class="w-4 h-4 rounded text-[#056BD2] focus:ring-[#056BD2] border-[#D7E3EE]" name="infoNeeded" type="checkbox" value="School Tour"/>
-          <span>School Tour</span>
-         </label>
-        </div>
-        <p class="text-xs text-rose-500 mt-1 hidden" id="err-infoNeeded">Please select at least one option.</p>
-       </div>
        <!-- 9. Additional Questions -->
        <div>
         <label class="block text-sm font-semibold text-[#14497E] mb-1.5" for="additionalQuestions">
@@ -700,9 +660,9 @@
        <!-- 10. How did you hear about JACOS -->
        <div>
         <label class="block text-sm font-semibold text-[#14497E] mb-1.5" for="referralSource">
-         How did you hear about JACOS?
+         How did you hear about JACOS? <span class="text-rose-500">*</span>
         </label>
-        <select class="form-input-custom cursor-pointer rounded-xl" id="referralSource" name="referralSource">
+        <select class="form-input-custom cursor-pointer rounded-xl" id="referralSource" name="referralSource" required="">
          <option disabled="" selected="" value="">Select one</option>
          <option value="Instagram">Instagram</option>
          <option value="Facebook">Facebook</option>
@@ -717,16 +677,7 @@
         <div class="mt-2.5 hidden" id="otherSourceWrapper">
          <input class="form-input-custom text-sm rounded-xl" autocomplete="off" id="otherSourceText" placeholder="Please specify..." type="text"/>
         </div>
-       </div>
-       <!-- 11. Consent -->
-       <div class="pt-1">
-        <label class="flex items-start gap-3 cursor-pointer">
-         <input class="mt-1 w-4 h-4 rounded text-[#056BD2] focus:ring-[#056BD2] border-slate-300" id="agreementConsent" name="agreementConsent" required="" type="checkbox"/>
-         <span class="consent-text text-sm text-slate-600 leading-snug">
-          I agree to be contacted by the JACOS Admissions Team via WhatsApp <span class="text-rose-500">*</span>
-         </span>
-        </label>
-        <p class="text-xs text-rose-500 mt-1 hidden" id="err-agreementConsent">Please tick this box to continue.</p>
+        <p class="text-xs text-rose-500 mt-1 hidden" id="err-referralSource">Please tell us how you heard about JACOS.</p>
        </div>
       </div>
        <!-- NAVIGASI STEP -->
@@ -787,8 +738,7 @@
     const DRAFT_KEY = 'jacos-enquiry-draft-kinder';
     const STEPS = [
         ['parentName', 'whatsappNumber', 'email', 'domicile'],
-        ['childName', 'dateOfBirth', 'prevSchool', 'academicYear'],
-        ['infoNeeded', 'agreementConsent'],
+        ['childName', 'dateOfBirth', 'prevSchool', 'academicYear', 'referralSource'],
     ];
     const DRAFT_FIELDS = ['parentName', 'whatsappNumber', 'email', 'domicile', 'childName', 'dateOfBirth', 'prevSchool', 'gradeApplying', 'additionalQuestions', 'referralSource', 'otherSourceText'];
 
@@ -820,8 +770,7 @@
         prevSchool: () => !!val('prevSchool'),
         gradeApplying: () => !!val('gradeApplying'),
         academicYear: () => !!checked('academicYear'),
-        infoNeeded: () => !!checked('infoNeeded'),
-        agreementConsent: () => $('agreementConsent').checked,
+        referralSource: () => !!val('referralSource') && (val('referralSource') !== OTHER_VALUE || !!val('otherSourceText')),
     };
 
     const fieldEl = (key) => $(key) || root.querySelector('[name="' + key + '"]');
@@ -857,7 +806,6 @@
         stepperItems.forEach((li, n) => {
             li.classList.toggle('is-active', n === i);
             li.classList.toggle('is-done', n < i);
-            li.querySelector('.jacos-step-dot').textContent = n < i ? '✓' : String(n + 1);
             if (n === i) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
         });
         $('stepBack').hidden = i === 0;
@@ -899,7 +847,6 @@
         try {
             const d = {
                 academicYear: (checked('academicYear') || {}).value || '',
-                infoNeeded: Array.from(root.querySelectorAll('[name="infoNeeded"]:checked')).map((c) => c.value),
             };
             DRAFT_FIELDS.forEach((id) => { if ($(id)) d[id] = $(id).value; });
             localStorage.setItem(DRAFT_KEY, JSON.stringify(d));
@@ -912,7 +859,6 @@
         if (!d) return;
         DRAFT_FIELDS.forEach((id) => { if ($(id) && d[id] && !$(id).value) $(id).value = d[id]; });
         root.querySelectorAll('[name="academicYear"]').forEach((r) => { if (r.value === d.academicYear) r.checked = true; });
-        root.querySelectorAll('[name="infoNeeded"]').forEach((c) => { if ((d.infoNeeded || []).includes(c.value)) c.checked = true; });
     }
 
     function clearDraft() {
@@ -920,7 +866,7 @@
     }
 
     function onEdit(e) {
-        const key = VALIDATORS[e.target.id] ? e.target.id : e.target.name;
+        const key = e.target.id === 'otherSourceText' ? 'referralSource' : (VALIDATORS[e.target.id] ? e.target.id : e.target.name);
         const err = $('err-' + key);
         if (err && !err.classList.contains('hidden')) validateField(key);
         saveDraft();
@@ -969,7 +915,6 @@
 
         params.append('programInterest', 'Preschool & Kindergarten');
         params.append('whatsappNumber', '62' + waDigits());
-        params.append('infoNeeded', fd.getAll('infoNeeded').join(', '));
 
         let source = (fd.get('referralSource') || '').toString();
         const other = val('otherSourceText');
