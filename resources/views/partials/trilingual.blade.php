@@ -149,9 +149,9 @@
         "ar": "ملاحظة الاستعداد للتعلم 2027/2028"
     },
     "nav.contact": {
-        "en": "Contact Us",
-        "id": "Hubungi Kami",
-        "ar": "اتصل بنا"
+        "en": "Connect",
+        "id": "Connect",
+        "ar": "تواصل"
     }
 };
 
