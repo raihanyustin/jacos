@@ -582,3 +582,49 @@ Route::get('/sitemap-articles.xml', [NewsArticleController::class, 'sitemap'])
 
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 Route::get('/sitemap-pages.xml', [SitemapController::class, 'pages'])->name('sitemap.pages');
+
+// =========================================================================
+// URL LAMA WORDPRESS (jacos.id/{slug}/ → jacos.sch.id/{slug})
+// Artikel lama ada di root domain tanpa /news/. Link ini masih dipakai di isi
+// artikel & sudah terindeks Google, jadi diarahkan permanen ke halaman baru.
+// Fallback hanya jalan kalau tidak ada route lain yang cocok (aman untuk /admin).
+// =========================================================================
+Route::fallback(function (Request $request) {
+    $path = strtolower(trim($request->path(), '/'));
+
+    // Halaman WordPress lama yang punya padanan di website baru.
+    $legacyPages = [
+        'profile'         => '/',
+        'jacos-admission' => '/admission',
+    ];
+    if (isset($legacyPages[$path])) {
+        return redirect($legacyPages[$path], 301);
+    }
+
+    if (preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/', $path) && Schema::hasTable('news')) {
+        // Slug sama persis, atau sama setelah tanda hubung diabaikan
+        // (WordPress: "2027-2028mengenal", website baru: "20272028-mengenal").
+        $news = News::where('slug', $path)->first()
+            ?? News::whereRaw("REPLACE(slug, '-', '') = ?", [str_replace('-', '', $path)])->first();
+
+        if ($news) {
+            return redirect($news->page_url, 301);
+        }
+
+        // Artikel WordPress lama yang tidak dipindahkan ke website baru.
+        $retiredPosts = [
+            'boundless-learning-in-an-early-childhood-center-in-shenzen-china',
+            'dari-panggung-global-ke-rumah-bangsa-kh-didi-supandi-tegaskan-kepemimpinan-berakar-pada-nilai-indonesia',
+            'global-alliance-and-30m-investment-to-transform-ukraines-early-childhood-and-preschool-education',
+            'jacos-resmi-diperkenalkan-di-ui-siap-cetak-generasi-berkarakter-global',
+            'jakarta-education-summit-2026-perkuat-komitmen-indonesia-sebagai-pusat-ilmu-pengetahuan-pendidikan-karakter-dan-sains-global',
+            'jakarta-leadership-summit-innovation-2026',
+            'survey-of-teachers-in-pre-primary-education',
+        ];
+        if (in_array($path, $retiredPosts, true)) {
+            return redirect()->route('news', [], 301);
+        }
+    }
+
+    abort(404);
+});
