@@ -35,6 +35,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Konfirmasi Kehadiran Observasi Kesiapan Belajar 2027/2028 | JACOS</title>
     <meta name="description" content="Formulir Konfirmasi Kehadiran Observasi Kesiapan Belajar Calon Murid Baru Preschool, Kindergarten, dan Primary School JACOS Tahun Ajaran 2027/2028.">
+    <meta name="keywords" content="{{ implode(', ', \App\Models\SiteSetting::seoKeywords()) }}">
     <link rel="icon" type="image/png" href="{{ asset('Asset/LOGO-JACOS.png') }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">

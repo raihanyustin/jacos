@@ -25,7 +25,13 @@
     $__twT    = $twTitle ?? $__ogT;
     $__twD    = $twDescription ?? $__ogD;
     $__robots = $seoRobots ?? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
-    $__kw     = collect($seoKeywords ?? [])->filter()->implode(', ');
+    // Keyword halaman + keyword global dari admin (Content Management → SEO Keywords).
+    $__kw     = collect($seoKeywords ?? [])
+        ->merge(\App\Models\SiteSetting::seoKeywords())
+        ->map(fn ($k) => trim((string) $k))
+        ->filter()
+        ->unique(fn ($k) => mb_strtolower($k))
+        ->implode(', ');
 @endphp
     <title>{{ $seoTitle }}</title>
     <meta name="description" content="{{ $seoDescription }}">
