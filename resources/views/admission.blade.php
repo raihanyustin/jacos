@@ -522,7 +522,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                         Online School Admission
                     </h3>
                     <p class="text-xs sm:text-sm text-jacos-goldLight1 font-heading font-semibold mt-1">
-                        Academic Year 2026 / 2027
+                        Academic Year 2027/2028
                     </p>
                 </div>
                 <button type="button" onclick="closeAdmissionModal()" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center shrink-0">
@@ -597,7 +597,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <div class="rounded-3xl bg-jacos-indigo p-8 sm:p-10 mb-16 shadow-xl flex flex-col lg:flex-row items-center justify-between gap-6 border border-jacos-indigoLight3">
                 <div>
                     <span class="px-3 py-1 rounded-full bg-jacos-gold text-jacos-indigo font-heading font-extrabold text-xs uppercase tracking-wider">
-                        Admissions 2026 / 2027
+                        Admissions 2027/2028
                     </span>
                     <h3 class="font-heading font-extrabold text-2xl sm:text-3xl mt-3">
                         Ready to Experience JACOS Firsthand?
@@ -809,7 +809,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             const childAge = document.getElementById('applicant-child-age').value;
             const notes = document.getElementById('applicant-notes').value;
 
-            const waMessage = `Assalamu'alaikum Admissions Team JACOS,%0A%0ASaya ingin mendaftarkan putra/putri saya pada *Online School Admission 2026/2027*:%0A- *Program*: ${program}%0A- *Nama Orang Tua*: ${parentName}%0A- *No. WhatsApp*: ${phone}%0A- *Nama Anak*: ${childName}%0A- *Usia Anak*: ${childAge}${notes ? `%0A- *Catatan*: ${notes}` : ''}%0A%0AMohon informasi tahapan selanjutnya (Stage One: Application & Assessment). Terima kasih.`;
+            const waMessage = `Assalamu'alaikum Admissions Team JACOS,%0A%0ASaya ingin mendaftarkan putra/putri saya pada *Online School Admission 2027/2028*:%0A- *Program*: ${program}%0A- *Nama Orang Tua*: ${parentName}%0A- *No. WhatsApp*: ${phone}%0A- *Nama Anak*: ${childName}%0A- *Usia Anak*: ${childAge}${notes ? `%0A- *Catatan*: ${notes}` : ''}%0A%0AMohon informasi tahapan selanjutnya (Stage One: Application & Assessment). Terima kasih.`;
 
             window.open(`https://wa.me/6282140000477?text=${waMessage}`, '_blank');
             closeAdmissionModal();
@@ -1359,10 +1359,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         "id": "Jalur Akademik &",
         "ar": "المسارات الأكاديمية و"
     },
-    "Academic Year 2026 / 2027": {
-        "en": "Academic Year 2026 / 2027",
-        "id": "Tahun Ajaran 2026 / 2027",
-        "ar": "العام الدراسي 2026 / 2027"
+    "Academic Year 2027/2028": {
+        "en": "Academic Year 2027/2028",
+        "id": "Tahun Ajaran 2027/2028",
+        "ar": "العام الدراسي 2027/2028"
     },
     "Academic Year 2027/2028": {
         "en": "Academic Year 2027/2028",
@@ -1419,10 +1419,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         "id": "Admisi & Informasi",
         "ar": "القبول والاستفسارات"
     },
-    "Admissions 2026 / 2027": {
-        "en": "Admissions 2026 / 2027",
-        "id": "Pendaftaran 2026 / 2027",
-        "ar": "القبول للعام الدراسي 2026 / 2027"
+    "Admissions 2027/2028": {
+        "en": "Admissions 2027/2028",
+        "id": "Pendaftaran 2027/2028",
+        "ar": "القبول للعام الدراسي 2027/2028"
     },
     "Admissions 2027/2028 Open": {
         "en": "Admissions 2027/2028 Open",
@@ -4384,10 +4384,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         "id": "Status: Pendaftaran Ditutup • Nantikan Info Selanjutnya",
         "ar": "الحالة: القبول مغلق حالياً • تابعونا"
     },
-    "ONLINE SCHOOL ADMISSION 2026/2027": {
-        "en": "ONLINE SCHOOL ADMISSION 2026/2027",
-        "id": "PENDAFTARAN SEKOLAH ONLINE 2026/2027",
-        "ar": "القبول المدرسي عبر الإنترنت 2026/2027"
+    "ONLINE SCHOOL ADMISSION 2027/2028": {
+        "en": "ONLINE SCHOOL ADMISSION 2027/2028",
+        "id": "PENDAFTARAN SEKOLAH ONLINE 2027/2028",
+        "ar": "القبول المدرسي عبر الإنترنت 2027/2028"
     },
     "No Open Admissions at the Moment": {
         "en": "No Open Admissions at the Moment",

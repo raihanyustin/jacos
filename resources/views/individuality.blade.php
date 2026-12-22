@@ -551,7 +551,7 @@
             <div class="rounded-3xl bg-jacos-indigo p-8 sm:p-10 mb-16 shadow-xl flex flex-col lg:flex-row items-center justify-between gap-6 border border-jacos-indigoLight3">
                 <div>
                     <span class="px-3 py-1 rounded-full bg-jacos-gold text-jacos-indigo font-heading font-extrabold text-xs uppercase tracking-wider">
-                        Admissions 2026 / 2027
+                        Admissions 2027/2028
                     </span>
                     <h3 class="font-heading font-extrabold text-2xl sm:text-3xl mt-3">
                         Ready to Experience JACOS Firsthand?
