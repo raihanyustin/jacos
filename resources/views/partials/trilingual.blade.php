@@ -421,10 +421,10 @@
         "id": "Jalur Akademik &",
         "ar": "المسارات الأكاديمية و"
     },
-    "Academic Year 2026 / 2027": {
-        "en": "Academic Year 2026 / 2027",
-        "id": "Tahun Ajaran 2026 / 2027",
-        "ar": "العام الدراسي 2026 / 2027"
+    "Academic Year 2027/2028": {
+        "en": "Academic Year 2027/2028",
+        "id": "Tahun Ajaran 2027/2028",
+        "ar": "العام الدراسي 2027/2028"
     },
     "Academic Year 2027/2028": {
         "en": "Academic Year 2027/2028",
@@ -481,10 +481,10 @@
         "id": "Admisi & Informasi",
         "ar": "القبول والاستفسارات"
     },
-    "Admissions 2026 / 2027": {
-        "en": "Admissions 2026 / 2027",
-        "id": "Pendaftaran 2026 / 2027",
-        "ar": "القبول للعام الدراسي 2026 / 2027"
+    "Admissions 2027/2028": {
+        "en": "Admissions 2027/2028",
+        "id": "Pendaftaran 2027/2028",
+        "ar": "القبول للعام الدراسي 2027/2028"
     },
     "Admissions 2027/2028 Open": {
         "en": "Admissions 2027/2028 Open",
@@ -3446,10 +3446,10 @@
         "id": "Status: Pendaftaran Ditutup • Nantikan Info Selanjutnya",
         "ar": "الحالة: القبول مغلق حالياً • تابعونا"
     },
-    "ONLINE SCHOOL ADMISSION 2026/2027": {
-        "en": "ONLINE SCHOOL ADMISSION 2026/2027",
-        "id": "PENDAFTARAN SEKOLAH ONLINE 2026/2027",
-        "ar": "القبول المدرسي عبر الإنترنت 2026/2027"
+    "ONLINE SCHOOL ADMISSION 2027/2028": {
+        "en": "ONLINE SCHOOL ADMISSION 2027/2028",
+        "id": "PENDAFTARAN SEKOLAH ONLINE 2027/2028",
+        "ar": "القبول المدرسي عبر الإنترنت 2027/2028"
     },
     "No Open Admissions at the Moment": {
         "en": "No Open Admissions at the Moment",

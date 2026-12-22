@@ -5868,7 +5868,7 @@
         <div>
           <span
             class="px-3 py-1 rounded-full bg-jacos-gold text-jacos-indigo font-heading font-extrabold text-xs uppercase tracking-wider">
-            Admissions 2026 / 2027
+            Admissions 2027/2028
           </span>
           <h3 class="font-heading font-extrabold text-2xl sm:text-3xl mt-3">
             Ready to Experience JACOS Primary Firsthand?
@@ -6443,9 +6443,9 @@
   "ar": "اقرأ المزيد",
   "en": "Read More"
  },
- "Admissions 2026 / 2027": {
-  "id": "Pendaftaran 2026 / 2027",
-  "ar": "القبول للعام الدراسي 2026 / 2027"
+ "Admissions 2027/2028": {
+  "id": "Pendaftaran 2027/2028",
+  "ar": "القبول للعام الدراسي 2027/2028"
  },
  "Ready to Experience JACOS Primary Firsthand?": {
   "id": "Siap Merasakan Langsung Pengalaman JACOS Primary?",
