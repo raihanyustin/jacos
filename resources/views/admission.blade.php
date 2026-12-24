@@ -677,7 +677,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     <ul class="space-y-3 text-sm text-white/85">
                         <li class="flex items-start gap-3">
                             <i class="ph-fill ph-map-pin text-jacos-gold text-lg shrink-0 mt-0.5"></i>
-                            <span>Jl. Swadaya Raya No.2, RT.8/RW.1, Duren Sawit, Kec. Duren Sawit, Kota Jakarta Timur, Daerah Khusus Ibukota Jakarta 13440</span>
+                            <span><strong class="block font-semibold text-white">Preschool &amp; Kindergarten</strong>Jl. Swadaya Raya No.2, RT.8/RW.1, Duren Sawit, Kec. Duren Sawit, Kota Jakarta Timur, Daerah Khusus Ibukota Jakarta 13440</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="ph-fill ph-map-pin text-jacos-gold text-lg shrink-0 mt-0.5"></i>
+                            <span><strong class="block font-semibold text-white">Primary School</strong>Jl. Swadaya Raya No.17, RT.8/RW.1, Duren Sawit, Kec. Duren Sawit, Kota Jakarta Timur, Daerah Khusus Ibukota Jakarta 13440</span>
                         </li>
                         <li class="flex items-center gap-3">
                             <i class="ph-fill ph-phone-call text-jacos-gold text-lg shrink-0"></i>
@@ -2813,6 +2817,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         "en": "Jl. Swadaya Raya No.2, RT.8/RW.1, Duren Sawit, East Jakarta, DKI Jakarta 13440",
         "id": "Jl. Swadaya Raya No.2, RT.8/RW.1, Duren Sawit, Kec. Duren Sawit, Kota Jakarta Timur, Daerah Khusus Ibukota Jakarta 13440",
         "ar": "شارع سوادايا رايا رقم 2، دورين ساويت، شرق جاكرتا، جاكرتا 13440"
+    },
+    "Jl. Swadaya Raya No.17, RT.8/RW.1, Duren Sawit, Kec. Duren Sawit, Kota Jakarta Timur, Daerah Khusus Ibukota Jakarta 13440": {
+        "en": "Jl. Swadaya Raya No.17, RT.8/RW.1, Duren Sawit, East Jakarta, DKI Jakarta 13440",
+        "id": "Jl. Swadaya Raya No.17, RT.8/RW.1, Duren Sawit, Kec. Duren Sawit, Kota Jakarta Timur, Daerah Khusus Ibukota Jakarta 13440",
+        "ar": "شارع سوادايا رايا رقم 17، دورين ساويت، شرق جاكرتا، جاكرتا 13440"
     },
     "Job Openings": {
         "en": "Job Openings",

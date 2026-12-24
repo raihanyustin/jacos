@@ -1876,6 +1876,11 @@
         "id": "Jl. Swadaya Raya No.2, RT.8/RW.1, Duren Sawit, Kec. Duren Sawit, Kota Jakarta Timur, Daerah Khusus Ibukota Jakarta 13440",
         "ar": "شارع سوادايا رايا رقم 2، دورين ساويت، شرق جاكرتا، جاكرتا 13440"
     },
+    "Jl. Swadaya Raya No.17, RT.8/RW.1, Duren Sawit, Kec. Duren Sawit, Kota Jakarta Timur, Daerah Khusus Ibukota Jakarta 13440": {
+        "en": "Jl. Swadaya Raya No.17, RT.8/RW.1, Duren Sawit, East Jakarta, DKI Jakarta 13440",
+        "id": "Jl. Swadaya Raya No.17, RT.8/RW.1, Duren Sawit, Kec. Duren Sawit, Kota Jakarta Timur, Daerah Khusus Ibukota Jakarta 13440",
+        "ar": "شارع سوادايا رايا رقم 17، دورين ساويت، شرق جاكرتا، جاكرتا 13440"
+    },
     "Job Openings": {
         "en": "Job Openings",
         "id": "Lowongan Kerja",

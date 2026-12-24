@@ -5957,7 +5957,12 @@
           <ul class="space-y-3 text-sm text-white/85">
             <li class="flex items-start gap-3">
               <i class="ph-fill ph-map-pin text-jacos-gold text-lg shrink-0 mt-0.5"></i>
-              <span>Jl. Swadaya Raya No.2, RT.8/RW.1, Duren Sawit, Kec. Duren Sawit, Kota Jakarta Timur, Daerah Khusus
+              <span><strong class="block font-semibold text-white">Preschool &amp; Kindergarten</strong>Jl. Swadaya Raya No.2, RT.8/RW.1, Duren Sawit, Kec. Duren Sawit, Kota Jakarta Timur, Daerah Khusus
+                Ibukota Jakarta 13440</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <i class="ph-fill ph-map-pin text-jacos-gold text-lg shrink-0 mt-0.5"></i>
+              <span><strong class="block font-semibold text-white">Primary School</strong>Jl. Swadaya Raya No.17, RT.8/RW.1, Duren Sawit, Kec. Duren Sawit, Kota Jakarta Timur, Daerah Khusus
                 Ibukota Jakarta 13440</span>
             </li>
             <li class="flex items-center gap-3">
