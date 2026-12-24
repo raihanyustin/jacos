@@ -1764,7 +1764,7 @@ section[aria-label="Jenjang Pendidikan"] article img {
             <!-- 5. Admission 2026-2027 (Pastel Peach Icon Box) -->
             <!-- 6. Our Website (Pastel Sky Blue Icon Box) -->
             <a class="group flex items-center justify-between min-h-[66px] px-5 bg-white rounded-2xl border-2 border-slate-100 hover:border-[#0284C7] hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 shadow-sm"
-                href="https://share.google/767ufMWqnFXPwb5Pu" rel="noopener noreferrer" target="_blank">
+                href="https://jacos.sch.id" rel="noopener noreferrer" target="_blank">
                 <div class="flex items-center gap-3.5 min-w-0">
                     <div
                         class="w-12 h-12 rounded-2xl bg-[#DDF3FF] flex-shrink-0 flex items-center justify-center text-[#0284C7]">
@@ -1780,7 +1780,7 @@ section[aria-label="Jenjang Pendidikan"] article img {
                             Our Website
                         </div>
                         <div class="text-xs text-slate-500 font-medium">
-                            <p data-pm-slice="1 1 []" class="">Visit our official website at salmon-cobra-820279.hostingersite.com.</p>
+                            <p data-pm-slice="1 1 []" class="">Visit our official website at jacos.sch.id.</p>
                         </div>
                     </div>
                 </div>
@@ -1844,7 +1844,7 @@ section[aria-label="Jenjang Pendidikan"] article img {
                 <!-- Website -->
                 <a aria-label="Website JACOS"
                     class="w-13 h-13 p-3 rounded-2xl border-2 border-slate-100 bg-white flex items-center justify-center text-[#003B75] hover:text-[#0066D9] hover:border-[#FFF0B3] hover:bg-[#FFFDF5] hover:shadow-md hover:-translate-y-1 transition-all duration-200"
-                    href="https://share.google/767ufMWqnFXPwb5Pu" rel="noopener noreferrer" target="_blank" title="Website">
+                    href="https://jacos.sch.id" rel="noopener noreferrer" target="_blank" title="Website">
                     <svg class="w-6 h-6 fill-none stroke-current stroke-2" viewBox="0 0 24 24">
                         <circle cx="12" cy="12" r="10"></circle>
                         <line x1="2" x2="22" y1="12" y2="12"></line>
@@ -2000,8 +2000,8 @@ section[aria-label="Jenjang Pendidikan"] article img {
                 <span class="text-slate-300 hidden sm:inline">•</span>
                 <a href="#" class="hover:text-[#0066D9] transition-colors">Admissions Terms &amp; Conditions</a>
                 <span class="text-slate-300 hidden sm:inline">•</span>
-                <a href="https://share.google/767ufMWqnFXPwb5Pu" target="_blank" rel="noopener noreferrer"
-                    class="hover:text-[#0066D9] transition-colors">Official Website (salmon-cobra-820279.hostingersite.com)</a>
+                <a href="https://jacos.sch.id" target="_blank" rel="noopener noreferrer"
+                    class="hover:text-[#0066D9] transition-colors">Official Website (jacos.sch.id)</a>
                 <span class="text-slate-300 hidden sm:inline">•</span>
                 <a href="#" class="hover:text-[#0066D9] transition-colors">Help &amp; FAQ</a>
             </div>
@@ -2011,8 +2011,8 @@ section[aria-label="Jenjang Pendidikan"] article img {
 
             <!-- 4. Location & Copyright -->
             <div class="space-y-1.5 text-slate-500 text-xs">
-                <p class="font-medium text-[11px] sm:text-xs text-slate-500">Jl. Swadaya Raya Rt.08 Rw.01 No.2, Duren
-                    Sawit Subdistrict, East Jakarta</p>
+                <p class="font-medium text-[11px] sm:text-xs text-slate-500">Preschool &amp; Kindergarten: Jl. Swadaya Raya Rt.08 Rw.01 No.2, Duren Sawit Subdistrict, East Jakarta</p>
+                <p class="font-medium text-[11px] sm:text-xs text-slate-500">Primary School: Jl. Swadaya Raya Rt.08 Rw.01 No.17, Duren Sawit Subdistrict, East Jakarta</p>
                 <p class="text-xs font-bold text-[#003B75]">
                     © 2026 Jakarta Cosmopolite Islamic School. All Rights Reserved.
                 </p>
@@ -2210,7 +2210,7 @@ section[aria-label="Jenjang Pendidikan"] article img {
            
             <!-- Item 4: Official Website -->
             <a class="group flex items-center justify-between p-3 bg-slate-50/70 hover:bg-slate-100/80 rounded-2xl transition-all active:scale-[0.99] border border-slate-100 min-h-[58px]"
-                href="https://share.google/767ufMWqnFXPwb5Pu" rel="noopener noreferrer" target="_blank">
+                href="https://jacos.sch.id" rel="noopener noreferrer" target="_blank">
                 <div class="flex items-center gap-3">
                     <div
                         class="w-10 h-10 rounded-xl bg-teal-100/70 text-teal-700 flex items-center justify-center flex-shrink-0">
@@ -2225,7 +2225,7 @@ section[aria-label="Jenjang Pendidikan"] article img {
                     <div class="flex flex-col text-left">
                         <span class="font-bold text-navy-900 text-[13.5px] leading-tight">Our Website</span>
                         <span class="text-[11px] text-slate-500 font-normal leading-normal">
-                            <p data-pm-slice="1 1 []" class="">Visit our official website at salmon-cobra-820279.hostingersite.com.</p>
+                            <p data-pm-slice="1 1 []" class="">Visit our official website at jacos.sch.id.</p>
                         </span>
                     </div>
                 </div>
@@ -2292,7 +2292,7 @@ section[aria-label="Jenjang Pendidikan"] article img {
                 <!-- Website Global -->
                 <a aria-label="Portal Resmi JACOS"
                     class="w-11 h-11 bg-white rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-center text-slate-700 hover:text-jacos-blue hover:border-blue-200 active:scale-95 transition-all"
-                    href="https://share.google/767ufMWqnFXPwb5Pu" rel="noopener noreferrer" target="_blank">
+                    href="https://jacos.sch.id" rel="noopener noreferrer" target="_blank">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <circle cx="12" cy="12" r="10"></circle>
                         <line x1="2" x2="22" y1="12" y2="12"></line>
@@ -2434,8 +2434,8 @@ section[aria-label="Jenjang Pendidikan"] article img {
                 <a class="hover:text-white transition-colors underline-offset-2" href="#syarat">Admissions Terms &amp;
                     Conditions</a>
                 <span class="text-white/50">•</span>
-                <a class="hover:text-white transition-colors underline-offset-2" href="https://share.google/767ufMWqnFXPwb5Pu">Official
-                    Website (salmon-cobra-820279.hostingersite.com)</a>
+                <a class="hover:text-white transition-colors underline-offset-2" href="https://jacos.sch.id">Official
+                    Website (jacos.sch.id)</a>
                 <span class="text-white/50">•</span>
                 <a class="hover:text-white transition-colors underline-offset-2" href="#faq">Help &amp; FAQ</a>
             </nav>
